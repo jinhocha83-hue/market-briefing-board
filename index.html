@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#0B132B" />
+<title>🌅 데일리 글로벌 &amp; 국내 시황 보드</title>
+<meta name="description" content="매일 아침 미 증시 마감과 국내 시장 시사점을 한 화면에서 보는 데일리 시황 보드. 지수·수급·섹터·ETF·경제지표 캘린더와 30초 고객 멘트를 제공합니다." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-main">
+    <a class="brand" href="./" aria-label="시황 보드 홈">
+      <span class="brand-mark" aria-hidden="true">🌅</span>
+      <span class="brand-text">
+        <strong>데일리 글로벌 &amp; 국내 시황 보드</strong>
+        <small>GLOBAL MORNING BRIEF</small>
+      </span>
+    </a>
+
+    <div class="topbar-controls">
+      <div class="date-strip" id="dateStrip" role="tablist" aria-label="날짜 선택"></div>
+      <div class="select-wrap">
+        <select id="dateSelect" aria-label="아카이브 날짜 선택"></select>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" data-copy="link" title="현재 보드 링크 복사">
+        <span aria-hidden="true">🔗</span><span class="btn-label">링크 복사</span>
+      </button>
+      <button class="btn btn-ghost" data-copy="script" title="30초 고객 멘트 복사">
+        <span aria-hidden="true">🎤</span><span class="btn-label">30초 멘트</span>
+      </button>
+      <button class="btn btn-primary" data-copy="summary" title="전체 요약 복사">
+        <span aria-hidden="true">📋</span><span class="btn-label">전체 요약</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="tape" id="tape" aria-label="주요 지표"></div>
+
+  <nav class="jumps" id="jumps" aria-label="섹션 바로가기"></nav>
+</header>
+
+<main id="app" class="app" aria-live="polite">
+  <div class="loading" id="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>시황 데이터를 불러오는 중…</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <p><strong>데이터 출처</strong> · Yahoo Finance · CNBC · 한국거래소 · 하나은행 · CoinGecko (각 브리핑 작성 시점 기준)</p>
+  <p>본 보드는 투자 참고용 자료이며 투자권유가 아닙니다. 수치는 작성 시점 기준으로 이후 변동될 수 있습니다.</p>
+  <p class="foot-links">
+    <a href="https://jinhocha83-hue.github.io/seohak-top10-board/hub.html">🧭 전체 보드 허브</a>
+    <span>·</span>
+    <a href="#top">맨 위로</a>
+  </p>
+</footer>
+
+<nav class="dock" aria-label="다른 보드 바로가기">
+  <div class="dock-inner">
+    <a class="dock-item active" href="./" aria-current="page"><span class="di">🌅</span><span class="dl">시황 보드</span></a>
+    <a class="dock-item" href="https://jinhocha83-hue.github.io/seohak-top10-board/"><span class="di">🇺🇸</span><span class="dl">서학개미 TOP10</span></a>
+    <a class="dock-item" href="https://jinhocha83-hue.github.io/kr-etf-board/"><span class="di">📊</span><span class="dl">ETF 개인순매수</span></a>
+    <a class="dock-item" href="https://jinhocha83-hue.github.io/covered-call-board/"><span class="di">🛡️</span><span class="dl">커버드콜</span></a>
+    <a class="dock-item" href="https://jinhocha83-hue.github.io/etf-board/"><span class="di">💵</span><span class="dl">머니마켓·채권</span></a>
+    <a class="dock-item" href="https://jinhocha83-hue.github.io/kr-issuance-note-board/"><span class="di">🏦</span><span class="dl">발행어음</span></a>
+    <a class="dock-item" href="https://jinhocha83-hue.github.io/seohak-top10-board/hub.html"><span class="di">🧭</span><span class="dl">전체 허브</span></a>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

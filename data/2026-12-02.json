@@ -1,0 +1,1124 @@
+{
+ "date": "2026-12-02",
+ "weekday": "수",
+ "label": "12/2",
+ "title": "12/01(화) 미 증시 마감 & 글로벌 브리핑",
+ "page_title": "[아침 시황] 12/01(화) 미 증시 마감 & 글로벌 브리핑",
+ "as_of": "작성 2026-12-02 06:30 KST · 기준 12/01(화) 미국 증시 마감",
+ "headline_h": "",
+ "summary_h": "호르무즈 해협 유조선 피격 소식에 국제유가가 4% 넘게 급등하고, ISM 제조업(55.4)·JOLTS 구인건수(773.9만 건) 호조로 <strong>미 국채 10년물 금리가 5.05%를 돌파</strong>했으나, AI 인프라 수요 지속에 대한 신뢰가 시장을 지탱하며 S&amp;P 500과 나스닥이 <strong>3거래일 연속 상승</strong>했습니다.<br><br> 엔비디아 (NVDA) CFO가 2027~2028년 AI 투자 피크아웃 우려를 일축했고, 트럼프 행정부의 지분 인수 검토 보도와 세레브라스 (CBRS) AI 추론 시스템 공동 개발이 겹치며 <strong>필라델피아 반도체 +4.71%</strong> 급등을 이끌었습니다. CTA 매도 압력 급감과 콜옵션 쏠림 속에 수급이 호재에 민감해졌으나, 장 마감 후 <strong>마벨테크 (MRVL)·크레도 (CRDO)의 시간외 하락</strong>은 오늘 국내 반도체 장초반 매물 소화 요인입니다.",
+ "tags": [],
+ "bullets": [],
+ "indices": {
+  "headers": [
+   "지수 / 지표",
+   "종가",
+   "전일비",
+   "12월",
+   "YTD"
+  ],
+  "rows": [
+   {
+    "name": "다우존스",
+    "close": "50,935.33",
+    "d1": "+0.22%",
+    "d1_tone": null,
+    "mtd": "+0.22%",
+    "mtd_tone": "up",
+    "ytd": "+5.98%",
+    "ytd_tone": "up"
+   },
+   {
+    "name": "나스닥 종합",
+    "close": "24,800.05",
+    "d1": "+1.31%",
+    "d1_tone": null,
+    "mtd": "+1.31%",
+    "mtd_tone": "up",
+    "ytd": "+6.70%",
+    "ytd_tone": "up"
+   },
+   {
+    "name": "S&P 500",
+    "close": "7,404.20",
+    "d1": "+0.82%",
+    "d1_tone": null,
+    "mtd": "+0.82%",
+    "mtd_tone": "up",
+    "ytd": "+8.16%",
+    "ytd_tone": "up"
+   },
+   {
+    "name": "러셀 2000",
+    "close": "2,766.06",
+    "d1": "+0.54%",
+    "d1_tone": null,
+    "mtd": "+0.54%",
+    "mtd_tone": "up",
+    "ytd": "+11.45%",
+    "ytd_tone": null
+   },
+   {
+    "name": "필라델피아 반도체 (SOX)",
+    "close": "9,883.19",
+    "d1": "+4.71%",
+    "d1_tone": null,
+    "mtd": "+4.71%",
+    "mtd_tone": "up",
+    "ytd": "+39.54%",
+    "ytd_tone": null
+   },
+   {
+    "name": "KOSPI (12/01)",
+    "close": "5,284.58",
+    "d1": "+1.21%",
+    "d1_tone": null,
+    "mtd": "+1.21%",
+    "mtd_tone": "up",
+    "ytd": "+25.4%",
+    "ytd_tone": null
+   },
+   {
+    "name": "MSCI 한국 ETF (EWY)",
+    "close": "$149.13",
+    "d1": "+2.96%",
+    "d1_tone": null,
+    "mtd": "-",
+    "mtd_tone": null,
+    "ytd": "-",
+    "ytd_tone": null
+   }
+  ],
+  "notes": [
+   {
+    "label": "주요 ETF · 변동성",
+    "h": "SMH <span class=\"num up\">+3.19%</span> · XLK <span class=\"num up\">+1.66%</span> · XLE <span class=\"num up\">+1.69%</span> | VIX <strong>19.31</strong>"
+   },
+   {
+    "label": "야간선물 · 환율",
+    "h": "KOSPI 야간 +2.38% | 서울 1,326.10원 · NDF 1개월물 1,326.70원"
+   }
+  ]
+ },
+ "stocks": null,
+ "calendar": {
+  "headers": [
+   "일정",
+   "주요 지표 · 이벤트 · 실적"
+  ],
+  "items": [
+   {
+    "when": "12/2(수)\n오늘 밤",
+    "event": "· 08:15 ADP 민간고용(예상 80K / 전월 86K) · 10:30 EIA 원유재고\n· 실적: 장전 메이시스 (M) / 장후 세일즈포스 (CRM), 스노우플레이크 (SNOW), 지스케일러 (ZS)",
+    "note": "",
+    "hl": false
+   },
+   {
+    "when": "12/3(목)",
+    "event": "· 08:30 신규 실업수당(예상 188K) · 10:00 ISM 서비스업 PMI(예상 54.5)\n· 젠슨 황 상원 은행위 공개 청문회 · 테슬라 (TSLA) 주주총회\n· 실적: 달러제너럴 (DG), 크로거 (KR), 울타뷰티 (ULTA), 센티넬원 (S)",
+    "note": "",
+    "hl": false
+   },
+   {
+    "when": "12/4(금)",
+    "event": "· 08:30 11월 비농업 고용(NFP)(컨센 90~92K / 전월 165K) · 실업률(4.1%) · 임금(+0.3% MoM)\n· 10:00 미시간대 소비자심리지수(예상 53.1) & 기대인플레",
+    "note": "",
+    "hl": false
+   }
+  ]
+ },
+ "top3": [
+  {
+   "no": "1",
+   "head": "엔비디아 (NVDA) +2.70% (연계: 세레브라스 CBRS +17.29%)",
+   "sub": "",
+   "body": "· 선정 이유: 크레스 CFO가 차기 회계연도 매출 75% 성장 가이던스와 2027~2028년 AI 투자 지속을 재확인했고, 젠슨 황 CEO도 의회 증언 전 수출통제법 준수를 강조했습니다. 세레브라스 (CBRS)와의 AI 추론 시스템 공동 개발과 미 정부 지분 인수 검토 보도까지 겹치며 콜옵션 비중이 70%까지 치솟았습니다.\n· 관전 포인트: 목요일(12/3) 상원 공개 청문회 발언 강도와 아시아향 수출 규제 후속 조치 여부가 단기 변동성 핵심입니다.",
+   "chg": "+2.70%",
+   "tone": "up",
+   "name": "엔비디아 (NVDA)"
+  },
+  {
+   "no": "2",
+   "head": "블룸에너지 (BE) 🔥 +18.09% (이틀 연속 18%대 폭등)",
+   "sub": "",
+   "body": "· 선정 이유: 스페이스X가 텍사스 스타베이스 240억 달러 규모 AI 데이터센터에 약 4.3GW 연료전지 시스템을 도입한다는 규제 제출 서류가 확인되며, 전력망 병목을 우회하는 온사이트(분산형) 발전 수요가 재평가됐습니다.\n· 관전 포인트: 단기 이틀 연속 급등에 따른 차익실현 가능성 점검과 비코어 (VICR, +5.93%)·이튼 (ETN, +6.32%) 등 전력 인프라 전반의 순환매 지속 여부입니다.",
+   "chg": "+18.09%",
+   "tone": "up",
+   "name": "블룸에너지 (BE) 🔥"
+  },
+  {
+   "no": "3",
+   "head": "허트 8 (HUT) 🔥 +15.21% (연계: 아메리칸비트코인 +44.67%)",
+   "sub": "",
+   "body": "· 선정 이유: 프론티어 AI 모델 개발사와 18년간 72억 달러 규모 데이터센터 장기 임대계약(약 200MW 전력 기반)을 체결하며, 채굴 기업에서 AI 전력·호스팅 인프라로 성공적인 리레이팅을 입증했습니다.\n· 관전 포인트: 비트코인 $60,000선 회복과 맞물려 네오클라우드·전력 확보 보유 기업들의 밸류에이션 재평가 확산 여부에 주목할 시점입니다.",
+   "chg": "+15.21%",
+   "tone": "up",
+   "name": "허트 8 (HUT) 🔥"
+  }
+ ],
+ "sections": [
+  {
+   "no": "01",
+   "title": "지수 마감 & 12월 · YTD 성과",
+   "kind": "indices",
+   "blocks": [
+    {
+     "t": "table",
+     "table": {
+      "rows": [
+       {
+        "header": true,
+        "hl": false,
+        "cells": [
+         {
+          "h": "지수 / 지표",
+          "t": "지수 / 지표",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         },
+         {
+          "h": "종가",
+          "t": "종가",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "전일비",
+          "t": "전일비",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "12월",
+          "t": "12월",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "YTD",
+          "t": "YTD",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "다우존스",
+          "t": "다우존스",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "50,935.33",
+          "t": "50,935.33",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "<span class=\"num up\">+0.22%</span>",
+          "t": "+0.22%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+0.22%",
+          "t": "+0.22%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+5.98%",
+          "t": "+5.98%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "나스닥 종합",
+          "t": "나스닥 종합",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "24,800.05",
+          "t": "24,800.05",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "<span class=\"num up\">+1.31%</span>",
+          "t": "+1.31%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+1.31%",
+          "t": "+1.31%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+6.70%",
+          "t": "+6.70%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "S&amp;P 500",
+          "t": "S&P 500",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "7,404.20",
+          "t": "7,404.20",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "<span class=\"num up\">+0.82%</span>",
+          "t": "+0.82%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+0.82%",
+          "t": "+0.82%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+8.16%",
+          "t": "+8.16%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "러셀 2000",
+          "t": "러셀 2000",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "2,766.06",
+          "t": "2,766.06",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "<span class=\"num up\">+0.54%</span>",
+          "t": "+0.54%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+0.54%",
+          "t": "+0.54%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+11.45%",
+          "t": "+11.45%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "필라델피아 반도체 (SOX)",
+          "t": "필라델피아 반도체 (SOX)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "9,883.19",
+          "t": "9,883.19",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "<span class=\"badge badge-up\">+4.71%</span>",
+          "t": "+4.71%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+4.71%",
+          "t": "+4.71%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+39.54%",
+          "t": "+39.54%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "KOSPI (12/01)",
+          "t": "KOSPI (12/01)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "5,284.58",
+          "t": "5,284.58",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "<span class=\"num up\">+1.21%</span>",
+          "t": "+1.21%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+1.21%",
+          "t": "+1.21%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+25.4%",
+          "t": "+25.4%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "MSCI 한국 ETF (EWY)",
+          "t": "MSCI 한국 ETF (EWY)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "$149.13",
+          "t": "$149.13",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "<span class=\"badge badge-up\">+2.96%</span>",
+          "t": "+2.96%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-",
+          "t": "-",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-",
+          "t": "-",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "주요 ETF · 변동성",
+          "t": "주요 ETF · 변동성",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "SMH <span class=\"num up\">+3.19%</span> · XLK <span class=\"num up\">+1.66%</span> · XLE <span class=\"num up\">+1.69%</span> | VIX <strong>19.31</strong>",
+          "t": "SMH +3.19% · XLK +1.66% · XLE +1.69% | VIX 19.31",
+          "tone": null,
+          "colspan": 4,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "야간선물 · 환율",
+          "t": "야간선물 · 환율",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "KOSPI 야간 +2.38% | 서울 1,326.10원 · NDF 1개월물 1,326.70원",
+          "t": "KOSPI 야간 +2.38% | 서울 1,326.10원 · NDF 1개월물 1,326.70원",
+          "tone": "up",
+          "colspan": 4,
+          "align": "right"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "h": "* 미 증시 거래량 188억 주(20일 평균 201억 주 하회) · S&amp;P 500 11개 섹터 중 6개 상승(산업재 +1.76%·IT +1.66% 강세 vs 헬스케어 약세) · 선행 PER 약 17배(2023년 이후 최저 수준)"
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "02",
+   "title": "오늘의 관심 종목 TOP 3 (시황·수급 종합)",
+   "kind": "top3",
+   "blocks": [
+    {
+     "t": "p",
+     "h": "1. 엔비디아 (NVDA) <span class=\"num up\">+2.70%</span> (연계: 세레브라스 CBRS +17.29%)"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>선정 이유</strong>: 크레스 CFO가 차기 회계연도 매출 75% 성장 가이던스와 2027~2028년 AI 투자 지속을 재확인했고, 젠슨 황 CEO도 의회 증언 전 수출통제법 준수를 강조했습니다. 세레브라스 (CBRS)와의 AI 추론 시스템 공동 개발과 미 정부 지분 인수 검토 보도까지 겹치며 콜옵션 비중이 70%까지 치솟았습니다.<br> · <strong>관전 포인트</strong>: 목요일(12/3) 상원 공개 청문회 발언 강도와 아시아향 수출 규제 후속 조치 여부가 단기 변동성 핵심입니다."
+    },
+    {
+     "t": "p",
+     "h": "2. 블룸에너지 (BE) 🔥 +18.09% (이틀 연속 18%대 폭등)"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>선정 이유</strong>: 스페이스X가 텍사스 스타베이스 240억 달러 규모 AI 데이터센터에 약 4.3GW 연료전지 시스템을 도입한다는 규제 제출 서류가 확인되며, 전력망 병목을 우회하는 온사이트(분산형) 발전 수요가 재평가됐습니다.<br> · <strong>관전 포인트</strong>: 단기 이틀 연속 급등에 따른 차익실현 가능성 점검과 비코어 (VICR, +5.93%)·이튼 (ETN, +6.32%) 등 전력 인프라 전반의 순환매 지속 여부입니다."
+    },
+    {
+     "t": "p",
+     "h": "3. 허트 8 (HUT) 🔥 +15.21% (연계: 아메리칸비트코인 +44.67%)"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>선정 이유</strong>: 프론티어 AI 모델 개발사와 18년간 <strong>72억 달러 규모</strong> 데이터센터 장기 임대계약(약 200MW 전력 기반)을 체결하며, 채굴 기업에서 AI 전력·호스팅 인프라로 성공적인 리레이팅을 입증했습니다.<br> · <strong>관전 포인트</strong>: 비트코인 $60,000선 회복과 맞물려 네오클라우드·전력 확보 보유 기업들의 밸류에이션 재평가 확산 여부에 주목할 시점입니다."
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "03",
+   "title": "시장 핵심 배경 & 미국 현지 매크로",
+   "kind": "macro",
+   "blocks": [
+    {
+     "t": "p",
+     "h": "🛡️ 엔비디아 규제 불안 완화 &amp; AI 수요 신뢰 회복"
+    },
+    {
+     "t": "p",
+     "h": "메가스피드 대중국 133억 달러 계약 보도에도 젠슨 황이 청문회 전 수출통제 준수를 강조했고, 트럼프 행정부의 지분 인수 검토 보도가 정치적 리스크를 누그러뜨렸습니다. 크레스 CFO가 공급 부족 지속을 재확인하고 한국 11월 반도체 수출·ISM 제조업 보고서도 공급 부족을 뒷받침하며 투자심리가 회복됐습니다."
+    },
+    {
+     "t": "p",
+     "h": "🔄 CTA 매도 압력 급감 &amp; 콜옵션 쏠림"
+    },
+    {
+     "t": "p",
+     "h": "골드만삭스에 따르면 지난주 640억 달러를 순매도한 CTA가 금주 보합권 시 91.7억 달러로 매도가 급감하고, 1개월 +3.78% 상승 시 <strong>1,425.6억 달러 순매수</strong> 유입이 예상됩니다. 헤지펀드 순레버리지(69.7%, 1년 하위 2%)가 낮아진 가운데 4주 만에 미 주식을 순매수했고, SPY·QQQ 당일 풋/콜비율은 각각 0.43·0.28로 콜옵션이 압도했습니다."
+    },
+    {
+     "t": "p",
+     "h": "📊 견조한 경기지표 (ISM·JOLTS·건설지출 서프라이즈)"
+    },
+    {
+     "t": "p",
+     "h": "11월 ISM 제조업 PMI가 <strong>55.4</strong>(예상 55.0)로 견조했고 신규주문(56.9)·고용(54.2)은 상승한 반면 가격지수(75.2→70.2)는 내려왔습니다. 10월 JOLTS 구인건수도 <strong>773.9만 건</strong>(예상 745만)으로 늘었으나 실제 채용·자발적 이직은 줄어 임금 과열 없는 탄탄한 수요를 시사했습니다."
+    },
+    {
+     "t": "p",
+     "h": "🛢️ 호르무즈 유조선 피격 · 미 국채 10년물 5.05% 돌파"
+    },
+    {
+     "t": "p",
+     "h": "트럼프 대통령의 이란 전쟁 장기화 시사와 이란 혁명수비대의 호르무즈 해협 유조선 3척 폭발·화재 발표로 유가가 4% 넘게 급등했습니다. 이에 인플레 경계와 지표 호조가 겹치며 <strong>미 국채 10년물 금리가 5.05%(+13bp)</strong>까지 치솟아 내년 추가 금리 인상 횟수 재평가 압력이 부각됐습니다."
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "04",
+   "title": "주요 IB · 월가 리서치 코멘트",
+   "kind": "generic",
+   "blocks": [
+    {
+     "t": "table",
+     "table": {
+      "rows": [
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "<strong>블랙록 (BII)</strong> 2027년 전망에서 최근 기술주 조정을 매수 기회로 평가하며 미국 주식 투자의견을 <strong>중립→비중확대</strong>로 상향.",
+          "t": "블랙록 (BII) 2027년 전망에서 최근 기술주 조정을 매수 기회로 평가하며 미국 주식 투자의견을 중립→비중확대로 상향.",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "<strong>골드만삭스</strong> CTA 순매도 압력 급감(640억→91.7억 달러) 및 상승 시 최대 1,425.6억 달러 유입 가능성 분석. 한편 유나이티드헬스 (UNH)는 매수 유지하되 확신 매수 리스트에서 제외.",
+          "t": "골드만삭스 CTA 순매도 압력 급감(640억→91.7억 달러) 및 상승 시 최대 1,425.6억 달러 유입 가능성 분석. 한편 유나이티드헬스 (UNH)는 매수 유지하되 확신 매수 리스트에서 제외.",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "<strong>무디스 (Moody&#x27;s)</strong> 내년 하이퍼스케일러·코어위브 설비투자 <strong>1조 달러 돌파</strong> 전망과 함께, 대규모 지급약정·부채 확대가 은행 및 사모신용시장으로 전이될 리스크 경고.",
+          "t": "무디스 (Moody's) 내년 하이퍼스케일러·코어위브 설비투자 1조 달러 돌파 전망과 함께, 대규모 지급약정·부채 확대가 은행 및 사모신용시장으로 전이될 리스크 경고.",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "<strong>UBS / 제프리스</strong> UBS는 블룸에너지 (BE) 매수·목표가 $350 재확인. 제프리스는 거래량 바닥 통과 기대를 반영해 코인베이스 (COIN) 투자의견을 보유→매수로 상향.",
+          "t": "UBS / 제프리스 UBS는 블룸에너지 (BE) 매수·목표가 $350 재확인. 제프리스는 거래량 바닥 통과 기대를 반영해 코인베이스 (COIN) 투자의견을 보유→매수로 상향.",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "<strong>BOA / GLOBALT</strong> BOA는 노보노디스크 (NVO)·GSK·그리폴스 등 주요 제약사 투자의견 하향. GLOBALT는 11월 급락 후 펀더멘털 호재에 따른 &#x27;엘리베이터 반등&#x27; 장세로 진단.",
+          "t": "BOA / GLOBALT BOA는 노보노디스크 (NVO)·GSK·그리폴스 등 주요 제약사 투자의견 하향. GLOBALT는 11월 급락 후 펀더멘털 호재에 따른 '엘리베이터 반등' 장세로 진단.",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "05",
+   "title": "주요 섹터 · 특징 종목 (티커 · 등락 사유 병기 / ±10% 강조)",
+   "kind": "stocks",
+   "blocks": [
+    {
+     "t": "p",
+     "h": "AI 반도체 · 장비 · 광통신 — SOX +4.71% 주도"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>엔비디아 (NVDA) <span class=\"num up\">+2.70%</span></strong> (CFO 성장률 75% 재확인·미 지분검토) · <strong>세레브라스 (CBRS)</strong> 🔥 +17.29% (엔비디아와 추론 시스템 공동 개발)"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>AMD (AMD) <span class=\"num up\">+8.40%</span></strong> (웨이모 자율주행 CPU 공급 계약·콜옵션 74%) · 브로드컴 (AVGO) <span class=\"num up\">+5.41%</span> · 인텔 (INTC) <span class=\"num up\">+5.64%</span> · TSMC (TSM) <span class=\"num up\">+3.54%</span>"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>에어 테스트 (AEHR)</strong> 🔥 +16.55% (오픈라이트 광학소자 양산 장비 수주) · 램리서치 (LRCX) <span class=\"num up\">+4.57%</span> · 코히런트 (COHR) <span class=\"num up\">+9.57%</span> · 루멘텀 (LITE) <span class=\"num up\">+5.38%</span>"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>시간외 주의</strong>: <strong>마벨테크 (MRVL)</strong> 정규장 <span class=\"num up\">+6.03%</span> → 부합된 실적(EPS $1.11) 후 <strong>시간외 -3%대</strong> · <strong>크레도 (CRDO)</strong> 정규장 -2.83% → 매출총이익률 가이던스 하회에 <strong>시간외 -6%대</strong>"
+    },
+    {
+     "t": "p",
+     "h": "메모리 · 스토리지 · 네오클라우드 · 서버"
+    },
+    {
+     "t": "p",
+     "h": "· 마이크론 (MU) <span class=\"num up\">+5.96%</span> · SK하이닉스 ADR (SKHY) <span class=\"num up\">+5.12%</span> · 씨게이트 (STX) <span class=\"num up\">+5.33%</span> · 웨스턴디지털 (WDC) <span class=\"num up\">+4.85%</span> · 샌디스크 (SNDK) <span class=\"num up\">+4.50%</span>"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>허트 8 (HUT)</strong> 🔥 +15.21% (72억 달러 AI 임대) · 네비우스 (NBIS) <span class=\"num up\">+8.72%</span> · 슈퍼마이크로 (SMCI) <span class=\"num up\">+7.76%</span> · 델 (DELL) <span class=\"num up\">+7.49%</span> · 코어위브 (CRWV) <span class=\"num up\">+6.40%</span>"
+    },
+    {
+     "t": "p",
+     "h": "빅테크 · AI 플랫폼 · 소프트웨어"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>앤트로픽 (ANT) <span class=\"num up\">+4.05%</span></strong> ($110.76, 암호체계 우려 해소·MSCI 편입) · <strong>팔란티어 (PLTR) <span class=\"num up\">+7.22%</span></strong> (FIS와 5년 AIP 계약)"
+    },
+    {
+     "t": "p",
+     "h": "· 메타 (META) <span class=\"num up\">+2.29%</span> (EU DSA 벌금 회피) · 알파벳 (GOOGL) <span class=\"num up\">+1.63%</span> · 아마존 (AMZN) <span class=\"num up\">+1.45%</span> (130억 달러 전환사채 부담 vs 신규 AI 모델 Ergo 공개)"
+    },
+    {
+     "t": "p",
+     "h": "· 마이크로소프트 (MSFT) -2.41% (AWS 오피스 에이전트 경쟁) · 애플 (AAPL) -0.79% (OpenAI 분쟁·메모리 원가) · <strong>루브릭 (RBRK)</strong> <span class=\"num down\">❄️ -13.60%</span> (가이던스 실망)"
+    },
+    {
+     "t": "p",
+     "h": "전력망 · 양자 · 우주 · 모빌리티 · 크립토주"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>블룸에너지 (BE)</strong> 🔥 +18.09% · 이튼 (ETN) <span class=\"num up\">+6.32%</span> · 비코어 (VICR) <span class=\"num up\">+5.93%</span> · 컨스텔레이션 (CEG) <span class=\"num up\">+5.73%</span> · GE버노바 (GEV) <span class=\"num up\">+3.41%</span>"
+    },
+    {
+     "t": "p",
+     "h": "· 양자: <strong>실스큐 (LAES)</strong> 🔥 +27.59% · <strong>리게티 (RGTI)</strong> 🔥 +11.34% · <strong>BTQ (BTQ)</strong> 🔥 +11.29% · <strong>인플렉션 (INFQ)</strong> 🔥 +10.71%"
+    },
+    {
+     "t": "p",
+     "h": "· 우주·모빌리티: 로켓랩 (RKLB) <span class=\"num up\">+7.22%</span> · 테슬라 (TSLA) <span class=\"num up\">+2.59%</span> (3일 주총 합병 기대) · 스페이스X -0.30%"
+    },
+    {
+     "t": "p",
+     "h": "· 크립토주: <strong>아메리칸비트코인 (ABTC)</strong> 🔥 +44.67% · 스트래티지 (MSTR) <span class=\"num up\">+7.34%</span> · 로빈후드 (HOOD) <span class=\"num up\">+6.52%</span> · 코인베이스 (COIN) <span class=\"num up\">+5.47%</span>"
+    },
+    {
+     "t": "p",
+     "h": "헬스케어 · 제약 — 수급 이탈 및 정책 부담으로 약세"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>그리폴스 (GRFS)</strong> <span class=\"num down\">❄️ -10.31%</span> (BOA 투자의견 하향) · 카디널헬스 (CAH) -5.53% · HCA헬스케어 (HCA) -4.98% · 일라이릴리 (LLY) -1.25%"
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "06",
+   "title": "FICC · 가상자산 · 원자재 · 환율",
+   "kind": "generic",
+   "blocks": [
+    {
+     "t": "p",
+     "h": "가상자산 4종 요약 표"
+    },
+    {
+     "t": "p",
+     "h": "🪙 주요 가상자산 시세 (12/02 06:25 KST 기준)"
+    },
+    {
+     "t": "table",
+     "table": {
+      "rows": [
+       {
+        "header": true,
+        "hl": false,
+        "cells": [
+         {
+          "h": "종목",
+          "t": "종목",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         },
+         {
+          "h": "현재가 (USD)",
+          "t": "현재가 (USD)",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "흐름",
+          "t": "흐름",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "핵심 배경",
+          "t": "핵심 배경",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "비트코인 (BTC)",
+          "t": "비트코인 (BTC)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "$60,226",
+          "t": "$60,226",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+1.7%대",
+          "t": "+1.7%대",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "$60k 회복 · MSTR 1,195개 추매",
+          "t": "$60k 회복 · MSTR 1,195개 추매",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "이더리움 (ETH)",
+          "t": "이더리움 (ETH)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "$1,676.74",
+          "t": "$1,676.74",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "반등",
+          "t": "반등",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "암호체계 무력화 불안 완화",
+          "t": "암호체계 무력화 불안 완화",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "솔라나 (SOL)",
+          "t": "솔라나 (SOL)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "$73.19",
+          "t": "$73.19",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "강보합",
+          "t": "강보합",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "위험선호 회복 동조",
+          "t": "위험선호 회복 동조",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "하이퍼리퀴드 (HYPE)",
+          "t": "하이퍼리퀴드 (HYPE)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "$68.21",
+          "t": "$68.21",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "강보합",
+          "t": "강보합",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "거래소 섹터 견조한 흐름",
+          "t": "거래소 섹터 견조한 흐름",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "h": "· <strong>미국 국채금리</strong>: 유가 급등 + 경제지표 호조로 <strong>10년물 5.05%(+13bp)</strong>, 5년물 4.89%(+13bp), 30년물 5.42%(+12bp) — 내년 추가 인상 횟수 재평가"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>환율</strong>: 달러인덱스(DXY) <strong>104.75</strong> 강세 전환 / 엔화 160엔 상회 약세(유가 급등·무역수지 부담) / 서울 달러/원 1,326.10원 · NDF 1,326.70원"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>국제유가</strong>: 호르무즈 유조선 3척 피격·트럼프 이란전 장기화 시사에 급등 — <strong>WTI $86.27(+4%대)</strong>, <strong>브렌트 $92.06(+4%대)</strong>"
+    },
+    {
+     "t": "p",
+     "h": "· <strong>천연가스·금속</strong>: 미국 천연가스 +4.6%(LNG 수출 사상 최고) vs 유럽 -3% / 금 $3,634.70(-1%대, 강달러·금리 부담), 구리 $5.58(+1%대, 제조업·AI 인프라 기대)"
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "07",
+   "title": "한국 증시 영향 및 ETF · 자산관리 시사점",
+   "kind": "korea",
+   "blocks": [
+    {
+     "t": "p",
+     "h": "· 필라델피아 반도체 <strong>+4.71%</strong>, MSCI 한국 ETF (EWY) <strong>+2.96%</strong>, KOSPI 야간선물 <strong>+2.38%</strong>에 힘입어 반도체 중심 강세 출발이 예상됩니다. 헤지펀드 순레버리지가 1년 하위 2%까지 내려와 외국인 매수 여력도 열려 있습니다."
+    },
+    {
+     "t": "p",
+     "h": "· 다만 장 마감 후 <strong>마벨테크 (MRVL -3%대)·크레도 (CRDO -6%대)의 시간외 하락</strong>과 유가 급등·미 10년물 5% 돌파는 장중 차익실현 압력을 키울 수 있는 변수입니다."
+    },
+    {
+     "t": "p",
+     "h": "· <strong>포트폴리오 체크</strong>: 11월 한국 반도체 수출 급증과 메모리 공급 부족 확인으로 반도체·전력기기 코어 비중은 유효하나, 미 10년물 5%대 안착 시 성장주 밸류에이션 변동성에 대비해 <strong>단기 금리·배당/현금성 자산(MMF·CD)</strong>과의 바벨 균형 유지가 유리합니다."
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "08",
+   "title": "금주 남은 미국 핵심 경제지표 · 실적 캘린더 (현지시각 ET)",
+   "kind": "calendar",
+   "blocks": [
+    {
+     "t": "table",
+     "table": {
+      "rows": [
+       {
+        "header": true,
+        "hl": false,
+        "cells": [
+         {
+          "h": "일정",
+          "t": "일정",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         },
+         {
+          "h": "주요 지표 · 이벤트 · 실적",
+          "t": "주요 지표 · 이벤트 · 실적",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/2(수)<br><span class=\"num up\">오늘 밤</span>",
+          "t": "12/2(수)\n오늘 밤",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "· <strong>08:15 ADP 민간고용</strong>(예상 80K / 전월 86K) · 10:30 EIA 원유재고<br> · <strong>실적</strong>: 장전 메이시스 (M) / <strong>장후 세일즈포스 (CRM), 스노우플레이크 (SNOW), 지스케일러 (ZS)</strong>",
+          "t": "· 08:15 ADP 민간고용(예상 80K / 전월 86K) · 10:30 EIA 원유재고\n· 실적: 장전 메이시스 (M) / 장후 세일즈포스 (CRM), 스노우플레이크 (SNOW), 지스케일러 (ZS)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/3(목)",
+          "t": "12/3(목)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "· 08:30 신규 실업수당(예상 188K) · <strong>10:00 ISM 서비스업 PMI</strong>(예상 54.5)<br> · <strong>젠슨 황 상원 은행위 공개 청문회</strong> · 테슬라 (TSLA) 주주총회<br> · 실적: 달러제너럴 (DG), 크로거 (KR), 울타뷰티 (ULTA), 센티넬원 (S)",
+          "t": "· 08:30 신규 실업수당(예상 188K) · 10:00 ISM 서비스업 PMI(예상 54.5)\n· 젠슨 황 상원 은행위 공개 청문회 · 테슬라 (TSLA) 주주총회\n· 실적: 달러제너럴 (DG), 크로거 (KR), 울타뷰티 (ULTA), 센티넬원 (S)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/4(금)",
+          "t": "12/4(금)",
+          "tone": "up",
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "· <strong>08:30 11월 비농업 고용(NFP)</strong>(컨센 90~92K / 전월 165K) · <strong>실업률</strong>(4.1%) · 임금(+0.3% MoM)<br> · 10:00 미시간대 소비자심리지수(예상 53.1) &amp; 기대인플레",
+          "t": "· 08:30 11월 비농업 고용(NFP)(컨센 90~92K / 전월 165K) · 실업률(4.1%) · 임금(+0.3% MoM)\n· 10:00 미시간대 소비자심리지수(예상 53.1) & 기대인플레",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "table_parsed": true
+  }
+ ],
+ "source": "downloads/morning-briefing-card-2026-12-02.html",
+ "script30": "",
+ "themes": [],
+ "tape": [
+  {
+   "label": "VIX",
+   "value": "19.31",
+   "tone": ""
+  },
+  {
+   "label": "원/달러",
+   "value": "1,326.10",
+   "tone": ""
+  }
+ ],
+ "summary_text": "🌅 2026-12-02(수) 데일리 시황\n\n호르무즈 해협 유조선 피격 소식에 국제유가가 4% 넘게 급등하고, ISM 제조업(55.4)·JOLTS 구인건수(773.9만 건) 호조로 미 국채 10년물 금리가 5.05%를 돌파했으나, AI 인프라 수요 지속에 대한 신뢰가 시장을 지탱하며 S&P 500과 나스닥이 3거래일 연속 상승했습니다.\n엔비디아 (NVDA) CFO가 2027~2028년 AI 투자 피크아웃 우려를 일축했고, 트럼프 행정부의 지분 인수 검토 보도와 세레브라스 (CBRS) AI 추론 시스템 공동 개발이 겹치며 필라델피아 반도체 +4.71% 급등을 이끌었습니다. CTA 매도 압력 급감과 콜옵션 쏠림 속에 수급이 호재에 민감해졌으나, 장 마감 후 마벨테크 (MRVL)·크레도 (CRDO)의 시간외 하락은 오늘 국내 반도체 장초반 매물 소화 요인입니다.\n\n· 다우존스: 50,935.33 (+0.22%)\n· 나스닥 종합: 24,800.05 (+1.31%)\n· S&P 500: 7,404.20 (+0.82%)\n· 러셀 2000: 2,766.06 (+0.54%)\n· 필라델피아 반도체 (SOX): 9,883.19 (+4.71%)\n· KOSPI (12/01): 5,284.58 (+1.21%)\n· MSCI 한국 ETF (EWY): $149.13 (+2.96%)\n\n오늘의 관심 종목\n1. 엔비디아 (NVDA) +2.70% (연계: 세레브라스 CBRS +17.29%)\n2. 블룸에너지 (BE) 🔥 +18.09% (이틀 연속 18%대 폭등)\n3. 허트 8 (HUT) 🔥 +15.21% (연계: 아메리칸비트코인 +44.67%)"
+}

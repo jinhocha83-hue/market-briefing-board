@@ -1,0 +1,1403 @@
+{
+ "date": "2026-12-07",
+ "weekday": "월",
+ "label": "12/7",
+ "title": "12월 2주차(12/7~12/11) 전주 리뷰 & 금주 체크포인트",
+ "page_title": "[주간 시황 프리뷰] 2026-12-07(월) 전주 리뷰 & 금주 체크포인트",
+ "as_of": "작성 2026-12-07(월) 06:30 KST · 기준 전주 마감(11/30~12/4) & 금주 일정",
+ "headline_h": "지난주 코스피 +6.63% 급반등에도 금요일 엔비디아 쇼크로 변동성 재확대 — 이번 주는 12/10(목) FOMC·CPI·AI 실적·국내 만기가 겹친 &#x27;슈퍼 목요일&#x27;이 분수령",
+ "summary_h": "",
+ "tags": [
+  "#12월FOMC·점도표",
+  "#엔비디아10Q·브로드컴",
+  "#네마녀의날·정기변경"
+ ],
+ "bullets": [
+  "· <strong>전주 시장 요약</strong> — 코스피(+6.63%)는 외국인 6.7조 순매수로 4연승 후 금요일 5.01% 급락, S&amp;P500(-0.01%)·나스닥(+0.24%)은 주간 보합권",
+  "· <strong>금주 최대 변수</strong> — 12/10(목) 새벽 FOMC(점도표), 06:15 브로드컴 실적, 07:30 엔비디아 10-Q 기한, 장중 한국 동시만기, 22:30 미국 11월 CPI",
+  "· <strong>시장 구조·패시브</strong> — 오늘(12/7) 나스닥·NYSE 23시간 거래 개시 및 12/11 KRICS 첫 적용 코스피200·코스닥150 정기변경·미 임시예산 만료"
+ ],
+ "indices": {
+  "headers": [
+   "지수 / 지표",
+   "12/4 종가",
+   "주간",
+   "금요일",
+   "YTD"
+  ],
+  "rows": [
+   {
+    "name": "KOSPI",
+    "close": "5,241.55",
+    "d1": "+6.63%",
+    "d1_tone": "up",
+    "mtd": "-5.01%",
+    "mtd_tone": "down",
+    "ytd": "+24.38%",
+    "ytd_tone": "up"
+   },
+   {
+    "name": "KOSDAQ",
+    "close": "711.39",
+    "d1": "+0.34%",
+    "d1_tone": "up",
+    "mtd": "-5.92%",
+    "mtd_tone": "down",
+    "ytd": "-23.13%",
+    "ytd_tone": "down"
+   },
+   {
+    "name": "S&P 500",
+    "close": "7,297.07",
+    "d1": "-0.01%",
+    "d1_tone": "down",
+    "mtd": "-1.47%",
+    "mtd_tone": "down",
+    "ytd": "+6.60%",
+    "ytd_tone": "up"
+   },
+   {
+    "name": "나스닥 종합",
+    "close": "24,186.78",
+    "d1": "+0.24%",
+    "d1_tone": "up",
+    "mtd": "-2.37%",
+    "mtd_tone": "down",
+    "ytd": "+4.07%",
+    "ytd_tone": "up"
+   },
+   {
+    "name": "다우존스",
+    "close": "50,760.79",
+    "d1": "-0.03%",
+    "d1_tone": "down",
+    "mtd": "-0.77%",
+    "mtd_tone": "down",
+    "ytd": "+5.61%",
+    "ytd_tone": "up"
+   },
+   {
+    "name": "필라델피아 반도체",
+    "close": "9,362.48",
+    "d1": "+1.91%",
+    "d1_tone": "up",
+    "mtd": "-6.40%",
+    "mtd_tone": "down",
+    "ytd": "+32.18%",
+    "ytd_tone": "up"
+   }
+  ],
+  "notes": [
+   {
+    "label": "주간 KOSPI 수급",
+    "h": "외국인 <strong>+67,479억원</strong> | 기관 <strong>-15,254억원</strong>"
+   },
+   {
+    "label": "한·미 국채금리",
+    "h": "미 10년 <strong>5.02%</strong> (<span class=\"num up\">+9bp</span>) · 미 2년 <strong>4.81%</strong> (<span class=\"num up\">+10bp</span>)<br> 한 10년 <strong>3.93%</strong> (<span class=\"num up\">+13bp</span>) · 한 3년 <strong>3.74%</strong> (<span class=\"num up\">+5bp</span>)"
+   },
+   {
+    "label": "환율 · 달러 · VIX",
+    "h": "원/달러 <strong>1,322.70원</strong> (<strong>-15.2원</strong>) | DXY <strong>104.90</strong> (+0.86%) | VIX <strong>21.67</strong>"
+   }
+  ]
+ },
+ "stocks": {
+  "items": [
+   {
+    "sector": "AI · 반도체",
+    "entries": [
+     {
+      "name": "마이크론",
+      "ticker": "MU",
+      "chg": "+12.39%",
+      "chg_val": 12.39,
+      "badge": true,
+      "tone": "up"
+     },
+     {
+      "name": "AMD",
+      "ticker": "AMD",
+      "chg": "+6.27%",
+      "chg_val": 6.27,
+      "badge": false,
+      "tone": "up"
+     },
+     {
+      "name": "엔비디아",
+      "ticker": "NVDA",
+      "chg": "-7.76%",
+      "chg_val": -7.76,
+      "badge": false,
+      "tone": "down"
+     }
+    ],
+    "note": "주 중반까지 메모리·AI 하드웨어 랠리 후 금요일 10-Q 연기·오픈AI 매출 보도로 급락. <strong>브로드컴 (AVGO)</strong>은 주간 +1.5%"
+   },
+   {
+    "sector": "빅테크 · AI",
+    "entries": [
+     {
+      "name": "앤트로픽",
+      "ticker": "ANTH",
+      "chg": "+37.1%",
+      "chg_val": 37.1,
+      "badge": true,
+      "tone": "up"
+     },
+     {
+      "name": "알파벳",
+      "ticker": "GOOGL",
+      "chg": "+3.8%",
+      "chg_val": 3.8,
+      "badge": false,
+      "tone": "up"
+     },
+     {
+      "name": "마이크로소프트",
+      "ticker": "MSFT",
+      "chg": "-8.7%",
+      "chg_val": -8.7,
+      "badge": false,
+      "tone": "down"
+     }
+    ],
+    "note": "AI 모델·클라우드 내 종목별 옥석 가리기. 오픈AI 수익성 우려 속에 <strong>오라클 (ORCL)</strong>도 주간 -9.0% 하락"
+   },
+   {
+    "sector": "산업재 · 소비",
+    "entries": [
+     {
+      "name": "캐터필러",
+      "ticker": "CAT",
+      "chg": "+4.42%",
+      "chg_val": 4.42,
+      "badge": false,
+      "tone": "up"
+     },
+     {
+      "name": "보잉",
+      "ticker": "BA",
+      "chg": "+3.91%",
+      "chg_val": 3.91,
+      "badge": false,
+      "tone": "up"
+     },
+     {
+      "name": "월마트",
+      "ticker": "WMT",
+      "chg": "-5.21%",
+      "chg_val": -5.21,
+      "badge": false,
+      "tone": "down"
+     }
+    ],
+    "note": "경기민감주(산업재)로 매수세가 확산된 반면 필수소비재·헬스케어(<strong>존슨앤존슨 (JNJ)</strong> -4.39%)는 주간 약세"
+   },
+   {
+    "sector": "국내 증시",
+    "entries": [
+     {
+      "name": "SK하이닉스",
+      "ticker": "000660",
+      "chg": "+14.13%",
+      "chg_val": 14.13,
+      "badge": true,
+      "tone": "up"
+     },
+     {
+      "name": "삼성전자",
+      "ticker": "005930",
+      "chg": "+6.35%",
+      "chg_val": 6.35,
+      "badge": false,
+      "tone": "up"
+     }
+    ],
+    "note": "증안펀드 가동 기대와 외국인 순매수로 목요일까지 급등한 뒤, 금요일(삼전 -6.07%·닉스 -6.28%) 매도 사이드카에도 주간 상승 마감"
+   }
+  ]
+ },
+ "calendar": {
+  "headers": [
+   "일시 (KST)",
+   "주요 지표 · 이벤트",
+   "예상 / 비고"
+  ],
+  "items": [
+   {
+    "when": "12/7(월) 11:00",
+    "event": "나스닥·NYSE Arca 23시간 거래 개시",
+    "note": "화~금 10~11시 휴장",
+    "hl": true
+   },
+   {
+    "when": "12/7(월) 19:00",
+    "event": "유로존 3분기 GDP",
+    "note": "물가 3.7% 둔화",
+    "hl": true
+   },
+   {
+    "when": "12/8(화) 08:00",
+    "event": "한국 10월 국제수지 · 일본 3Q GDP(08:50)",
+    "note": "중국 11월 수출입",
+    "hl": false
+   },
+   {
+    "when": "12/8(화) 22:30",
+    "event": "미국 10월 무역수지",
+    "note": "직전 -1,050억$",
+    "hl": false
+   },
+   {
+    "when": "12/9(수) 08:00",
+    "event": "한국 3Q GDP 잠정치 · 시놉시스(SNPS) 실적",
+    "note": "중국 11월 CPI·PPI",
+    "hl": false
+   },
+   {
+    "when": "12/10(목) 04:00",
+    "event": "★ 미국 FOMC 금리 결정 & 의장 회견(04:30)",
+    "note": "+25bp(4.25%) 예상",
+    "hl": false
+   },
+   {
+    "when": "12/10(목) 06:15",
+    "event": "★ 브로드컴(AVGO) · 어도비(ADBE) 실적",
+    "note": "07:00 컨콜",
+    "hl": false
+   },
+   {
+    "when": "12/10(목) 07:30",
+    "event": "★ 엔비디아(NVDA) 10-Q 연장 제출 기한",
+    "note": "기한 내 공시 여부",
+    "hl": false
+   },
+   {
+    "when": "12/10(목) 장중",
+    "event": "한국 선물·옵션 동시 만기 & TSMC 11월 매출",
+    "note": "정기변경 리밸런싱",
+    "hl": false
+   },
+   {
+    "when": "12/10(목) 22:30",
+    "event": "★ 미국 11월 소비자물가(CPI) & 실업수당",
+    "note": "직전 전월비 +0.4%",
+    "hl": false
+   },
+   {
+    "when": "12/11(금) 09:00",
+    "event": "코스피200·코스닥150 정기변경 & 1~10일 수출입",
+    "note": "코스트코 실적(06:15)",
+    "hl": false
+   },
+   {
+    "when": "12/11(금) 현지",
+    "event": "미국 연방정부 임시예산 효력 종료",
+    "note": "셧다운 협상 변수",
+    "hl": false
+   }
+  ]
+ },
+ "top3": [
+  {
+   "no": "1",
+   "head": "12/10(목) 04:00 FOMC 점도표 & 22:30 미국 11월 CPI",
+   "sub": "",
+   "body": "이번 FOMC 25bp 인상(상단 4.25%) 자체는 선반영된 만큼, 9월 점도표(2027년 4.375%)와 시장 기대(4.875%) 간 괴리를 얼마나 좁히느냐가 핵심입니다. 👉 관전 포인트: 새벽 기자회견 직후 같은 날 밤 11월 CPI가 발표되므로, 금리·달러 방향이 당일 두 차례 재조정될 여지에 유의해야 합니다.",
+   "chg": "",
+   "tone": "",
+   "name": "12/10(목) 04:00 FOMC 점도표 & 22:30 미국 11월 CPI"
+  },
+  {
+   "no": "2",
+   "head": "12/10(목) 06:15 브로드컴(AVGO) 실적 & 07:30 엔비디아(NVDA) 10-Q 기한",
+   "sub": "",
+   "body": "지난주 금요일 반도체 급락의 도화선이 된 AI 수익성·회계 불확실성을 확인하는 자리입니다. 엔비디아는 CEO 독립조사·내부통제 취약점 사유로 10-Q 제출을 12/10 07:30까지 연장한 상태입니다. 👉 관전 포인트: 브로드컴의 맞춤형 AI 칩 가이던스와 현지 12/10 발표되는 TSMC (TSM) 11월 매출이 국내 반도체 대형주 투자심리에 직결됩니다.",
+   "chg": "",
+   "tone": "",
+   "name": "12/10(목) 06:15 브로드컴(AVGO) 실적 & 07:30 엔비디아(NVDA) 10-Q 기한"
+  },
+  {
+   "no": "3",
+   "head": "12/10(목) 네 마녀의 날 & 12/11(금) 코스피200",
+   "sub": "코스닥150 정기변경",
+   "body": "선물·옵션 동시만기와 새 산업분류(KRICS)가 첫 적용되는 지수 리밸런싱(추종 ETF 약 88.1조원 영향)이 맞물립니다. 코스피200에는 대덕전자·일진전기·두산퓨얼셀 등 11종목이 편입되고 SK아이이테크놀로지·영풍 등 12종목이 편출됩니다. 👉 관전 포인트: 패시브 리밸런싱 물량이 집중되는 12/10 장 마감 동시호가 변동성과 미국 연방정부 임시예산 만료(현지 12/11) 협상을 함께 점검할 필요가 있습니다.",
+   "chg": "",
+   "tone": "",
+   "name": "12/10(목) 네 마녀의 날 & 12/11(금) 코스피200"
+  }
+ ],
+ "sections": [
+  {
+   "no": "01",
+   "title": "전주(11/30~12/4) 한·미 지수 & 수급 리뷰",
+   "kind": "indices",
+   "blocks": [
+    {
+     "t": "p",
+     "h": "한국거래소·서울외환시장·Yahoo Finance·History of Market 기준 · 12/4(금) 마감 · 주간 등락률은 11/27 종가 대비"
+    },
+    {
+     "t": "table",
+     "table": {
+      "rows": [
+       {
+        "header": true,
+        "hl": false,
+        "cells": [
+         {
+          "h": "지수 / 지표",
+          "t": "지수 / 지표",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         },
+         {
+          "h": "12/4 종가",
+          "t": "12/4 종가",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "주간",
+          "t": "주간",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "금요일",
+          "t": "금요일",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "YTD",
+          "t": "YTD",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "KOSPI",
+          "t": "KOSPI",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "5,241.55",
+          "t": "5,241.55",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+6.63%",
+          "t": "+6.63%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-5.01%",
+          "t": "-5.01%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+24.38%",
+          "t": "+24.38%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "KOSDAQ",
+          "t": "KOSDAQ",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "711.39",
+          "t": "711.39",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+0.34%",
+          "t": "+0.34%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-5.92%",
+          "t": "-5.92%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-23.13%",
+          "t": "-23.13%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "S&amp;P 500",
+          "t": "S&P 500",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "7,297.07",
+          "t": "7,297.07",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-0.01%",
+          "t": "-0.01%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-1.47%",
+          "t": "-1.47%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+6.60%",
+          "t": "+6.60%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "나스닥 종합",
+          "t": "나스닥 종합",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "24,186.78",
+          "t": "24,186.78",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+0.24%",
+          "t": "+0.24%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-2.37%",
+          "t": "-2.37%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+4.07%",
+          "t": "+4.07%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "다우존스",
+          "t": "다우존스",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "50,760.79",
+          "t": "50,760.79",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-0.03%",
+          "t": "-0.03%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-0.77%",
+          "t": "-0.77%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+5.61%",
+          "t": "+5.61%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "필라델피아 반도체",
+          "t": "필라델피아 반도체",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "9,362.48",
+          "t": "9,362.48",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+1.91%",
+          "t": "+1.91%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "-6.40%",
+          "t": "-6.40%",
+          "tone": "down",
+          "colspan": 1,
+          "align": "right"
+         },
+         {
+          "h": "+32.18%",
+          "t": "+32.18%",
+          "tone": "up",
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "주간 KOSPI 수급",
+          "t": "주간 KOSPI 수급",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "외국인 <strong>+67,479억원</strong> | 기관 <strong>-15,254억원</strong>",
+          "t": "외국인 +67,479억원 | 기관 -15,254억원",
+          "tone": null,
+          "colspan": 4,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "한·미 국채금리",
+          "t": "한·미 국채금리",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "미 10년 <strong>5.02%</strong> (<span class=\"num up\">+9bp</span>) · 미 2년 <strong>4.81%</strong> (<span class=\"num up\">+10bp</span>)<br> 한 10년 <strong>3.93%</strong> (<span class=\"num up\">+13bp</span>) · 한 3년 <strong>3.74%</strong> (<span class=\"num up\">+5bp</span>)",
+          "t": "미 10년 5.02% (+9bp) · 미 2년 4.81% (+10bp)\n한 10년 3.93% (+13bp) · 한 3년 3.74% (+5bp)",
+          "tone": null,
+          "colspan": 4,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "환율 · 달러 · VIX",
+          "t": "환율 · 달러 · VIX",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "원/달러 <strong>1,322.70원</strong> (<strong>-15.2원</strong>) | DXY <strong>104.90</strong> (+0.86%) | VIX <strong>21.67</strong>",
+          "t": "원/달러 1,322.70원 (-15.2원) | DXY 104.90 (+0.86%) | VIX 21.67",
+          "tone": null,
+          "colspan": 4,
+          "align": "right"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "h": "<strong>📊 지난주 미국 섹터 ETF 주간 흐름:</strong> 반도체 <strong>SOXX</strong> <span class=\"num up\">+2.63%</span> (금 -6.59%) · 산업재 <strong>XLI</strong> <span class=\"num up\">+3.58%</span> · 기술 <strong>XLK</strong> <span class=\"num up\">+3.47%</span> · 유틸리티 <strong>XLU</strong> <span class=\"num up\">+1.78%</span> · 헬스케어 <strong>XLV</strong> <span class=\"num down\">-1.09%</span> · 금융 <strong>XLF</strong> <span class=\"num down\">-1.10%</span>"
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "02",
+   "title": "전주 매크로 · 원자재 · 가상자산 핵심",
+   "kind": "macro",
+   "blocks": [
+    {
+     "t": "table",
+     "table": {
+      "rows": [
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "고용 · 금리 미 11월 비농업 <span class=\"num down\">-6천명</span> (예상 +8.6만)<br> 실업률 4.0% · 12월 인상 확률 90%+",
+          "t": "고용 · 금리\n미 11월 비농업 -6천명 (예상 +8.6만)\n실업률 4.0% · 12월 인상 확률 90%+",
+          "tone": null,
+          "colspan": 1,
+          "align": "",
+          "label": "고용 · 금리",
+          "lines": [
+           "미 11월 비농업 <span class=\"num down\">-6천명</span> (예상 +8.6만)",
+           "실업률 4.0% · 12월 인상 확률 90%+"
+          ]
+         },
+         {
+          "t": "",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "원자재 (WTI · 금) WTI $83.15 <span class=\"num up\">(+0.08%w/w)</span><br> 금(현물) $3,784.77 <span class=\"num up\">(+6.13%w/w)</span>",
+          "t": "원자재 (WTI · 금)\nWTI $83.15 (+0.08%w/w)\n금(현물) $3,784.77 (+6.13%w/w)",
+          "tone": null,
+          "colspan": 1,
+          "align": "",
+          "label": "원자재 (WTI · 금)",
+          "lines": [
+           "WTI $83.15 <span class=\"num up\">(+0.08%w/w)</span>",
+           "금(현물) $3,784.77 <span class=\"num up\">(+6.13%w/w)</span>"
+          ]
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "t": "",
+          "tone": null,
+          "colspan": 3,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "가상자산 (금요일 급락 · 위험회피) BTC $48,017 <span class=\"num down\">(-18.94%w/w, 2년 만 5만달러 하회)</span> · ETH $1,503 <span class=\"num down\">(-8.70%w/w)</span>",
+          "t": "가상자산 (금요일 급락 · 위험회피)\nBTC $48,017 (-18.94%w/w, 2년 만 5만달러 하회) · ETH $1,503 (-8.70%w/w)",
+          "tone": null,
+          "colspan": 3,
+          "align": "",
+          "label": "가상자산 (금요일 급락 · 위험회피)",
+          "lines": [
+           "BTC $48,017 <span class=\"num down\">(-18.94%w/w, 2년 만 5만달러 하회)</span> · ETH $1,503 <span class=\"num down\">(-8.70%w/w)</span>"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "h": "주 초중반 견조한 ISM 제조업(55.4)·구인건수와 중동 유가 급등으로 미 10년물 금리가 5.08%까지 올랐으나, 금요일 11월 비농업 고용 감소(-6천명)와 기술주 투매가 겹치며 금리 오름폭을 일부 반납했습니다. 한편 금리·달러(+0.86%) 강세 속에서도 원/달러 환율은 15.2원 하락하며 원화가 뚜렷한 강세를 보였습니다."
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "03",
+   "title": "전주 섹터 및 특징 종목 흐름",
+   "kind": "stocks",
+   "blocks": [
+    {
+     "t": "table",
+     "table": {
+      "rows": [
+       {
+        "header": true,
+        "hl": false,
+        "cells": [
+         {
+          "h": "섹터",
+          "t": "섹터",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         },
+         {
+          "h": "대표 종목 (티커) · 주간",
+          "t": "대표 종목 (티커) · 주간",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         },
+         {
+          "h": "핵심 흐름",
+          "t": "핵심 흐름",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "AI · 반도체",
+          "t": "AI · 반도체",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "<strong>마이크론 (MU)</strong> <span class=\"badge badge-up\">+12.39%</span><br> <strong>AMD (AMD)</strong> <span class=\"num up\">+6.27%</span><br> <strong>엔비디아 (NVDA)</strong> <span class=\"num down\">-7.76%</span>",
+          "t": "마이크론 (MU) +12.39%\nAMD (AMD) +6.27%\n엔비디아 (NVDA) -7.76%",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "주 중반까지 메모리·AI 하드웨어 랠리 후 금요일 10-Q 연기·오픈AI 매출 보도로 급락. <strong>브로드컴 (AVGO)</strong>은 주간 +1.5%",
+          "t": "주 중반까지 메모리·AI 하드웨어 랠리 후 금요일 10-Q 연기·오픈AI 매출 보도로 급락. 브로드컴 (AVGO)은 주간 +1.5%",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "빅테크 · AI",
+          "t": "빅테크 · AI",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "<strong>앤트로픽 (ANTH)</strong> <span class=\"badge badge-up\">+37.1%</span><br> <strong>알파벳 (GOOGL)</strong> <span class=\"num up\">+3.8%</span><br> <strong>마이크로소프트 (MSFT)</strong> <span class=\"num down\">-8.7%</span>",
+          "t": "앤트로픽 (ANTH) +37.1%\n알파벳 (GOOGL) +3.8%\n마이크로소프트 (MSFT) -8.7%",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "AI 모델·클라우드 내 종목별 옥석 가리기. 오픈AI 수익성 우려 속에 <strong>오라클 (ORCL)</strong>도 주간 -9.0% 하락",
+          "t": "AI 모델·클라우드 내 종목별 옥석 가리기. 오픈AI 수익성 우려 속에 오라클 (ORCL)도 주간 -9.0% 하락",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "산업재 · 소비",
+          "t": "산업재 · 소비",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "<strong>캐터필러 (CAT)</strong> <span class=\"num up\">+4.42%</span><br> <strong>보잉 (BA)</strong> <span class=\"num up\">+3.91%</span><br> <strong>월마트 (WMT)</strong> <span class=\"num down\">-5.21%</span>",
+          "t": "캐터필러 (CAT) +4.42%\n보잉 (BA) +3.91%\n월마트 (WMT) -5.21%",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "경기민감주(산업재)로 매수세가 확산된 반면 필수소비재·헬스케어(<strong>존슨앤존슨 (JNJ)</strong> -4.39%)는 주간 약세",
+          "t": "경기민감주(산업재)로 매수세가 확산된 반면 필수소비재·헬스케어(존슨앤존슨 (JNJ) -4.39%)는 주간 약세",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "국내 증시",
+          "t": "국내 증시",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "<strong>SK하이닉스 (000660)</strong> <span class=\"badge badge-up\">+14.13%</span><br> <strong>삼성전자 (005930)</strong> <span class=\"num up\">+6.35%</span>",
+          "t": "SK하이닉스 (000660) +14.13%\n삼성전자 (005930) +6.35%",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "증안펀드 가동 기대와 외국인 순매수로 목요일까지 급등한 뒤, 금요일(삼전 -6.07%·닉스 -6.28%) 매도 사이드카에도 주간 상승 마감",
+          "t": "증안펀드 가동 기대와 외국인 순매수로 목요일까지 급등한 뒤, 금요일(삼전 -6.07%·닉스 -6.28%) 매도 사이드카에도 주간 상승 마감",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "04",
+   "title": "이번 주 핵심 체크포인트 TOP 3",
+   "kind": "top3",
+   "blocks": [
+    {
+     "t": "p",
+     "h": "<strong>1️⃣ 12/10(목) 04:00 FOMC 점도표 &amp; 22:30 미국 11월 CPI</strong><br> 이번 FOMC 25bp 인상(상단 4.25%) 자체는 선반영된 만큼, 9월 점도표(2027년 4.375%)와 시장 기대(4.875%) 간 괴리를 얼마나 좁히느냐가 핵심입니다.<br> 👉 관전 포인트: 새벽 기자회견 직후 같은 날 밤 11월 CPI가 발표되므로, 금리·달러 방향이 당일 두 차례 재조정될 여지에 유의해야 합니다."
+    },
+    {
+     "t": "p",
+     "h": "<strong>2️⃣ 12/10(목) 06:15 브로드컴(AVGO) 실적 &amp; 07:30 엔비디아(NVDA) 10-Q 기한</strong><br> 지난주 금요일 반도체 급락의 도화선이 된 AI 수익성·회계 불확실성을 확인하는 자리입니다. 엔비디아는 CEO 독립조사·내부통제 취약점 사유로 10-Q 제출을 12/10 07:30까지 연장한 상태입니다.<br> 👉 관전 포인트: 브로드컴의 맞춤형 AI 칩 가이던스와 현지 12/10 발표되는 <strong>TSMC (TSM)</strong> 11월 매출이 국내 반도체 대형주 투자심리에 직결됩니다."
+    },
+    {
+     "t": "p",
+     "h": "<strong>3️⃣ 12/10(목) 네 마녀의 날 &amp; 12/11(금) 코스피200·코스닥150 정기변경</strong><br> 선물·옵션 동시만기와 새 산업분류(KRICS)가 첫 적용되는 지수 리밸런싱(추종 ETF 약 88.1조원 영향)이 맞물립니다. 코스피200에는 <strong>대덕전자·일진전기·두산퓨얼셀</strong> 등 11종목이 편입되고 <strong>SK아이이테크놀로지·영풍</strong> 등 12종목이 편출됩니다.<br> 👉 관전 포인트: 패시브 리밸런싱 물량이 집중되는 12/10 장 마감 동시호가 변동성과 미국 연방정부 임시예산 만료(현지 12/11) 협상을 함께 점검할 필요가 있습니다."
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "05",
+   "title": "국내 증시 영향 & ETF · 자산관리 체크리스트",
+   "kind": "korea",
+   "blocks": [
+    {
+     "t": "p",
+     "h": "오늘(12/7)부터 나스닥·NYSE Arca 23시간 거래(한국시간 월 11:00~토 10:00, 화~금 10~11시 휴장)가 시작돼 한국 낮 시간대 미국발 뉴스가 미국 기술주와 국내 증시에 실시간으로 연동될 수 있습니다. 12/10(목) 이벤트 집중 구간을 앞두고 단기 방향성 베팅보다 포트폴리오 내 현금성·단기채 ETF와 리밸런싱 수급 영향을 점검해 볼 구간입니다."
+    },
+    {
+     "t": "p",
+     "h": "<strong>✅ 이번 주 실전 체크 3가지</strong><br> 1. <strong>금리·환율 헤지</strong> — 12/10 FOMC·CPI 전후 변동성에 대비해 머니마켓·단기채 ETF 비중 및 원화 강세(1,322원대) 구간 환노출 여부 점검<br> 2. <strong>만기·정기변경 수급</strong> — 12/10 장 막판 코스피200·코스닥150 편출입 종목(AI 인프라·전력기기 편입 vs 2차전지·소재 일부 편출) 패시브 수급 확인<br> 3. <strong>미 임시예산 만료</strong> — 현지 12/11 연방정부 임시예산 종료 전 추가 예산안 합의 여부에 따른 다음 주 경제지표 지연 가능성 체크"
+    },
+    {
+     "t": "panel",
+     "label": "🎤 30초 멘트",
+     "blocks": [
+      {
+       "t": "p",
+       "h": "지난주 코스피가 6.6% 급반등했지만 금요일 엔비디아 악재로 다시 숨 고르기에 들어갔습니다. 이번 주는 목요일 하루에 FOMC, 브로드컴 실적, 엔비디아 10-Q, 미국 CPI와 국내 동시만기가 모두 몰려 있어, 수요일 밤부터 목요일 장 마감까지가 연말 장세의 핵심 분기점이 될 전망입니다."
+      }
+     ]
+    },
+    {
+     "t": "panel",
+     "label": "🧭 금주 체크 테마",
+     "blocks": [
+      {
+       "t": "chips",
+       "items": [
+        "AI 반도체 실적·공시",
+        "만기·KRICS 정기변경",
+        "단기채·파킹형 ETF"
+       ]
+      }
+     ]
+    }
+   ],
+   "table_parsed": true
+  },
+  {
+   "no": "06",
+   "title": "금주 주요 경제지표 · 이벤트 일정 (KST)",
+   "kind": "calendar",
+   "blocks": [
+    {
+     "t": "table",
+     "table": {
+      "rows": [
+       {
+        "header": true,
+        "hl": false,
+        "cells": [
+         {
+          "h": "일시 (KST)",
+          "t": "일시 (KST)",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         },
+         {
+          "h": "주요 지표 · 이벤트",
+          "t": "주요 지표 · 이벤트",
+          "tone": null,
+          "colspan": 1,
+          "align": "left"
+         },
+         {
+          "h": "예상 / 비고",
+          "t": "예상 / 비고",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": true,
+        "cells": [
+         {
+          "h": "12/7(월) 11:00",
+          "t": "12/7(월) 11:00",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "나스닥·NYSE Arca 23시간 거래 개시",
+          "t": "나스닥·NYSE Arca 23시간 거래 개시",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "화~금 10~11시 휴장",
+          "t": "화~금 10~11시 휴장",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": true,
+        "cells": [
+         {
+          "h": "12/7(월) 19:00",
+          "t": "12/7(월) 19:00",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "유로존 3분기 GDP",
+          "t": "유로존 3분기 GDP",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "물가 3.7% 둔화",
+          "t": "물가 3.7% 둔화",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/8(화) 08:00",
+          "t": "12/8(화) 08:00",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "한국 10월 국제수지 · 일본 3Q GDP(08:50)",
+          "t": "한국 10월 국제수지 · 일본 3Q GDP(08:50)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "중국 11월 수출입",
+          "t": "중국 11월 수출입",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/8(화) 22:30",
+          "t": "12/8(화) 22:30",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "미국 10월 무역수지",
+          "t": "미국 10월 무역수지",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "직전 -1,050억$",
+          "t": "직전 -1,050억$",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/9(수) 08:00",
+          "t": "12/9(수) 08:00",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "한국 3Q GDP 잠정치 · 시놉시스(SNPS) 실적",
+          "t": "한국 3Q GDP 잠정치 · 시놉시스(SNPS) 실적",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "중국 11월 CPI·PPI",
+          "t": "중국 11월 CPI·PPI",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/10(목) 04:00",
+          "t": "12/10(목) 04:00",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "★ 미국 FOMC 금리 결정 &amp; 의장 회견(04:30)",
+          "t": "★ 미국 FOMC 금리 결정 & 의장 회견(04:30)",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "+25bp(4.25%) 예상",
+          "t": "+25bp(4.25%) 예상",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/10(목) 06:15",
+          "t": "12/10(목) 06:15",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "★ 브로드컴(AVGO) · 어도비(ADBE) 실적",
+          "t": "★ 브로드컴(AVGO) · 어도비(ADBE) 실적",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "07:00 컨콜",
+          "t": "07:00 컨콜",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/10(목) 07:30",
+          "t": "12/10(목) 07:30",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "★ 엔비디아(NVDA) 10-Q 연장 제출 기한",
+          "t": "★ 엔비디아(NVDA) 10-Q 연장 제출 기한",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "기한 내 공시 여부",
+          "t": "기한 내 공시 여부",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/10(목) 장중",
+          "t": "12/10(목) 장중",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "한국 선물·옵션 동시 만기 &amp; TSMC 11월 매출",
+          "t": "한국 선물·옵션 동시 만기 & TSMC 11월 매출",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "정기변경 리밸런싱",
+          "t": "정기변경 리밸런싱",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/10(목) 22:30",
+          "t": "12/10(목) 22:30",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "★ 미국 11월 소비자물가(CPI) &amp; 실업수당",
+          "t": "★ 미국 11월 소비자물가(CPI) & 실업수당",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "직전 전월비 +0.4%",
+          "t": "직전 전월비 +0.4%",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/11(금) 09:00",
+          "t": "12/11(금) 09:00",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "코스피200·코스닥150 정기변경 &amp; 1~10일 수출입",
+          "t": "코스피200·코스닥150 정기변경 & 1~10일 수출입",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "코스트코 실적(06:15)",
+          "t": "코스트코 실적(06:15)",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       },
+       {
+        "header": false,
+        "hl": false,
+        "cells": [
+         {
+          "h": "12/11(금) 현지",
+          "t": "12/11(금) 현지",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "미국 연방정부 임시예산 효력 종료",
+          "t": "미국 연방정부 임시예산 효력 종료",
+          "tone": null,
+          "colspan": 1,
+          "align": ""
+         },
+         {
+          "h": "셧다운 협상 변수",
+          "t": "셧다운 협상 변수",
+          "tone": null,
+          "colspan": 1,
+          "align": "right"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "table_parsed": true
+  }
+ ],
+ "source": "downloads/morning-briefing-card-2026-12-07.html",
+ "script30": "지난주 코스피가 6.6% 급반등했지만 금요일 엔비디아 악재로 다시 숨 고르기에 들어갔습니다. 이번 주는 목요일 하루에 FOMC, 브로드컴 실적, 엔비디아 10-Q, 미국 CPI와 국내 동시만기가 모두 몰려 있어, 수요일 밤부터 목요일 장 마감까지가 연말 장세의 핵심 분기점이 될 전망입니다.",
+ "themes": [
+  "AI 반도체 실적·공시",
+  "만기·KRICS 정기변경",
+  "단기채·파킹형 ETF"
+ ],
+ "tape": [
+  {
+   "label": "미 10년물",
+   "value": "5.02%",
+   "tone": ""
+  },
+  {
+   "label": "미 2년물",
+   "value": "4.81%",
+   "tone": ""
+  },
+  {
+   "label": "VIX",
+   "value": "21.67",
+   "tone": ""
+  },
+  {
+   "label": "DXY",
+   "value": "104.90",
+   "tone": ""
+  },
+  {
+   "label": "원/달러",
+   "value": "1,322.70",
+   "tone": ""
+  },
+  {
+   "label": "WTI",
+   "value": "83.15",
+   "tone": ""
+  }
+ ],
+ "summary_text": "🌅 2026-12-07(월) 데일리 시황\n\n지난주 코스피 +6.63% 급반등에도 금요일 엔비디아 쇼크로 변동성 재확대 — 이번 주는 12/10(목) FOMC·CPI·AI 실적·국내 만기가 겹친 '슈퍼 목요일'이 분수령\n\n#12월FOMC·점도표 #엔비디아10Q·브로드컴 #네마녀의날·정기변경\n\n· 전주 시장 요약 — 코스피(+6.63%)는 외국인 6.7조 순매수로 4연승 후 금요일 5.01% 급락, S&P500(-0.01%)·나스닥(+0.24%)은 주간 보합권\n· 금주 최대 변수 — 12/10(목) 새벽 FOMC(점도표), 06:15 브로드컴 실적, 07:30 엔비디아 10-Q 기한, 장중 한국 동시만기, 22:30 미국 11월 CPI\n· 시장 구조·패시브 — 오늘(12/7) 나스닥·NYSE 23시간 거래 개시 및 12/11 KRICS 첫 적용 코스피200·코스닥150 정기변경·미 임시예산 만료\n\n· KOSPI: 5,241.55 (+6.63%)\n· KOSDAQ: 711.39 (+0.34%)\n· S&P 500: 7,297.07 (-0.01%)\n· 나스닥 종합: 24,186.78 (+0.24%)\n· 다우존스: 50,760.79 (-0.03%)\n· 필라델피아 반도체: 9,362.48 (+1.91%)\n\n오늘의 관심 종목\n1. 12/10(목) 04:00 FOMC 점도표 & 22:30 미국 11월 CPI\n2. 12/10(목) 06:15 브로드컴(AVGO) 실적 & 07:30 엔비디아(NVDA) 10-Q 기한\n3. 12/10(목) 네 마녀의 날 & 12/11(금) 코스피200"
+}
