@@ -825,6 +825,12 @@
   }
 
   /* ------------------------------------------------- 전체 캡처·공유 */
+  const INAPP_UA_RE = /KAKAOTALK|NAVER|FBAN|FBAV|FB_IAB|Instagram|Line\//i;
+
+  function isInAppBrowser() {
+    return INAPP_UA_RE.test(navigator.userAgent || "");
+  }
+
   async function captureBoard() {
     const btn = $("#captureBtn");
     if (!btn || btn.disabled) return;
@@ -869,6 +875,15 @@
       const filename = `briefing-${date}.png`;
       const title = `데일리 글로벌 & 국내 시황 보드 · ${date}`;
       const file = new File([blob], filename, { type: "image/png" });
+      const inApp = isInAppBrowser();
+
+      // 인앱 브라우저(카카오톡·네이버·인스타 등)는 공유·다운로드가 막히므로
+      // 바로 전체 화면 미리보기 모달로 안내한다.
+      if (inApp) {
+        openCaptureModal(canvas.toDataURL("image/png"), /KAKAOTALK/i.test(navigator.userAgent || ""));
+        toast("이미지를 준비했어요. 길게 눌러 저장하세요!");
+        return;
+      }
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
@@ -880,11 +895,20 @@
             toast("공유를 취소했습니다.");
             return;
           }
-          console.warn("공유에 실패해 PNG 다운로드로 전환합니다.", err);
+          console.warn("공유에 실패해 이미지 미리보기로 전환합니다.", err);
+          openCaptureModal(canvas.toDataURL("image/png"), false);
+          toast("공유가 막혀 이미지를 띄웠어요. 길게 눌러 저장하세요!");
+          return;
         }
       }
-      downloadBlob(blob, filename);
-      toast(`PNG 이미지로 저장했습니다. (${filename})`);
+      try {
+        downloadBlob(blob, filename);
+        toast(`PNG 이미지로 저장했습니다. (${filename})`);
+      } catch (err) {
+        console.warn("다운로드에 실패해 이미지 미리보기로 전환합니다.", err);
+        openCaptureModal(canvas.toDataURL("image/png"), false);
+        toast("다운로드가 막혀 이미지를 띄웠어요. 길게 눌러 저장하세요!");
+      }
     } catch (err) {
       console.error(err);
       toast("캡처에 실패했습니다. 잠시 후 다시 시도해 주세요.");
@@ -895,6 +919,35 @@
       btn.classList.remove("capturing");
       if (label) label.textContent = originalLabel || "전체 캡처";
     }
+  }
+
+  /* ------------------------------------------------- 캡처 미리보기 모달 (인앱 브라우저 폴백) */
+  function openCaptureModal(dataUrl, kakao) {
+    closeCaptureModal();
+    const modal = el(
+      '<div id="pickle-capture-modal" role="dialog" aria-modal="true" aria-label="보드 캡처 미리보기">' +
+        '<div class="pcm-hd"><strong>보드 캡처</strong>' +
+        '<button class="pcm-x" id="pcmClose" type="button" aria-label="닫기">✕</button></div>' +
+        '<p class="pcm-guide">이미지를 <b>길게 눌러 저장</b>하거나 카톡으로 바로 보낼 수 있어요</p>' +
+        '<div class="pcm-body"><img alt="시황 보드 캡처 이미지" src="' + dataUrl + '" /></div>' +
+        (kakao
+          ? '<a class="pcm-ext" href="kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href) + '">🌐 외부 브라우저로 열기</a>'
+          : "") +
+        "</div>"
+    );
+    document.body.appendChild(modal);
+    requestAnimationFrame(() => modal.classList.add("open"));
+    document.body.style.overflow = "hidden";
+    modal.querySelector("#pcmClose").addEventListener("click", closeCaptureModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeCaptureModal();
+    });
+  }
+
+  function closeCaptureModal() {
+    const modal = document.getElementById("pickle-capture-modal");
+    if (modal) modal.remove();
+    document.body.style.overflow = "";
   }
 
   function downloadBlob(blob, filename) {

@@ -573,3 +573,26 @@ table.dt .c{text-align:center}
   body{background:#fff; padding:0}
   .card,.hero{box-shadow:none; break-inside:avoid}
 }
+
+/* ---------- 캡처 미리보기 모달 (카카오톡 등 인앱 브라우저 폴백) ---------- */
+#pickle-capture-modal{
+  position:fixed; inset:0; z-index:120; display:flex; flex-direction:column; gap:9px;
+  background:rgba(5,10,22,.98); padding:14px 13px calc(14px + env(safe-area-inset-bottom, 0px));
+  opacity:0; transition:opacity .2s;
+}
+#pickle-capture-modal.open{opacity:1}
+#pickle-capture-modal .pcm-hd{display:flex; align-items:center; justify-content:space-between; color:#fff}
+#pickle-capture-modal .pcm-hd strong{font-size:14.5px; font-weight:800; letter-spacing:-.01em}
+#pickle-capture-modal .pcm-x{
+  min-width:38px; height:38px; border:0; border-radius:50%; background:rgba(255,255,255,.12);
+  color:#fff; font-size:15px; font-weight:700; cursor:pointer;
+}
+#pickle-capture-modal .pcm-guide{margin:0; text-align:center; color:#B8C6E2; font-size:12.5px; line-height:1.5}
+#pickle-capture-modal .pcm-guide b{color:#fff; font-weight:800}
+#pickle-capture-modal .pcm-body{flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; border-radius:12px; background:#fff}
+#pickle-capture-modal .pcm-body img{display:block; width:100%; height:auto}
+#pickle-capture-modal .pcm-ext{
+  flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:6px;
+  min-height:46px; border-radius:12px; text-decoration:none;
+  background:#FEE500; color:#181600; font-size:14px; font-weight:800;
+}
