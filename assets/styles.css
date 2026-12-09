@@ -99,6 +99,19 @@ s{color:var(--muted)}
 .btn-primary{background:linear-gradient(135deg,#1E3A8A,#1D4ED8); color:#fff; box-shadow:0 10px 22px -14px rgba(29,78,216,.9)}
 .btn-primary:hover{transform:translateY(-1px); box-shadow:0 14px 26px -14px rgba(29,78,216,.95)}
 .btn:active{transform:translateY(0)}
+.btn[disabled]{opacity:.62; cursor:progress; pointer-events:none}
+.btn.capturing{box-shadow:inset 0 0 0 1px #C7D2FE}
+
+/* ---------- 전체 캡처 모드 (html2canvas용) ---------- */
+html.capture-mode .dock,
+html.capture-mode .toast,
+html.capture-mode .topbar-actions,
+html.capture-mode .topbar-controls,
+html.capture-mode .jumps{display:none !important}
+html.capture-mode .tape{flex-wrap:wrap; white-space:normal; overflow:visible; row-gap:2px}
+html.capture-mode .topbar{position:static !important; background:#fff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important}
+html.capture-mode body{padding-bottom:0 !important}
+html.capture-mode .jump:hover{background:transparent !important}
 
 .tape{
   display:flex; align-items:center; gap:22px; overflow-x:auto; scrollbar-width:none;

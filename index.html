@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>" />
 <link rel="stylesheet" href="assets/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 </head>
 <body>
 
@@ -39,8 +40,8 @@
       <button class="btn btn-ghost" data-copy="link" title="현재 보드 링크 복사">
         <span aria-hidden="true">🔗</span><span class="btn-label">링크 복사</span>
       </button>
-      <button class="btn btn-ghost" data-copy="script" title="30초 고객 멘트 복사">
-        <span aria-hidden="true">🎤</span><span class="btn-label">30초 멘트</span>
+      <button class="btn btn-ghost" id="captureBtn" type="button" title="시황 보드 전체를 이미지로 캡처해 공유">
+        <span aria-hidden="true">📸</span><span class="btn-label">전체 캡처</span>
       </button>
       <button class="btn btn-primary" data-copy="summary" title="전체 요약 복사">
         <span aria-hidden="true">📋</span><span class="btn-label">전체 요약</span>

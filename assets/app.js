@@ -748,6 +748,10 @@
       handleCopy(copyBtn.dataset.copy);
       return;
     }
+    if (e.target.closest("#captureBtn")) {
+      captureBoard();
+      return;
+    }
     const schip = e.target.closest(".schip");
     if (schip) {
       state.sector = schip.dataset.sector;
@@ -818,6 +822,91 @@
       console.error(err);
       toast("복사에 실패했습니다. 브라우저 권한을 확인해 주세요.");
     }
+  }
+
+  /* ------------------------------------------------- 전체 캡처·공유 */
+  async function captureBoard() {
+    const btn = $("#captureBtn");
+    if (!btn || btn.disabled) return;
+    if (typeof html2canvas !== "function") {
+      toast("캡처 라이브러리를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      return;
+    }
+    const label = btn.querySelector(".btn-label");
+    const originalLabel = label ? label.textContent : "";
+    const scrollY = window.scrollY;
+    btn.disabled = true;
+    btn.classList.add("capturing");
+    if (label) label.textContent = "캡처 중…";
+    document.documentElement.classList.add("capture-mode");
+    window.scrollTo(0, 0);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    try {
+      const docEl = document.documentElement;
+      const shotOpts = (scale) => ({
+        scale,
+        useCORS: true,
+        logging: false,
+        backgroundColor: "#F2F5FA",
+        width: docEl.clientWidth,
+        height: document.body.scrollHeight,
+        windowWidth: docEl.clientWidth,
+        windowHeight: document.body.scrollHeight,
+        scrollX: 0,
+        scrollY: 0,
+      });
+      let canvas;
+      try {
+        canvas = await html2canvas(document.body, shotOpts(2));
+      } catch (firstErr) {
+        // 긴 페이지에서 메모리가 부족한 브라우저는 1배율로 한 번 더 시도한다.
+        console.warn("2배율 캡처 실패 — 1배율로 재시도합니다.", firstErr);
+        canvas = await html2canvas(document.body, shotOpts(1));
+      }
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("canvas.toBlob returned null");
+      const date = state.date || new Date().toISOString().slice(0, 10);
+      const filename = `briefing-${date}.png`;
+      const title = `데일리 글로벌 & 국내 시황 보드 · ${date}`;
+      const file = new File([blob], filename, { type: "image/png" });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title, text: title });
+          toast("공유 시트를 열었습니다.");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            toast("공유를 취소했습니다.");
+            return;
+          }
+          console.warn("공유에 실패해 PNG 다운로드로 전환합니다.", err);
+        }
+      }
+      downloadBlob(blob, filename);
+      toast(`PNG 이미지로 저장했습니다. (${filename})`);
+    } catch (err) {
+      console.error(err);
+      toast("캡처에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      document.documentElement.classList.remove("capture-mode");
+      window.scrollTo(0, scrollY);
+      btn.disabled = false;
+      btn.classList.remove("capturing");
+      if (label) label.textContent = originalLabel || "전체 캡처";
+    }
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
   async function copyText(text) {
