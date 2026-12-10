@@ -760,6 +760,38 @@ def lint(text: str, where: str):
     return hits
 
 
+README_RANGE_RE = re.compile(
+    r"^- \*\*기준일\*\*: 아카이브 \d{4}-\d{2}-\d{2} ~ \d{4}-\d{2}-\d{2} \(총 \d+일\)$",
+    re.M,
+)
+
+
+def update_readme_range(root: Path, index: list) -> None:
+    """data/index.json과 같은 목록으로 README.md의 아카이브 범위를 갱신한다.
+
+    index.json에 이미 있는 날짜만 쓰며, 값을 새로 만들지 않는다.
+    README가 없거나 기준일 줄 형식이 다르면 경고만 출력하고 넘어간다.
+    """
+    if not index:
+        return
+    readme = root / "README.md"
+    if not readme.exists():
+        print("[warn] README.md가 없어 아카이브 범위 갱신을 건너뜁니다.", file=sys.stderr)
+        return
+    text = readme.read_text(encoding="utf-8")
+    first = index[0]["date"]
+    last = index[-1]["date"]
+    new_line = f"- **기준일**: 아카이브 {first} ~ {last} (총 {len(index)}일)"
+    updated, n = README_RANGE_RE.subn(new_line, text, count=1)
+    if n == 0:
+        print("[warn] README.md에서 기준일 줄을 찾지 못해 갱신을 건너뜁니다.", file=sys.stderr)
+        return
+    if updated == text:
+        return
+    readme.write_text(updated, encoding="utf-8")
+    print(f"[ok] README 아카이브 범위 갱신: {first} ~ {last} (총 {len(index)}일)")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=str(DEFAULT_SRC))
@@ -831,6 +863,8 @@ def main(argv=None):
         "dates": index,
     }
     (out / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    update_readme_range(ROOT, index)
 
     if errors:
         print("[warn] errors:\n - " + "\n - ".join(errors), file=sys.stderr)
