@@ -1,7 +1,9 @@
 /* =========================================================================
-   데일리 글로벌 & 국내 시황 — A4 1장 리포트 PDF
+   데일리 글로벌 & 국내 시황 — A4 1장 리포트 PDF (프리미엄 리서치 톤)
    · 오프스크린 DOM(794x1123 = A4 비율)을 만들고 html2canvas → jsPDF 로 변환
    · 데이터: data/YYYY-MM-DD.json (build_briefings.py 생성)
+   · 디자인: 딥네이비(#0B192C) 풀폭 배너 + 골드(#C59B43) 포인트
+     (미니앱 report_pdf.py 와 같은 좌표계·같은 값을 쓴다)
    ========================================================================= */
 (() => {
   "use strict";
@@ -11,17 +13,28 @@
   const FAM =
     "'Pretendard','Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif";
 
-  const INK = "#0B132B";
+  /* ------------------------------------------------------------ 팔레트 */
+  const NAVY = "#0B192C";
+  const NAVY2 = "#162B4D";
+  const GOLD = "#C59B43";
+  const GOLD2 = "#B48A34";
+  const GOLD_SOFT = "#FBF6EA";
+  const GOLD_LINE = "#EADFC6";
+  const INK = "#0B192C";
   const INK2 = "#334155";
-  const MUTED = "#64748B";
-  const MUTED2 = "#94A3B8";
-  const LINE = "#E2E8F0";
-  const LINE2 = "#EEF2F7";
-  const BLUE = "#1D4ED8";
-  const BLUE_SOFT = "#EFF4FF";
-  const UP = "#D93025";
-  const DOWN = "#1D4ED8";
-  const SOFT = "#FBFCFE";
+  const BODY = "#4A5A70";
+  const MUTED = "#8494A8";
+  const MUTED2 = "#9FB0C4";
+  const HAIR = "#DCE3EE";
+  const HAIR2 = "#EEF2F7";
+  const PAPER = "#F7F9FC";
+  const UP = "#C92A2A";
+  const DOWN = "#1864AB";
+  const UP_BG = "#FBEDED";
+  const DOWN_BG = "#EAF1F9";
+  const HL_BG = "#FFF8E7";
+  const BANNER_META = "#9FB4CE";
+  const BANNER_DIV = "#2E4162";
 
   /* ------------------------------------------------------------- helpers */
   function strip(h) {
@@ -93,7 +106,7 @@
   // sep:false 는 앞 구간과 구분자 없이 붙여 쓴다(종목명 + 등락률).
   function richLine(segs, font, maxW, sep) {
     const sepW = measure(sep, font);
-    const gap = parseFloat(font.match(/([\d.]+)px/)[1]) * 0.26;
+    const gap = parseFloat(font.match(/([\d.]+)px/)[1]) * 0.44;
     const out = [];
     let used = 0;
     for (const sg of segs) {
@@ -119,7 +132,7 @@
     let html = "";
     out.forEach((sg, i) => {
       if (i) html += sg.sep === false ? " " : `<span style="color:${MUTED2}">${esc(sep)}</span>`;
-      html += `<span style="color:${sg.color || INK2};font-weight:${sg.bold ? 800 : 600}">${esc(sg.text)}</span>`;
+      html += `<span style="color:${sg.color || BODY};font-weight:${sg.bold ? 800 : 400}">${esc(sg.text)}</span>`;
     });
     return html;
   }
@@ -130,6 +143,12 @@
     return "";
   };
   const colorOf = (tone) => (tone === "up" ? UP : tone === "down" ? DOWN : INK2);
+  const badgeStyle = (tone) =>
+    tone === "up"
+      ? `background:${UP_BG};color:${UP}`
+      : tone === "down"
+        ? `background:${DOWN_BG};color:${DOWN}`
+        : `color:${MUTED}`;
 
   /* --------------------------------------------------------------- model */
   function model(d) {
@@ -180,7 +199,7 @@
     else if (tape["원/달러"]) metrics.push({ k: "원/달러", v: tape["원/달러"], c: "", tone: "" });
 
     const y10m = fullText.match(/미\s*10년물?\s*([\d.]+%)\s*\(([^)]*)\)/);
-    if (y10m) metrics.push({ k: "미 10년", v: y10m[1], c: y10m[2], tone: toneOf(y10m[2].replace(/[^+\-]/g, "") ) });
+    if (y10m) metrics.push({ k: "미 10년", v: y10m[1], c: y10m[2], tone: toneOf(y10m[2].replace(/[^+\-▼▲]/g, "")) });
     else if (tape["미 10년물"]) metrics.push({ k: "미 10년", v: tape["미 10년물"], c: "", tone: "" });
 
     const vixm = fullText.match(/VIX\s*([\d.,]+)\s*\(([^)]*)\)/);
@@ -220,12 +239,13 @@
       return { name: name || head, chg, tone: t.tone || toneOf(chg), sub: strip(t.sub), body: strip(t.body) };
     });
 
+    // 강조(hl) 일정은 반드시 담되, 표시는 시간순 그대로.
     const cal = (d.calendar && d.calendar.items) || [];
-    const events = cal
-      .filter((c) => c.hl)
-      .concat(cal.filter((c) => !c.hl))
-      .slice(0, 5)
-      .map((c) => ({ when: strip(c.when), event: strip(c.event), note: strip(c.note) }));
+    const ordered = cal.filter((c) => c.hl).concat(cal.filter((c) => !c.hl)).slice(0, 5);
+    const events = ordered
+      .map((c, i) => ({ c, i }))
+      .sort((a, b) => cal.indexOf(a.c) - cal.indexOf(b.c))
+      .map(({ c }) => ({ when: strip(c.when), event: strip(c.event), note: strip(c.note), hl: !!c.hl }));
 
     const asof = strip(d.as_of || "");
     const bits = asof.split("·").map((x) => x.trim()).filter(Boolean);
@@ -265,84 +285,104 @@
     st.id = "rp-pdf-style";
     st.textContent = `
 #rp-pdf{width:${W}px; min-height:${H}px; background:#FFFFFF; color:${INK};
-  font-family:${FAM}; box-sizing:border-box; padding:${q(26)} ${q(30)} ${q(20)};
+  font-family:${FAM}; box-sizing:border-box; padding:0 0 ${q(18)} 0;
   -webkit-font-smoothing:antialiased; letter-spacing:0; word-break:keep-all; overflow:hidden;}
 #rp-pdf *{box-sizing:border-box; margin:0; padding:0;}
 #rp-pdf .n{font-variant-numeric:tabular-nums; font-feature-settings:"tnum";}
-#rp-pdf .hd{display:flex; align-items:flex-end; justify-content:space-between; gap:${q(14)};
-  border-bottom:${q(2.5)} solid ${INK}; padding-bottom:${q(9)};}
-#rp-pdf .kicker{font-size:${q(8)}; font-weight:800; letter-spacing:1.6px; color:${BLUE};}
-#rp-pdf .title{font-size:${q(19)}; font-weight:900; letter-spacing:-.6px; color:${INK}; margin-top:${q(2)}; line-height:1.25; display:flex; align-items:center; gap:${q(7)};}
-#rp-pdf .title svg{flex:none; display:block;}
-#rp-pdf .hdr{text-align:right; flex:none;}
-#rp-pdf .date{font-size:${q(14)}; font-weight:900; letter-spacing:-.4px;}
-#rp-pdf .asof{font-size:${q(8)}; color:${MUTED}; margin-top:${q(3)}; line-height:1.45;}
-#rp-pdf .sh{display:flex; align-items:center; gap:${q(6)}; margin:${q(13)} 0 ${q(6)};}
-#rp-pdf .no{font-size:${q(7.5)}; font-weight:900; color:#fff; background:${INK}; border-radius:${q(3)};
-  padding:${q(2)} ${q(4.5)}; line-height:1;}
-#rp-pdf .st{font-size:${q(10.5)}; font-weight:900; letter-spacing:-.35px; color:${INK};}
-#rp-pdf .sl{font-size:${q(6.5)}; font-weight:800; letter-spacing:1.1px; color:${MUTED2};}
-#rp-pdf .rule{flex:1; height:1px; background:${LINE};}
-#rp-pdf .head{font-size:${q(11.5)}; font-weight:800; line-height:1.5; letter-spacing:-.35px; color:${INK};}
-#rp-pdf .cps{margin-top:${q(5)}; display:flex; flex-direction:column; gap:${q(3)};}
-#rp-pdf .cp{display:flex; gap:${q(6)}; font-size:${q(8.8)}; line-height:1.5; color:${INK2};}
-#rp-pdf .cp b{flex:none; font-weight:900; color:${INK}; min-width:${q(30)};}
-#rp-pdf .tags{display:flex; gap:${q(4)}; flex-wrap:wrap; margin-top:${q(6)};}
-#rp-pdf .tag{font-size:${q(7.5)}; font-weight:800; color:${BLUE}; background:${BLUE_SOFT};
-  border-radius:99px; padding:${q(1.5)} ${q(7)};}
-#rp-pdf .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:${q(5)};}
-#rp-pdf .cell{border:1px solid ${LINE}; border-radius:${q(5)}; background:${SOFT}; padding:${q(4.5)} ${q(7)};}
-#rp-pdf .cell .k{font-size:${q(7.5)}; font-weight:700; color:${MUTED}; white-space:nowrap; overflow:hidden;}
-#rp-pdf .cell .v{display:flex; align-items:baseline; justify-content:space-between; gap:${q(4)}; margin-top:${q(1.5)};}
-#rp-pdf .cell .val{font-size:${q(11)}; font-weight:900; letter-spacing:-.4px; white-space:nowrap;}
-#rp-pdf .cell .chg{font-size:${q(7.8)}; font-weight:800; white-space:nowrap;}
-#rp-pdf .row{display:grid; grid-template-columns:${q(94)} 1fr; gap:${q(8)};
-  padding:${q(3.5)} 0; border-bottom:1px dashed ${LINE2};}
+/* ── 헤더 배너 */
+#rp-pdf .bn{background:${NAVY}; color:#fff; padding:${q(19)} ${q(34)} ${q(16)};}
+#rp-pdf .bn-in{display:flex; align-items:flex-end; justify-content:space-between; gap:${q(20)};}
+#rp-pdf .eyebrow{display:flex; align-items:center; gap:${q(7)}; font-size:${q(7.4)};
+  font-weight:700; letter-spacing:${q(2.3)}; color:${GOLD}; text-transform:uppercase;}
+#rp-pdf .eyebrow i{display:block; width:${q(16)}; height:${q(1.6)}; background:${GOLD}; flex:none;}
+#rp-pdf .ttl{font-size:${q(20)}; font-weight:800; letter-spacing:${q(-0.5)}; line-height:1.24;
+  margin-top:${q(7)}; color:#FFFFFF;}
+#rp-pdf .bn-r{text-align:right; flex:none; border-left:${q(0.8)} solid ${BANNER_DIV};
+  padding-left:${q(16)};}
+#rp-pdf .bdate{font-size:${q(12.6)}; font-weight:800; letter-spacing:${q(-0.3)}; color:#FFFFFF;}
+#rp-pdf .bmeta{font-size:${q(6.9)}; color:${BANNER_META}; line-height:1.55; margin-top:${q(4)};}
+#rp-pdf .goldline{height:${q(2)}; background:${GOLD};}
+/* ── 섹션 헤드 */
+#rp-pdf .body{padding:0 ${q(34)};}
+#rp-pdf .sh{display:flex; align-items:center; gap:${q(8)}; margin:${q(13)} 0 ${q(7)};}
+#rp-pdf .no{font-size:${q(8.2)}; font-weight:800; letter-spacing:${q(1.1)}; color:${GOLD2}; flex:none;}
+#rp-pdf .st{font-size:${q(11.4)}; font-weight:800; letter-spacing:${q(-0.35)}; color:${NAVY}; flex:none;}
+#rp-pdf .sl{font-size:${q(6.3)}; font-weight:700; letter-spacing:${q(1.4)}; color:${MUTED2}; flex:none;}
+#rp-pdf .rule{flex:1; height:${q(0.8)}; background:${HAIR};}
+/* ── 01 핵심 요약 */
+#rp-pdf .sum{background:${PAPER}; border-left:${q(3)} solid ${NAVY};
+  padding:${q(10)} ${q(13)} ${q(10)} ${q(14)};}
+#rp-pdf .head{font-size:${q(12)}; font-weight:800; line-height:1.52; letter-spacing:${q(-0.35)}; color:${NAVY};}
+#rp-pdf .cps{margin-top:${q(7)}; display:flex; flex-direction:column; gap:${q(4.5)};}
+#rp-pdf .cp{display:flex; font-size:${q(8.5)}; line-height:1.55; color:${INK2};}
+#rp-pdf .cp b{flex:none; width:${q(39)}; padding-right:${q(9)}; font-weight:800; color:${NAVY2};
+  font-size:${q(8.3)}; line-height:1.55; white-space:nowrap; overflow:hidden;}
+#rp-pdf .tags{display:flex; gap:${q(5)}; flex-wrap:wrap; margin-top:${q(8)};}
+#rp-pdf .tag{font-size:${q(7.1)}; font-weight:700; letter-spacing:${q(0.2)}; color:${NAVY2};
+  background:#FFFFFF; border:${q(0.8)} solid ${HAIR}; border-radius:${q(2)}; padding:${q(2.2)} ${q(7)};}
+/* ── 02 핵심 지표 */
+#rp-pdf .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:${q(5.5)};}
+#rp-pdf .cell{border:${q(0.8)} solid ${HAIR}; border-radius:${q(3)}; background:#FFFFFF;
+  padding:${q(5.5)} ${q(8)} ${q(6)};}
+#rp-pdf .cell .k{font-size:${q(6.9)}; font-weight:700; letter-spacing:${q(0.45)}; color:${MUTED};
+  white-space:nowrap; overflow:hidden;}
+#rp-pdf .cell .v{display:flex; align-items:baseline; justify-content:space-between; gap:${q(3)};
+  margin-top:${q(2.5)};}
+#rp-pdf .cell .val{font-size:${q(10.8)}; font-weight:800; letter-spacing:${q(-0.45)}; color:${NAVY};
+  white-space:nowrap; overflow:hidden;}
+#rp-pdf .cell .chg{font-size:${q(6.9)}; font-weight:800; white-space:nowrap; letter-spacing:${q(-0.1)};
+  border-radius:${q(2)}; padding:${q(1)} ${q(4)}; line-height:1.2; flex:none;}
+/* ── 03 섹터 */
+#rp-pdf .row{display:grid; grid-template-columns:${q(102)} 1fr; gap:${q(10)};
+  padding:${q(4.6)} 0; border-bottom:${q(0.8)} solid ${HAIR2};}
 #rp-pdf .row:last-child{border-bottom:0;}
-#rp-pdf .row .sn{font-size:${q(8.6)}; font-weight:900; color:${INK}; line-height:1.35; letter-spacing:-.3px;}
-#rp-pdf .row .se{font-size:${q(8.2)}; color:${INK2}; line-height:1.4;}
-#rp-pdf .row .rs{font-size:${q(7.2)}; color:${MUTED}; line-height:1.4; margin-top:${q(1)};}
-#rp-pdf .t3{display:grid; grid-template-columns:${q(15)} 1fr; gap:${q(7)};
-  padding:${q(4)} 0; border-bottom:1px dashed ${LINE2};}
+#rp-pdf .row .sn{font-size:${q(8.5)}; font-weight:800; color:${NAVY2}; line-height:1.4; letter-spacing:${q(-0.25)};}
+#rp-pdf .row .se{font-size:${q(8)}; color:${INK2}; line-height:1.45;}
+#rp-pdf .row .rs{font-size:${q(7.05)}; color:${MUTED}; line-height:1.45; margin-top:${q(1.4)};}
+/* ── 04 TOP 3 */
+#rp-pdf .t3{border-left:${q(2)} solid ${GOLD}; padding:${q(5)} 0 ${q(5)} ${q(10)};
+  display:grid; grid-template-columns:${q(19)} 1fr; gap:${q(8)}; border-bottom:${q(0.8)} solid ${HAIR2};}
 #rp-pdf .t3:last-child{border-bottom:0;}
-#rp-pdf .t3 .no3{width:${q(15)}; height:${q(15)}; border-radius:${q(3)}; background:${INK}; color:#fff;
-  font-size:${q(8)}; font-weight:900; display:flex; align-items:center; justify-content:center; margin-top:${q(1)};}
-#rp-pdf .t3 .h{font-size:${q(9.6)}; font-weight:900; color:${INK}; letter-spacing:-.35px;}
-#rp-pdf .t3 .s{font-size:${q(7.4)}; font-weight:800; color:${BLUE}; margin-top:${q(1)};}
-#rp-pdf .t3 .b{font-size:${q(8)}; color:${MUTED}; line-height:1.5; margin-top:${q(1.5)};}
-#rp-pdf .two{display:grid; grid-template-columns:1.1fr 1fr; gap:${q(14)};}
-#rp-pdf .ment{font-size:${q(8.4)}; line-height:1.62; color:${INK2};}
-#rp-pdf .themes{display:flex; flex-wrap:wrap; gap:${q(4)}; margin-top:${q(6)};}
-#rp-pdf .th{font-size:${q(7.4)}; font-weight:800; color:#0F766E; background:#ECFDF5;
-  border-radius:${q(4)}; padding:${q(1.5)} ${q(6)};}
-#rp-pdf .ev{display:grid; grid-template-columns:${q(62)} 1fr; gap:${q(5)};
-  padding:${q(2.2)} 0; border-bottom:1px dotted ${LINE2};}
+#rp-pdf .t3 .no3{width:${q(19)}; height:${q(15)}; border-radius:${q(2)}; background:${NAVY}; color:${GOLD};
+  font-size:${q(7.8)}; font-weight:800; letter-spacing:${q(0.4)}; display:flex; align-items:center;
+  justify-content:center; margin-top:${q(1)};}
+#rp-pdf .t3 .h{font-size:${q(10)}; font-weight:800; color:${NAVY}; letter-spacing:${q(-0.35)}; line-height:1.35;}
+#rp-pdf .t3 .s{font-size:${q(7.3)}; font-weight:700; color:${GOLD2}; margin-top:${q(1.6)}; line-height:1.4;}
+#rp-pdf .t3 .b{font-size:${q(7.9)}; color:${BODY}; line-height:1.55; margin-top:${q(2)};}
+/* ── 05 멘트 & 일정 */
+#rp-pdf .two{display:grid; grid-template-columns:1.04fr 1fr;}
+#rp-pdf .left{padding-right:${q(13)};}
+#rp-pdf .right{padding-left:${q(13)}; border-left:${q(0.8)} solid ${HAIR};}
+#rp-pdf .ment{background:${PAPER}; border-left:${q(3)} solid ${NAVY2};
+  padding:${q(8)} ${q(10)} ${q(8)} ${q(9)}; font-size:${q(8.05)}; line-height:1.74; color:${INK2};}
+#rp-pdf .themes{display:flex; flex-wrap:wrap; gap:${q(4.5)}; margin-top:${q(7)};}
+#rp-pdf .th{font-size:${q(7.1)}; font-weight:700; letter-spacing:${q(0.2)}; color:${NAVY2};
+  background:${GOLD_SOFT}; border:${q(0.8)} solid ${GOLD_LINE}; border-radius:${q(2)}; padding:${q(2.2)} ${q(6.5)};}
+#rp-pdf .ev{display:grid; grid-template-columns:${q(63)} 1fr; gap:${q(6)};
+  padding:${q(2.4)} ${q(5)}; border-bottom:${q(0.8)} solid ${HAIR2};}
 #rp-pdf .ev:last-child{border-bottom:0;}
-#rp-pdf .ev .w{font-size:${q(7.2)}; font-weight:800; color:${BLUE}; line-height:1.35;}
-#rp-pdf .ev .e{font-size:${q(7.4)}; color:${INK2}; line-height:1.35;}
-#rp-pdf .ev .e small{color:${MUTED}; font-size:${q(6.8)};}
-#rp-pdf .ft{margin-top:${q(12)}; border-top:1px solid ${LINE}; padding-top:${q(6)};
-  font-size:${q(7)}; color:${MUTED2}; line-height:1.5; display:flex; justify-content:space-between; gap:${q(10)};}
-#rp-pdf .ft b{color:${MUTED}; font-weight:800;}
+#rp-pdf .ev .w{font-size:${q(6.95)}; font-weight:700; color:${NAVY2}; line-height:1.4;}
+#rp-pdf .ev .e{font-size:${q(7.15)}; color:${INK2}; line-height:1.4;}
+#rp-pdf .ev .e small{color:${MUTED}; font-size:${q(6.7)};}
+#rp-pdf .ev.hl{background:${HL_BG}; border-radius:${q(2)}; margin:0 ${q(-5)}; padding:${q(2.4)} ${q(5)};}
+#rp-pdf .ev.hl .w{color:${GOLD2};}
+/* ── 푸터 */
+#rp-pdf .tail{height:0;}
+#rp-pdf .ft{margin-top:${q(11)}; border-top:${q(0.8)} solid ${HAIR}; padding-top:${q(6)};
+  display:flex; justify-content:space-between; align-items:center; gap:${q(10)};
+  font-size:${q(6.6)}; color:${MUTED2}; line-height:1.5;}
+#rp-pdf .ft b{color:${MUTED}; font-weight:700;}
 #rp-pdf .ft .r{text-align:right; flex:none;}
+#rp-pdf .ft .pg{color:${GOLD2}; font-weight:700; letter-spacing:${q(0.8)}; flex:none;}
 `;
     document.head.appendChild(st);
   }
 
   /* --------------------------------------------------------------- build */
-  // 이모지 폰트가 없는 환경(PC 크롬 등)에서도 깨지지 않도록 해 아이콘을 SVG로 그린다.
-  const SUN_SVG =
-    `<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">` +
-    `<path d="M12 2.6v2.6M4.4 5.6l1.8 1.8M19.6 5.6l-1.8 1.8M1.8 13.4h20.4" ` +
-    `stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>` +
-    `<path d="M6.4 13.4a5.6 5.6 0 0 1 11.2 0Z" fill="#F59E0B"/>` +
-    `<path d="M6.4 13.4a5.6 5.6 0 0 1 11.2 0Z" fill="#FBBF24" opacity=".55"/>` +
-    `</svg>`;
-
   function buildNode(m, s) {
     ensureCss();
     const fs = (size, weight) => `${weight || 400} ${(size * s).toFixed(2)}px ${FAM}`;
-    const inner = W - 60; // 좌우 패딩 30px
+    const inner = W - 2 * 34 * s; // 좌우 패딩 34px(스케일 반영)
 
     const root = document.createElement("div");
     root.id = "rp-pdf";
@@ -357,24 +397,34 @@
       return el;
     };
 
-    // ── 헤더
-    const head = document.createElement("div");
-    head.className = "hd";
-    head.innerHTML =
-      `<div><div class="kicker">GLOBAL MORNING MARKET REPORT</div>` +
-      `<div class="title">${SUN_SVG}<span>데일리 글로벌 &amp; 국내 시황 리포트</span></div></div>` +
-      `<div class="hdr"><div class="date">${esc(m.date)} (${esc(m.weekday)})</div>` +
-      `<div class="asof">${esc(m.asofTime) || "작성 시각 미상"}<br>${esc(m.asofBasis)}</div></div>`;
-    root.appendChild(head);
+    // ── 헤더 배너
+    const bn = document.createElement("div");
+    bn.className = "bn";
+    bn.innerHTML =
+      `<div class="bn-in"><div>` +
+      `<div class="eyebrow"><i></i><span>GLOBAL MORNING STRATEGY BRIEF</span></div>` +
+      `<div class="ttl">데일리 글로벌 &amp; 국내 시황 리포트</div></div>` +
+      `<div class="bn-r"><div class="bdate">${esc(m.date)}${m.weekday ? ` (${esc(m.weekday)})` : ""}</div>` +
+      `<div class="bmeta">${esc(m.asofTime) || "작성 시각 미상"}` +
+      `${m.asofBasis ? `<br>${esc(m.asofBasis)}` : ""}</div></div></div>`;
+    root.appendChild(bn);
+    const gl = document.createElement("div");
+    gl.className = "goldline";
+    root.appendChild(gl);
+
+    const body = document.createElement("div");
+    body.className = "body";
+    root.appendChild(body);
 
     // ── 01 핵심 요약
-    root.appendChild(secHead("01", "핵심 요약", "EXECUTIVE SUMMARY"));
+    body.appendChild(secHead("01", "핵심 요약", "EXECUTIVE SUMMARY"));
     const sum = document.createElement("div");
-    let html = `<p class="head">${esc(clampText(m.headline, fs(11.5, 800), inner, 2))}</p>`;
+    sum.className = "sum";
+    let html = `<p class="head">${esc(clampText(m.headline, fs(12, 800), inner - 3 * s - 14 * s - 13 * s, 2))}</p>`;
     if (m.checkpoints.length) {
       html += `<div class="cps">`;
       m.checkpoints.forEach((c) => {
-        const text = clampText(c.text, fs(8.8, 400), inner - 40, 2);
+        const text = clampText(c.text, fs(8.5, 400), inner - 3 * s - 14 * s - 13 * s - 39 * s, 2);
         html += `<div class="cp">${c.label ? `<b>${esc(c.label)}</b>` : ""}<span>${esc(text)}</span></div>`;
       });
       html += `</div>`;
@@ -383,127 +433,159 @@
       html += `<div class="tags">${m.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
     }
     sum.innerHTML = html;
-    root.appendChild(sum);
+    body.appendChild(sum);
 
     // ── 02 핵심 지표
-    if (m.metrics.length) {
-      root.appendChild(secHead("02", "핵심 지표", "MARKET SNAPSHOT"));
+    const cells = m.metrics.filter((x) => x.v).slice(0, 12);
+    if (cells.length) {
+      body.appendChild(secHead("02", "핵심 지표", "MARKET SNAPSHOT"));
+      const cellw = (inner - 5.5 * s * 3) / 4;
+      const maxChgW = cellw * 0.6 - 9 * s;
       const grid = document.createElement("div");
       grid.className = "grid";
-      grid.innerHTML = m.metrics
-        .slice(0, 12)
-        .map(
-          (x) =>
-            `<div class="cell"><div class="k">${esc(x.k)}</div><div class="v">` +
-            `<span class="val n">${esc(x.v)}</span>` +
-            `<span class="chg n" style="color:${colorOf(x.tone)}">${esc(x.c || "")}</span></div></div>`
-        )
+      grid.innerHTML = cells
+        .map((x) => {
+          let chg = String(x.c || "");
+          if (chg && measure(chg, fs(6.9, 800)) > maxChgW) chg = chg.split(",")[0].trim();
+          chg = clampText(chg, fs(6.9, 800), maxChgW, 1);
+          const chgW = chg ? measure(chg, fs(6.9, 800)) + 8 * s : 0;
+          const val = clampText(x.v, fs(10.8, 800), cellw - 16 * s - chgW - 3 * s, 1);
+          return (
+            `<div class="cell"><div class="k">${esc(clampText(x.k, fs(6.9, 700), cellw - 16 * s, 1))}</div>` +
+            `<div class="v"><span class="val n">${esc(val)}</span>` +
+            (chg ? `<span class="chg n" style="${badgeStyle(x.tone)}">${esc(chg)}</span>` : "") +
+            `</div></div>`
+          );
+        })
         .join("");
-      root.appendChild(grid);
+      body.appendChild(grid);
     }
 
     // ── 03 섹터 & 특징 종목
     if (m.sectors.length) {
-      root.appendChild(secHead("03", "섹터 & 특징 종목", "SECTOR MOVERS · 등락 폭 상위 8개"));
+      body.appendChild(secHead("03", "섹터 & 특징 종목", "SECTOR MOVERS · 등락 폭 상위 8개"));
       const box = document.createElement("div");
       box.innerHTML = m.sectors
         .map((sec) => {
           const segs = [];
           sec.entries.slice(0, 4).forEach((e) => {
-            segs.push({ text: e.name, color: INK, bold: true });
+            segs.push({ text: e.name, color: NAVY2, bold: true });
             segs.push({ text: e.chg, color: colorOf(e.tone), bold: true, sep: false });
           });
-          const line = richLine(segs, fs(8.2, 600), inner - 104, " · ");
-          const reason = clampText(sec.note, fs(7.2, 400), inner - 104, 1);
+          const rw = inner - 102 * s - 10 * s;
+          const line = richLine(segs, fs(8, 600), rw, " · ");
+          const reason = clampText(sec.note, fs(7.05, 400), rw, 1);
           return (
-            `<div class="row"><div class="sn">${esc(sec.name)}</div><div>` +
+            `<div class="row"><div class="sn">${esc(clampText(sec.name, fs(8.5, 800), 102 * s, 1))}</div><div>` +
             `<div class="se">${line}</div>` +
             (reason ? `<div class="rs">${esc(reason)}</div>` : "") +
             `</div></div>`
           );
         })
         .join("");
-      root.appendChild(box);
+      body.appendChild(box);
     }
 
     // ── 04 오늘의 관심 종목 TOP 3
     if (m.top3.length) {
-      root.appendChild(secHead("04", "오늘의 관심 종목 TOP 3", "WATCH LIST"));
+      body.appendChild(secHead("04", "오늘의 관심 종목 TOP 3", "RESEARCH PICKS"));
+      const cw = inner - 2 * s - 10 * s - 19 * s - 8 * s;
       const box = document.createElement("div");
       box.innerHTML = m.top3
         .map((t, i) => {
-          const sub = clampText(t.sub, fs(7.4, 800), inner - 24, 1);
-          const body = clampText(t.body, fs(8, 400), inner - 24, 2);
+          const sub = clampText(t.sub, fs(7.3, 700), cw, 1);
+          const bodyTxt = clampText(t.body, fs(7.9, 400), cw, 2);
           return (
-            `<div class="t3"><div class="no3">${i + 1}</div><div>` +
-            `<div class="h">${esc(t.name)}<span class="n" style="color:${colorOf(t.tone)}"> ${esc(t.chg)}</span></div>` +
+            `<div class="t3"><div class="no3">0${i + 1}</div><div>` +
+            `<div class="h">${esc(t.name)}` +
+            (t.chg ? `<span class="n" style="color:${colorOf(t.tone)}"> ${esc(t.chg)}</span>` : "") +
+            `</div>` +
             (sub ? `<div class="s">${esc(sub)}</div>` : "") +
-            (body ? `<div class="b">${esc(body)}</div>` : "") +
+            (bodyTxt ? `<div class="b">${esc(bodyTxt)}</div>` : "") +
             `</div></div>`
           );
         })
         .join("");
-      root.appendChild(box);
+      body.appendChild(box);
     }
 
-    // ── 05 한국 증시 30초 멘트 · 체크 테마 · 금주 일정
+    // ── 05 30초 멘트 & 금주 일정
     if (m.script30 || m.events.length) {
-      root.appendChild(secHead("05", "한국 증시 30초 멘트 · 금주 일정", "TALK TRACK & CALENDAR"));
+      body.appendChild(secHead("05", "한국 증시 30초 멘트 · 금주 일정", "TALK TRACK & CALENDAR"));
       const two = document.createElement("div");
-    two.className = "two";
-    const left = document.createElement("div");
-    left.innerHTML =
-      `<p class="ment">${esc(clampText(m.script30, fs(8.4, 400), inner * 0.5 - 8, 8))}</p>` +
-      (m.themes.length
-        ? `<div class="themes">${m.themes.map((t) => `<span class="th">${esc(t)}</span>`).join("")}</div>`
-        : "");
-    const right = document.createElement("div");
-    const evW = inner * 0.46 - 62;
-    right.innerHTML = m.events
-      .map((e) => {
-        const noteTxt = e.note ? "· " + e.note : "";
-        let noteW = noteTxt ? Math.min(measure(noteTxt, fs(6.8, 400)), evW * 0.45) : 0;
-        let evText = clampText(e.event, fs(7.4, 400), evW - (noteW ? noteW + 6 : 0), 1);
-        if (!evText && e.event) {
-          evText = clampText(e.event, fs(7.4, 400), evW, 1);
-          noteW = 0;
-        }
-        const note = noteW ? clampText(noteTxt, fs(6.8, 400), noteW, 1) : "";
-        return (
-          `<div class="ev"><div class="w">${esc(e.when)}</div><div class="e">${esc(evText)}` +
-          `${note ? ` <small>${esc(note)}</small>` : ""}</div></div>`
-        );
-      })
-      .join("");
-    two.appendChild(left);
-    two.appendChild(right);
-    root.appendChild(two);
+      two.className = "two";
+      const left = document.createElement("div");
+      left.className = "left";
+      const mentW = inner * 1.04 / 2.04 - 13 * s - 3 * s - 9 * s - 10 * s;
+      left.innerHTML =
+        `<div class="ment">${esc(clampText(m.script30, fs(8.05, 400), mentW, 9))}</div>` +
+        (m.themes.length
+          ? `<div class="themes">${m.themes.map((t) => `<span class="th">${esc(t)}</span>`).join("")}</div>`
+          : "");
+      const right = document.createElement("div");
+      right.className = "right";
+      const evW = inner / 2.04 - 13 * s - 63 * s - 6 * s;
+      right.innerHTML = m.events
+        .map((e) => {
+          const noteTxt = e.note ? "· " + e.note : "";
+          let noteW = noteTxt ? Math.min(measure(noteTxt, fs(6.7, 400)), evW * 0.5) : 0;
+          let evText = clampText(e.event, fs(7.15, 400), evW - (noteW ? noteW + 4 * s : 0), 1);
+          if (!evText && e.event) {
+            evText = clampText(e.event, fs(7.15, 400), evW, 1);
+            noteW = 0;
+          }
+          const note = noteW ? clampText(noteTxt, fs(6.7, 400), noteW, 1) : "";
+          return (
+            `<div class="ev${e.hl ? " hl" : ""}"><div class="w">${esc(clampText(e.when, fs(6.95, 700), 63 * s, 1))}</div>` +
+            `<div class="e">${esc(evText)}${note ? ` <small>${esc(note)}</small>` : ""}</div></div>`
+          );
+        })
+        .join("");
+      two.appendChild(left);
+      two.appendChild(right);
+      body.appendChild(two);
     }
 
-    // ── 푸터
+    // ── 푸터 (아래 spacer 로 페이지 하단에 붙인다)
+    const tail = document.createElement("div");
+    tail.className = "tail";
+    body.appendChild(tail);
     const ft = document.createElement("div");
     ft.className = "ft";
     ft.innerHTML =
       `<div><b>데이터 출처</b> · Yahoo Finance · CNBC · 한국거래소 · 서울 외환시장 · CoinGecko (작성 시점 기준)</div>` +
+      `<div class="pg">01 / 01</div>` +
       `<div class="r">투자 참고용 · 투자권유 아님</div>`;
-    root.appendChild(ft);
+    body.appendChild(ft);
 
     return root;
   }
 
-  /* ------------------------------------------------------------ generate */
-  const SCALES = [1.16, 1.13, 1.1, 1.07, 1.04, 1.01, 0.98, 0.95, 0.92, 0.89, 0.86, 0.82];
-
-  function contentHeight(node) {
-    const nodeTop = node.getBoundingClientRect().top;
-    let bottom = 0;
-    for (const kid of node.children) {
-      const r = kid.getBoundingClientRect();
-      if (r.height > 0) bottom = Math.max(bottom, r.bottom - nodeTop);
-    }
-    const pad = parseFloat(getComputedStyle(node).paddingBottom) || 0;
-    return bottom + pad;
+  /* ------------------------------------------------------------ layout */
+  // 내용이 A4 보다 짧으면 spacer 로 푸터를 페이지 하단에 붙인다.
+  function contentBottom(node) {
+    const tail = node.querySelector(".tail");
+    if (tail) tail.style.height = "0px";
+    void node.offsetHeight;
+    const ft = node.querySelector(".ft");
+    if (!ft) return node.scrollHeight;
+    const nb = node.getBoundingClientRect();
+    const fb = ft.getBoundingClientRect();
+    return fb.bottom - nb.top;
   }
+  function naturalBottom(node) {
+    return contentBottom(node);
+  }
+  function fitFooter(node, s) {
+    const tail = node.querySelector(".tail");
+    const ft = node.querySelector(".ft");
+    if (!tail || !ft) return;
+    const bottom = contentBottom(node);
+    const spare = H - 18 * s - bottom;
+    tail.style.height = `${Math.max(0, spare).toFixed(1)}px`;
+  }
+
+  const SCALES = [1.18, 1.15, 1.12, 1.09, 1.06, 1.03, 1.0, 0.97, 0.94, 0.91, 0.88, 0.84, 0.8];
 
   async function generate(d, opts) {
     const o = opts || {};
@@ -527,7 +609,10 @@
         host.appendChild(node);
         used = s;
         void node.offsetHeight;
-        if (contentHeight(node) <= H - 2) break;
+        if (naturalBottom(node) <= H - 18 * s) {
+          fitFooter(node, s);
+          break;
+        }
       }
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
@@ -580,5 +665,5 @@
     }
   }
 
-  window.PickleReport = { model, buildNode, generate, W, H };
+  window.PickleReport = { model, buildNode, generate, fitFooter, naturalBottom, W, H };
 })();
