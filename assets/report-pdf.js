@@ -272,7 +272,8 @@
 #rp-pdf .hd{display:flex; align-items:flex-end; justify-content:space-between; gap:${q(14)};
   border-bottom:${q(2.5)} solid ${INK}; padding-bottom:${q(9)};}
 #rp-pdf .kicker{font-size:${q(8)}; font-weight:800; letter-spacing:1.6px; color:${BLUE};}
-#rp-pdf .title{font-size:${q(19)}; font-weight:900; letter-spacing:-.6px; color:${INK}; margin-top:${q(2)}; line-height:1.25;}
+#rp-pdf .title{font-size:${q(19)}; font-weight:900; letter-spacing:-.6px; color:${INK}; margin-top:${q(2)}; line-height:1.25; display:flex; align-items:center; gap:${q(7)};}
+#rp-pdf .title svg{flex:none; display:block;}
 #rp-pdf .hdr{text-align:right; flex:none;}
 #rp-pdf .date{font-size:${q(14)}; font-weight:900; letter-spacing:-.4px;}
 #rp-pdf .asof{font-size:${q(8)}; color:${MUTED}; margin-top:${q(3)}; line-height:1.45;}
@@ -329,6 +330,15 @@
   }
 
   /* --------------------------------------------------------------- build */
+  // 이모지 폰트가 없는 환경(PC 크롬 등)에서도 깨지지 않도록 해 아이콘을 SVG로 그린다.
+  const SUN_SVG =
+    `<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">` +
+    `<path d="M12 2.6v2.6M4.4 5.6l1.8 1.8M19.6 5.6l-1.8 1.8M1.8 13.4h20.4" ` +
+    `stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>` +
+    `<path d="M6.4 13.4a5.6 5.6 0 0 1 11.2 0Z" fill="#F59E0B"/>` +
+    `<path d="M6.4 13.4a5.6 5.6 0 0 1 11.2 0Z" fill="#FBBF24" opacity=".55"/>` +
+    `</svg>`;
+
   function buildNode(m, s) {
     ensureCss();
     const fs = (size, weight) => `${weight || 400} ${(size * s).toFixed(2)}px ${FAM}`;
@@ -352,7 +362,7 @@
     head.className = "hd";
     head.innerHTML =
       `<div><div class="kicker">GLOBAL MORNING MARKET REPORT</div>` +
-      `<div class="title">🌅 데일리 글로벌 &amp; 국내 시황 리포트</div></div>` +
+      `<div class="title">${SUN_SVG}<span>데일리 글로벌 &amp; 국내 시황 리포트</span></div></div>` +
       `<div class="hdr"><div class="date">${esc(m.date)} (${esc(m.weekday)})</div>` +
       `<div class="asof">${esc(m.asofTime) || "작성 시각 미상"}<br>${esc(m.asofBasis)}</div></div>`;
     root.appendChild(head);
