@@ -279,11 +279,19 @@
 
   /* ----------------------------------------------------------------- css */
   const q = (v) => `calc(${v}px * var(--rp-s, 1))`;
-  function ensureCss() {
-    if (document.getElementById("rp-pdf-style")) return;
-    const st = document.createElement("style");
-    st.id = "rp-pdf-style";
-    st.textContent = `
+  // html2canvas 는 calc(var()) 를 계산하지 못하므로, 스케일이 반영된 실제 px 로 넣는다.
+  let _cssEl = null;
+  function applyCss(s) {
+    if (!_cssEl) {
+      _cssEl = document.createElement("style");
+      _cssEl.id = "rp-pdf-style";
+      document.head.appendChild(_cssEl);
+    }
+    _cssEl.textContent = CSS_TEMPLATE.replace(/calc\((-?[\d.]+)px \* var\(--rp-s, 1\)\)/g, (m0, v) =>
+      (parseFloat(v) * s).toFixed(2) + "px"
+    );
+  }
+  const CSS_TEMPLATE = `
 #rp-pdf{width:${W}px; min-height:${H}px; background:#FFFFFF; color:${INK};
   font-family:${FAM}; box-sizing:border-box; padding:0 0 ${q(18)} 0;
   -webkit-font-smoothing:antialiased; letter-spacing:0; word-break:keep-all; overflow:hidden;}
@@ -377,18 +385,15 @@
 #rp-pdf .ft .r{text-align:right; flex:none;}
 #rp-pdf .ft .pg{color:${GOLD2}; font-weight:700; letter-spacing:${q(0.8)}; flex:none;}
 `;
-    document.head.appendChild(st);
-  }
 
   /* --------------------------------------------------------------- build */
   function buildNode(m, s) {
-    ensureCss();
+    applyCss(s);
     const fs = (size, weight) => `${weight || 400} ${(size * s).toFixed(2)}px ${FAM}`;
     const inner = W - 2 * 34 * s; // 좌우 패딩 34px(스케일 반영)
 
     const root = document.createElement("div");
     root.id = "rp-pdf";
-    root.style.setProperty("--rp-s", String(s));
 
     const secHead = (no, title, sub) => {
       const el = document.createElement("div");
