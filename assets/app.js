@@ -752,6 +752,10 @@
       captureBoard();
       return;
     }
+    if (e.target.closest("#pdfBtn")) {
+      downloadReportPdf();
+      return;
+    }
     const schip = e.target.closest(".schip");
     if (schip) {
       state.sector = schip.dataset.sector;
@@ -919,6 +923,65 @@
       btn.classList.remove("capturing");
       if (label) label.textContent = originalLabel || "전체 캡처";
     }
+  }
+
+  /* ------------------------------------------------- A4 1장 PDF 리포트 */
+  async function downloadReportPdf() {
+    const btn = $("#pdfBtn");
+    if (!btn || btn.disabled) return;
+    if (!state.data) {
+      toast("시황 데이터를 아직 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+      return;
+    }
+    const label = btn.querySelector(".btn-label");
+    const original = label ? label.textContent : "";
+    btn.disabled = true;
+    btn.classList.add("capturing");
+    if (label) label.textContent = "PDF 만드는 중…";
+    toast("A4 1장 리포트 PDF를 만드는 중…");
+    try {
+      if (!window.PickleReport) throw new Error("리포트 모듈을 불러오지 못했습니다.");
+      const { blob, filename } = await window.PickleReport.generate(state.data);
+      if (!blob || !blob.size) throw new Error("PDF 파일이 비어 있습니다.");
+      if (isInAppBrowser()) {
+        openPdfModal(blob, filename, /KAKAOTALK/i.test(navigator.userAgent || ""));
+        toast("PDF를 만들었어요. 저장 버튼을 눌러 주세요!");
+        return;
+      }
+      downloadBlob(blob, filename);
+      toast(`A4 1장 PDF로 저장했어요. (${filename})`);
+    } catch (err) {
+      console.error(err);
+      toast(err && err.message ? `PDF 생성 실패 · ${err.message}` : "PDF 생성에 실패했어요. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("capturing");
+      if (label) label.textContent = original || "1장 PDF";
+    }
+  }
+
+  function openPdfModal(blob, filename, kakao) {
+    closeCaptureModal();
+    const url = URL.createObjectURL(blob);
+    const kb = Math.round((blob.size / 1024) * 10) / 10;
+    const modal = el(
+      '<div id="pickle-capture-modal" role="dialog" aria-modal="true" aria-label="1장 PDF 리포트 저장">' +
+        '<div class="pcm-hd"><strong>📄 1장 PDF 리포트</strong>' +
+        '<button class="pcm-x" id="pcmClose" type="button" aria-label="닫기">✕</button></div>' +
+        '<p class="pcm-guide">PDF 파일이 준비됐어요 (' + kb + 'KB)<br>아래 버튼을 누르면 <b>저장/공유</b> 화면이 열립니다</p>' +
+        '<a class="pcm-ext" href="' + url + '" download="' + filename + '">📄 ' + filename + ' 저장</a>' +
+        (kakao
+          ? '<a class="pcm-ext" href="kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href) + '">🌐 외부 브라우저로 열어 저장</a>'
+          : "") +
+        "</div>"
+    );
+    document.body.appendChild(modal);
+    requestAnimationFrame(() => modal.classList.add("open"));
+    document.body.style.overflow = "hidden";
+    modal.querySelector("#pcmClose").addEventListener("click", closeCaptureModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeCaptureModal();
+    });
   }
 
   /* ------------------------------------------------- 캡처 미리보기 모달 (인앱 브라우저 폴백) */

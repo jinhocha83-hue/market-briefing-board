@@ -16,6 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>" />
 <link rel="stylesheet" href="assets/styles.css" />
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
 
@@ -42,6 +43,9 @@
       </button>
       <button class="btn btn-ghost" id="captureBtn" type="button" title="시황 보드 전체를 이미지로 캡처해 공유">
         <span aria-hidden="true">📸</span><span class="btn-label">전체 캡처</span>
+      </button>
+      <button class="btn btn-ghost" id="pdfBtn" type="button" title="오늘 시황 핵심을 A4 1장 PDF 리포트로 저장">
+        <span aria-hidden="true">📄</span><span class="btn-label">1장 PDF</span>
       </button>
       <button class="btn btn-primary" data-copy="summary" title="전체 요약 복사">
         <span aria-hidden="true">📋</span><span class="btn-label">전체 요약</span>
@@ -85,6 +89,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/report-pdf.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
