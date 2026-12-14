@@ -329,7 +329,7 @@
 #rp-pdf .cell .v{display:flex; align-items:baseline; justify-content:space-between; gap:${q(3)};
   margin-top:${q(2.5)};}
 #rp-pdf .cell .val{font-size:${q(10.8)}; font-weight:800; letter-spacing:${q(-0.45)}; color:${NAVY};
-  white-space:nowrap; overflow:hidden;}
+  white-space:nowrap; overflow:hidden; min-width:0;}
 #rp-pdf .cell .chg{font-size:${q(6.9)}; font-weight:800; white-space:nowrap; letter-spacing:${q(-0.1)};
   border-radius:${q(2)}; padding:${q(1)} ${q(4)}; line-height:1.2; flex:none;}
 /* ── 03 섹터 */
@@ -346,7 +346,8 @@
 #rp-pdf .t3 .no3{width:${q(19)}; height:${q(15)}; border-radius:${q(2)}; background:${NAVY}; color:${GOLD};
   font-size:${q(7.8)}; font-weight:800; letter-spacing:${q(0.4)}; display:flex; align-items:center;
   justify-content:center; margin-top:${q(1)};}
-#rp-pdf .t3 .h{font-size:${q(10)}; font-weight:800; color:${NAVY}; letter-spacing:${q(-0.35)}; line-height:1.35;}
+#rp-pdf .t3 .h{font-size:${q(10)}; font-weight:800; color:${NAVY}; letter-spacing:${q(-0.35)}; line-height:1.35;
+  white-space:nowrap; overflow:hidden;}
 #rp-pdf .t3 .s{font-size:${q(7.3)}; font-weight:700; color:${GOLD2}; margin-top:${q(1.6)}; line-height:1.4;}
 #rp-pdf .t3 .b{font-size:${q(7.9)}; color:${BODY}; line-height:1.55; margin-top:${q(2)};}
 /* ── 05 멘트 & 일정 */
@@ -449,7 +450,7 @@
           if (chg && measure(chg, fs(6.9, 800)) > maxChgW) chg = chg.split(",")[0].trim();
           chg = clampText(chg, fs(6.9, 800), maxChgW, 1);
           const chgW = chg ? measure(chg, fs(6.9, 800)) + 8 * s : 0;
-          const val = clampText(x.v, fs(10.8, 800), cellw - 16 * s - chgW - 3 * s, 1);
+          const val = clampText(x.v, fs(10.8, 800), (cellw - 16 * s - chgW - 3 * s) * 0.97, 1);
           return (
             `<div class="cell"><div class="k">${esc(clampText(x.k, fs(6.9, 700), cellw - 16 * s, 1))}</div>` +
             `<div class="v"><span class="val n">${esc(val)}</span>` +
@@ -495,9 +496,11 @@
         .map((t, i) => {
           const sub = clampText(t.sub, fs(7.3, 700), cw, 1);
           const bodyTxt = clampText(t.body, fs(7.9, 400), cw, 2);
+          const chgW = t.chg ? measure(t.chg, fs(10, 800)) + 4 * s : 0;
+          const name = clampText(t.name, fs(10, 800), cw - chgW, 1);
           return (
             `<div class="t3"><div class="no3">0${i + 1}</div><div>` +
-            `<div class="h">${esc(t.name)}` +
+            `<div class="h">${esc(name)}` +
             (t.chg ? `<span class="n" style="color:${colorOf(t.tone)}"> ${esc(t.chg)}</span>` : "") +
             `</div>` +
             (sub ? `<div class="s">${esc(sub)}</div>` : "") +
