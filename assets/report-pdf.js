@@ -448,7 +448,7 @@
 
     // ── 05 한국 증시 30초 멘트 · 체크 테마 · 금주 일정
     if (m.script30 || m.events.length) {
-      root.appendChild(secHead("05", "한국 증시 30초 멘트 · 금주 일정", "TALK TRACK &amp; CALENDAR"));
+      root.appendChild(secHead("05", "한국 증시 30초 멘트 · 금주 일정", "TALK TRACK & CALENDAR"));
       const two = document.createElement("div");
     two.className = "two";
     const left = document.createElement("div");
