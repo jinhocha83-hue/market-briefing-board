@@ -288,7 +288,8 @@
   font-family:${FAM}; box-sizing:border-box; padding:0 0 ${q(18)} 0;
   -webkit-font-smoothing:antialiased; letter-spacing:0; word-break:keep-all; overflow:hidden;}
 #rp-pdf *{box-sizing:border-box; margin:0; padding:0;}
-#rp-pdf .n{font-variant-numeric:tabular-nums; font-feature-settings:"tnum";}
+/* 숫자 폭은 캔버스 측정값과 같게 둔다(html2canvas 는 tnum 을 반영하지 못한다) */
+#rp-pdf .n{font-variant-numeric:normal;}
 /* ── 헤더 배너 */
 #rp-pdf .bn{background:${NAVY}; color:#fff; padding:${q(19)} ${q(34)} ${q(16)};}
 #rp-pdf .bn-in{display:flex; align-items:flex-end; justify-content:space-between; gap:${q(20)};}
@@ -326,10 +327,10 @@
   padding:${q(5.5)} ${q(8)} ${q(6)};}
 #rp-pdf .cell .k{font-size:${q(6.9)}; font-weight:700; letter-spacing:${q(0.45)}; color:${MUTED};
   white-space:nowrap; overflow:hidden;}
-#rp-pdf .cell .v{display:flex; align-items:baseline; justify-content:space-between; gap:${q(3)};
+#rp-pdf .cell .v{display:flex; align-items:center; justify-content:space-between; gap:${q(3)};
   margin-top:${q(2.5)};}
 #rp-pdf .cell .val{font-size:${q(10.8)}; font-weight:800; letter-spacing:${q(-0.45)}; color:${NAVY};
-  white-space:nowrap; overflow:hidden; min-width:0;}
+  white-space:nowrap; overflow:hidden; min-width:0; line-height:1.2;}
 #rp-pdf .cell .chg{font-size:${q(6.9)}; font-weight:800; white-space:nowrap; letter-spacing:${q(-0.1)};
   border-radius:${q(2)}; padding:${q(1)} ${q(4)}; line-height:1.2; flex:none;}
 /* ── 03 섹터 */
