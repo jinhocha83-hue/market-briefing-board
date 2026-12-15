@@ -558,7 +558,8 @@
           const nameFit = fitAt(t.name, [10, 9.4, 8.8], 800, cw0 - chgW, 1);
           const name = nameFit.text || t.name;
           const subFit = fitAt(t.sub, [7.3, 7.0, 6.7], 700, cw, 1);
-          const bodyFit = fitAt(t.body, [7.9, 7.5, 7.1], 400, cw, 2);
+          let bodyFit = fitAt(t.body, [7.9, 7.5, 7.1], 400, cw, 2);
+          if (!bodyFit.text) bodyFit = fitAt(t.body, [7.9, 7.5], 400, cw, 3); // 한 문장이 길면 세 줄까지
           const sub = subFit.text;
           const bodyTxt = bodyFit.text;
           return (
@@ -583,7 +584,8 @@
       const left = document.createElement("div");
       left.className = "left";
       const mentW = inner * 1.04 / 2.04 - 13 * s - 3 * s - 9 * s - 10 * s;
-      const mentFit = fitAt(m.script30, [8.05, 7.8, 7.5], 400, mentW, 11);
+      let mentFit = fitAt(m.script30, [8.05, 7.8, 7.5], 400, mentW, 11);
+      if (!mentFit.text) mentFit = fitAt(m.script30, [7.5, 7.2], 400, mentW, 14);
       left.innerHTML =
         `<div class="ment"${mentFit.size === 8.05 ? "" : ` style="font-size:${px(mentFit.size)}"`}>${esc(mentFit.text || m.script30)}</div>` +
         (m.themes.length
