@@ -50,6 +50,13 @@
       .replace(/\s+/g, " ")
       .trim();
   }
+  // 일정의 '언제' 칸은 날짜·시각만 담고, 뒤에 붙은 설명은 일정 내용 앞으로 옮긴다.
+  function splitWhen(when) {
+    const s = String(when || "").replace(/\s+/g, " ").trim();
+    const m = s.match(/^(\d{1,2}\/\d{1,2}\s*\([월화수목금토일]\)(?:\s*(?:\d{1,2}:\d{2}|밤|오전|오후))?)(?:\s+(.+))?$/);
+    if (m && (m[2] || "").trim()) return { when: m[1].trim(), extra: m[2].trim() };
+    return { when: s, extra: "" };
+  }
   function esc(v) {
     return String(v == null ? "" : v).replace(
       /[&<>"']/g,
@@ -91,44 +98,58 @@
     return lines;
   }
   function clampText(text, font, maxW, maxLines) {
+    // 안전망: 넘치는 글자는 말줄임(…) 없이 줄 단위로만 덜어낸다.
     const src = String(text || "").replace(/\s+/g, " ").trim();
     if (!src) return "";
-    if (wrapLines(src, font, maxW).length <= maxLines) return src;
-    let cut = src;
-    while (cut.length > 1) {
-      cut = cut.slice(0, -1).replace(/[\s,·:;.\-]$/, "");
-      if (!cut) break;
-      if (wrapLines(cut + "…", font, maxW).length <= maxLines) return cut + "…";
-    }
-    return "…";
+    const lines = wrapLines(src, font, maxW);
+    if (lines.length <= maxLines) return src;
+    return lines.slice(0, maxLines).join(" ").trim();
   }
-  // 여러 색 구간을 한 줄에 맞춰 자른다: [{text, color, bold, sep}] → HTML
+  /* 문장 경계: 마침표·물음표·느낌표 뒤 공백(소수점·날짜는 건드리지 않는다) */
+  function splitSentences(text) {
+    const src = String(text || "").replace(/\s+/g, " ").trim();
+    if (!src) return [];
+    const out = [];
+    let start = 0;
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (ch !== "." && ch !== "!" && ch !== "?") continue;
+      const next = src[i + 1];
+      if (next !== undefined && !/\s/.test(next)) continue; // 1.45% 같은 소수점
+      const piece = src.slice(start, i + 1).trim();
+      if (piece) out.push(piece);
+      start = i + 1;
+    }
+    const rest = src.slice(start).trim();
+    if (rest) out.push(rest);
+    return out.filter(Boolean);
+  }
+  /* 완결된 문장만 앞에서부터 담는다(말줄임 없음). 한 문장도 안 들어가면 "". */
+  function fitSentences(text, font, maxW, maxLines) {
+    let acc = "";
+    for (const s of splitSentences(text)) {
+      const cand = acc ? acc + " " + s : s;
+      if (wrapLines(cand, font, maxW).length <= maxLines) acc = cand;
+      else break;
+    }
+    return acc;
+  }
+  // 여러 색 구간을 한 줄에 맞춰 담는다: [{text, color, bold, sep}] → HTML
   // sep:false 는 앞 구간과 구분자 없이 붙여 쓴다(종목명 + 등락률).
-  function richLine(segs, font, maxW, sep) {
+  // 폭이 모자라면 말줄임 대신 뒤 구간을 통째로 빼고, 종목명과 등락률 짝을 맞춘다.
+  function segmentLine(segs, font, maxW, sep) {
     const sepW = measure(sep, font);
     const gap = parseFloat(font.match(/([\d.]+)px/)[1]) * 0.44;
     const out = [];
     let used = 0;
     for (const sg of segs) {
       const wantSep = sg.sep !== false;
-      const w = measure(sg.text, font);
-      const add = (out.length ? (wantSep ? sepW : gap) : 0) + w;
-      if (used + add <= maxW) {
-        out.push(sg);
-        used += add;
-        continue;
-      }
-      const remain = maxW - used - (out.length ? (wantSep ? sepW : gap) : 0);
-      if (remain > measure("…", font) + 10) {
-        let t = sg.text;
-        while (t.length > 1 && measure(t + "…", font) > remain) t = t.slice(0, -1).replace(/[\s,·]$/, "");
-        out.push({ ...sg, text: t + "…" });
-      } else if (out.length) {
-        const last = out[out.length - 1];
-        out[out.length - 1] = { ...last, text: last.text + "…" };
-      }
-      break;
+      const add = (out.length ? (wantSep ? sepW : gap) : 0) + measure(sg.text, font);
+      if (used + add > maxW) break;
+      out.push(sg);
+      used += add;
     }
+    while (out.length % 2) out.pop(); // 이름만 남고 등락률이 빠지는 일을 막는다
     let html = "";
     out.forEach((sg, i) => {
       if (i) html += sg.sep === false ? " " : `<span style="color:${MUTED2}">${esc(sep)}</span>`;
@@ -245,7 +266,16 @@
     const events = ordered
       .map((c, i) => ({ c, i }))
       .sort((a, b) => cal.indexOf(a.c) - cal.indexOf(b.c))
-      .map(({ c }) => ({ when: strip(c.when), event: strip(c.event), note: strip(c.note), hl: !!c.hl }));
+      .map(({ c }) => {
+        const w = splitWhen(strip(c.when));
+        const ev = strip(c.event);
+        return {
+          when: w.when,
+          event: w.extra ? w.extra + " · " + ev : ev,
+          note: strip(c.note),
+          hl: !!c.hl,
+        };
+      });
 
     const asof = strip(d.as_of || "");
     const bits = asof.split("·").map((x) => x.trim()).filter(Boolean);
@@ -391,6 +421,15 @@
     applyCss(s);
     const fs = (size, weight) => `${weight || 400} ${(size * s).toFixed(2)}px ${FAM}`;
     const inner = W - 2 * 34 * s; // 좌우 패딩 34px(스케일 반영)
+    const px = (v) => `${(v * s).toFixed(2)}px`;
+    // 완결된 문장만 맞춘다(말줄임 없음). 크기를 조금씩 줄여가며 시도한다.
+    const fitAt = (text, sizes, weight, maxW, maxLines) => {
+      for (const size of sizes) {
+        const t = fitSentences(text, fs(size, weight), maxW, maxLines);
+        if (t) return { text: t, size };
+      }
+      return { text: "", size: sizes[sizes.length - 1] };
+    };
 
     const root = document.createElement("div");
     root.id = "rp-pdf";
@@ -427,12 +466,17 @@
     body.appendChild(secHead("01", "핵심 요약", "EXECUTIVE SUMMARY"));
     const sum = document.createElement("div");
     sum.className = "sum";
-    let html = `<p class="head">${esc(clampText(m.headline, fs(12, 800), inner - 3 * s - 14 * s - 13 * s, 2))}</p>`;
+    let html = "";
+    const headFit = fitAt(m.headline, [12, 11.5, 11, 10.5], 800, inner - 3 * s - 14 * s - 13 * s, 2);
+    html += `<p class="head"${headFit.size === 12 ? "" : ` style="font-size:${px(headFit.size)}"`}>` +
+      `${esc(headFit.text || m.headline)}</p>`;
     if (m.checkpoints.length) {
       html += `<div class="cps">`;
       m.checkpoints.forEach((c) => {
-        const text = clampText(c.text, fs(8.5, 400), inner - 3 * s - 14 * s - 13 * s - 39 * s, 2);
-        html += `<div class="cp">${c.label ? `<b>${esc(c.label)}</b>` : ""}<span>${esc(text)}</span></div>`;
+        const cpw = inner - 3 * s - 14 * s - 13 * s - (c.label ? 39 * s : 0);
+        const f = fitAt(c.text, [8.5, 8.1, 7.7], 400, cpw, 2);
+        html += `<div class="cp">${c.label ? `<b>${esc(c.label)}</b>` : ""}` +
+          `<span${f.size === 8.5 ? "" : ` style="font-size:${px(f.size)}"`}>${esc(f.text || c.text)}</span></div>`;
       });
       html += `</div>`;
     }
@@ -454,13 +498,16 @@
         .map((x) => {
           let chg = String(x.c || "");
           if (chg && measure(chg, fs(6.9, 800)) > maxChgW) chg = chg.split(",")[0].trim();
-          chg = clampText(chg, fs(6.9, 800), maxChgW, 1);
-          const chgW = chg ? measure(chg, fs(6.9, 800)) + 8 * s : 0;
-          const val = clampText(x.v, fs(10.8, 800), (cellw - 16 * s - chgW - 3 * s) * 0.97, 1);
+          const chgFit = fitAt(chg, [6.9, 6.6, 6.3], 800, maxChgW, 1);
+          chg = chgFit.text;
+          const chgW = chg ? measure(chg, fs(chgFit.size, 800)) + 8 * s : 0;
+          const valFit = fitAt(x.v, [10.8, 10.2, 9.6], 800,
+                               (cellw - 16 * s - chgW - 3 * s) * 0.97, 1);
+          const val = valFit.text || x.v;
           return (
             `<div class="cell"><div class="k">${esc(clampText(x.k, fs(6.9, 700), cellw - 16 * s, 1))}</div>` +
-            `<div class="v"><span class="val n">${esc(val)}</span>` +
-            (chg ? `<span class="chg n" style="${badgeStyle(x.tone)}">${esc(chg)}</span>` : "") +
+            `<div class="v"><span class="val n"${valFit.size === 10.8 ? "" : ` style="font-size:${px(valFit.size)}"`}>${esc(val)}</span>` +
+            (chg ? `<span class="chg n" style="${badgeStyle(x.tone)}${chgFit.size === 6.9 ? "" : `;font-size:${px(chgFit.size)}`}">${esc(chg)}</span>` : "") +
             `</div></div>`
           );
         })
@@ -480,12 +527,16 @@
             segs.push({ text: e.chg, color: colorOf(e.tone), bold: true, sep: false });
           });
           const rw = inner - 102 * s - 10 * s;
-          const line = richLine(segs, fs(8, 600), rw, " · ");
-          const reason = clampText(sec.note, fs(7.05, 400), rw, 1);
+          const line = segmentLine(segs, fs(8, 600), rw, " · ");
+          // 사유: 한 줄에 들어가는 완결된 단문 1개(길면 두 줄)
+          const noteSent = splitSentences(sec.note)[0] || "";
+          let reason = fitAt(noteSent, [7.05], 400, rw, 1);
+          if (!reason.text) reason = fitAt(noteSent, [7.05, 6.8, 6.6], 400, rw, 2);
+          const nameFit = fitAt(sec.name, [8.5, 8.0, 7.6], 800, 102 * s, 1);
           return (
-            `<div class="row"><div class="sn">${esc(clampText(sec.name, fs(8.5, 800), 102 * s, 1))}</div><div>` +
+            `<div class="row"><div class="sn"${nameFit.size === 8.5 ? "" : ` style="font-size:${px(nameFit.size)}"`}>${esc(nameFit.text || sec.name)}</div><div>` +
             `<div class="se">${line}</div>` +
-            (reason ? `<div class="rs">${esc(reason)}</div>` : "") +
+            (reason.text ? `<div class="rs"${reason.size === 7.05 ? "" : ` style="font-size:${px(reason.size)}"`}>${esc(reason.text)}</div>` : "") +
             `</div></div>`
           );
         })
@@ -500,17 +551,21 @@
       const box = document.createElement("div");
       box.innerHTML = m.top3
         .map((t, i) => {
-          const sub = clampText(t.sub, fs(7.3, 700), cw, 1);
-          const bodyTxt = clampText(t.body, fs(7.9, 400), cw, 2);
+          const cw0 = cw;
           const chgW = t.chg ? measure(t.chg, fs(10, 800)) + 4 * s : 0;
-          const name = clampText(t.name, fs(10, 800), cw - chgW, 1);
+          const nameFit = fitAt(t.name, [10, 9.4, 8.8], 800, cw0 - chgW, 1);
+          const name = nameFit.text || t.name;
+          const subFit = fitAt(t.sub, [7.3, 7.0, 6.7], 700, cw, 1);
+          const bodyFit = fitAt(t.body, [7.9, 7.5, 7.1], 400, cw, 2);
+          const sub = subFit.text;
+          const bodyTxt = bodyFit.text;
           return (
             `<div class="t3"><div class="no3">0${i + 1}</div><div>` +
-            `<div class="h">${esc(name)}` +
+            `<div class="h"${nameFit.size === 10 ? "" : ` style="font-size:${px(nameFit.size)}"`}>${esc(name)}` +
             (t.chg ? `<span class="n" style="color:${colorOf(t.tone)}"> ${esc(t.chg)}</span>` : "") +
             `</div>` +
-            (sub ? `<div class="s">${esc(sub)}</div>` : "") +
-            (bodyTxt ? `<div class="b">${esc(bodyTxt)}</div>` : "") +
+            (sub ? `<div class="s"${subFit.size === 7.3 ? "" : ` style="font-size:${px(subFit.size)}"`}>${esc(sub)}</div>` : "") +
+            (bodyTxt ? `<div class="b"${bodyFit.size === 7.9 ? "" : ` style="font-size:${px(bodyFit.size)}"`}>${esc(bodyTxt)}</div>` : "") +
             `</div></div>`
           );
         })
@@ -526,8 +581,9 @@
       const left = document.createElement("div");
       left.className = "left";
       const mentW = inner * 1.04 / 2.04 - 13 * s - 3 * s - 9 * s - 10 * s;
+      const mentFit = fitAt(m.script30, [8.05, 7.8, 7.5], 400, mentW, 11);
       left.innerHTML =
-        `<div class="ment">${esc(clampText(m.script30, fs(8.05, 400), mentW, 9))}</div>` +
+        `<div class="ment"${mentFit.size === 8.05 ? "" : ` style="font-size:${px(mentFit.size)}"`}>${esc(mentFit.text || m.script30)}</div>` +
         (m.themes.length
           ? `<div class="themes">${m.themes.map((t) => `<span class="th">${esc(t)}</span>`).join("")}</div>`
           : "");
@@ -537,16 +593,18 @@
       right.innerHTML = m.events
         .map((e) => {
           const noteTxt = e.note ? "· " + e.note : "";
-          let noteW = noteTxt ? Math.min(measure(noteTxt, fs(6.7, 400)), evW * 0.5) : 0;
-          let evText = clampText(e.event, fs(7.15, 400), evW - (noteW ? noteW + 4 * s : 0), 1);
-          if (!evText && e.event) {
-            evText = clampText(e.event, fs(7.15, 400), evW, 1);
+          let noteW = noteTxt ? Math.min(measure(noteTxt, fs(6.7, 400)), evW * 0.55) : 0;
+          let evFit = fitAt(e.event, [7.15], 400, evW - (noteW ? noteW + 4 * s : 0), 1);
+          if (!evFit.text && noteW) {
             noteW = 0;
+            evFit = fitAt(e.event, [7.15], 400, evW, 1);
           }
+          if (!evFit.text) evFit = fitAt(e.event, [7.15, 6.9], 400, evW, 2);
           const note = noteW ? clampText(noteTxt, fs(6.7, 400), noteW, 1) : "";
+          const whenFit = fitAt(e.when, [6.95, 6.6], 700, 63 * s, 1);
           return (
-            `<div class="ev${e.hl ? " hl" : ""}"><div class="w">${esc(clampText(e.when, fs(6.95, 700), 63 * s, 1))}</div>` +
-            `<div class="e">${esc(evText)}${note ? ` <small>${esc(note)}</small>` : ""}</div></div>`
+            `<div class="ev${e.hl ? " hl" : ""}"><div class="w"${whenFit.size === 6.95 ? "" : ` style="font-size:${px(whenFit.size)}"`}>${esc(whenFit.text || e.when)}</div>` +
+            `<div class="e"${evFit.size === 7.15 ? "" : ` style="font-size:${px(evFit.size)}"`}>${esc(evFit.text || e.event)}${note ? ` <small>${esc(note)}</small>` : ""}</div></div>`
           );
         })
         .join("");
