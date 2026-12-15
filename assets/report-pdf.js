@@ -323,7 +323,7 @@
   }
   const CSS_TEMPLATE = `
 #rp-pdf{width:${W}px; min-height:${H}px; background:#FFFFFF; color:${INK};
-  font-family:${FAM}; box-sizing:border-box; padding:0 0 ${q(18)} 0;
+  font-family:${FAM}; box-sizing:border-box; padding:0 0 ${q(18)} 0; line-height:normal;
   -webkit-font-smoothing:antialiased; letter-spacing:0; word-break:keep-all; overflow:hidden;}
 #rp-pdf *{box-sizing:border-box; margin:0; padding:0;}
 /* 숫자 폭은 캔버스 측정값과 같게 둔다(html2canvas 는 tnum 을 반영하지 못한다) */
@@ -332,7 +332,9 @@
 #rp-pdf .bn{background:${NAVY}; color:#fff; padding:${q(19)} ${q(34)} ${q(16)};}
 #rp-pdf .bn-in{display:flex; align-items:flex-end; justify-content:space-between; gap:${q(20)};}
 #rp-pdf .eyebrow{display:flex; align-items:center; gap:${q(7)}; font-size:${q(7.4)};
-  font-weight:700; letter-spacing:${q(2.3)}; color:${GOLD}; text-transform:uppercase;}
+  font-weight:700; letter-spacing:${q(2.3)}; color:${GOLD}; text-transform:uppercase;
+  /* 보드 공통 CSS(.eyebrow)의 알약 배경이 새지 않도록 초기화 */
+  background:none; border:0; border-radius:0; padding:0; margin:0;}
 #rp-pdf .eyebrow i{display:block; width:${q(16)}; height:${q(1.6)}; background:${GOLD}; flex:none;}
 #rp-pdf .ttl{font-size:${q(20)}; font-weight:800; letter-spacing:${q(-0.5)}; line-height:1.24;
   margin-top:${q(7)}; color:#FFFFFF;}
@@ -356,7 +358,7 @@
 #rp-pdf .cp{display:flex; font-size:${q(8.5)}; line-height:1.55; color:${INK2};}
 #rp-pdf .cp b{flex:none; width:${q(39)}; padding-right:${q(9)}; font-weight:800; color:${NAVY2};
   font-size:${q(8.3)}; line-height:1.55; white-space:nowrap; overflow:hidden;}
-#rp-pdf .tags{display:flex; gap:${q(5)}; flex-wrap:wrap; margin-top:${q(8)};}
+#rp-pdf .tags{display:flex; gap:${q(5)}; flex-wrap:wrap; margin:${q(8)} 0 0;}
 #rp-pdf .tag{font-size:${q(7.1)}; font-weight:700; letter-spacing:${q(0.2)}; color:${NAVY2};
   background:#FFFFFF; border:${q(0.8)} solid ${HAIR}; border-radius:${q(2)}; padding:${q(2.2)} ${q(7)};}
 /* ── 02 핵심 지표 */
