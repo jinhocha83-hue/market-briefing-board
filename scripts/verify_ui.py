@@ -79,12 +79,19 @@ def main():
         result["desktop"] = d
         snap(page, "market-briefing-board-desktop.png")
 
-        # date switch 12/08 -> 12/09
-        page.click('.date-chip[data-date="2026-12-08"]')
+        # date switch: 최근 두 날짜 칩으로 (데이터가 줄어도 동작하도록 동적 선택)
+        chips = page.eval_on_selector_all(".date-chip", "els => els.map(e => e.dataset.date)")
+        if len(chips) < 2:
+            raise RuntimeError(f"날짜 칩이 2개 미만입니다: {chips}")
+        prev_date, latest_date = chips[-2], chips[-1]
+        page.click(f'.date-chip[data-date="{prev_date}"]')
         page.wait_for_timeout(700)
         after = probe(page)
-        result["switch_1208"] = {k: after[k] for k in ("headline", "url", "activeChip", "selectVal", "kpis", "sections")}
-        page.click('.date-chip[data-date="2026-12-09"]')
+        result["switch_prev"] = {
+            "date": prev_date,
+            **{k: after[k] for k in ("headline", "url", "activeChip", "selectVal", "kpis", "sections")},
+        }
+        page.click(f'.date-chip[data-date="{latest_date}"]')
         page.wait_for_timeout(700)
 
         # select switch via dropdown -> 12/02 (구버전 8섹션)
