@@ -41,16 +41,16 @@ def probe(page):
           flowRows: qa('.fb-row').length,
           script: (q('.script-body')||{}).innerText?.length || 0,
           themes: qa('.chips .chip').length,
-          dock: qa('.dock-item').length,
-          dockHrefs: qa('.dock-item').map(a=>a.getAttribute('href')),
+          dock: qa('#pickle-bottom-dock .pdk-i').length,
+          dockHrefs: qa('#pickle-bottom-dock .pdk-i').map(a=>a.getAttribute('href')),
           activeChip: (q('.date-chip.active')||{}).dataset?.date || '',
           selectVal: (q('#dateSelect')||{}).value || '',
           hScroll: document.documentElement.scrollWidth > document.documentElement.clientWidth,
           scrollW: document.documentElement.scrollWidth,
           clientW: document.documentElement.clientWidth,
           bodyW: document.body.scrollWidth,
-          dockBox: (()=>{const d=q('.dock'); if(!d) return null; const r=d.getBoundingClientRect(); return {top:r.top, bottom:r.bottom, h:r.height, pos:getComputedStyle(d).position};})(),
-          dockOverflow: (()=>{const d=q('.dock-inner'); return d? {sw:d.scrollWidth, cw:d.clientWidth}: null;})(),
+          dockBox: (()=>{const d=q('#pickle-bottom-dock'); if(!d) return null; const r=d.getBoundingClientRect(); return {top:r.top, bottom:r.bottom, h:r.height, pos:getComputedStyle(d).position};})(),
+          dockOverflow: (()=>{const d=q('#pickle-bottom-dock .pdk-in'); return d? {sw:d.scrollWidth, cw:d.clientWidth}: null;})(),
           lastSectionBottom: (()=>{const a=qa('.sec'); if(!a.length) return 0; return Math.round(a[a.length-1].getBoundingClientRect().bottom + window.scrollY);})(),
           footerTop: Math.round((q('.foot')||{getBoundingClientRect:()=>({top:0})}).getBoundingClientRect().top + window.scrollY),
           bodyPadBottom: getComputedStyle(document.body).paddingBottom,
@@ -155,13 +155,13 @@ def main():
             r = probe(mp)
             r["errors"] = merr[:]
             r["topbarH"] = mp.evaluate("() => Math.round(document.querySelector('.topbar').getBoundingClientRect().height)")
-            r["dockItemBox"] = mp.evaluate("() => {const d=document.querySelector('.dock-item').getBoundingClientRect(); return {w: Math.round(d.width), h: Math.round(d.height)}}")
+            r["dockItemBox"] = mp.evaluate("() => {const d=document.querySelector('#pickle-bottom-dock .pdk-i').getBoundingClientRect(); return {w: Math.round(d.width), h: Math.round(d.height)}}")
             # bottom content not hidden behind dock: scroll to end and check the last card bottom vs dock top
             mp.evaluate("window.scrollTo(0, document.body.scrollHeight)")
             mp.wait_for_timeout(500)
             r["dockOverlap"] = mp.evaluate(
                 """() => {const f=document.querySelector('.foot').getBoundingClientRect();
-                          const d=document.querySelector('.dock-inner').getBoundingClientRect();
+                          const d=document.querySelector('#pickle-bottom-dock .pdk-in').getBoundingClientRect();
                           return {footBottom: Math.round(f.bottom), dockTop: Math.round(d.top), overlap: f.bottom > d.top};}"""
             )
             mp.evaluate("window.scrollTo(0,0)")
