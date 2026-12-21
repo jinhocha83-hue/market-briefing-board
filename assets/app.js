@@ -191,7 +191,7 @@
       : "";
     const flow = d.market_flow || [];
     const flowHtml = flow.length
-      ? `<div class="checkpoints market-flow">
+      ? `<div class="market-flow">
            <div class="cp-label">${esc(d.market_flow_title || "간밤 미 증시 마감 시황 · 핵심 흐름")}</div>
            <ul>${flow
              .map((x) => `<li>${x.h || `<strong>${esc(x.label || "")}</strong> — ${esc(x.text || "")}`}</li>`)
