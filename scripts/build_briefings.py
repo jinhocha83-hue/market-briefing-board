@@ -504,6 +504,41 @@ def parse_summary(td: Tag):
     return label, headline_h, tags, uniq, summary_h
 
 
+def parse_market_flow(soup):
+    """EXECUTIVE SUMMARY 카드 안의 '간밤 미 증시 마감 시황 · 핵심 흐름' 블록을 뽑는다.
+
+    구조: 바깥 div > 제목 div + 본문 div > 항목 div(<strong>라벨</strong> — 본문).
+    없는 옛 카드(12/12~12/19 등)는 ("", [])를 돌려준다.
+    """
+    for div in soup.find_all("div"):
+        kids = div.find_all("div", recursive=False)
+        if len(kids) < 2:
+            continue
+        head = text_of(kids[0])
+        if "핵심 흐름" not in head or "미 증시" not in head:
+            continue
+        title = re.sub(r"^[^\w가-힣]+", "", head).strip()
+        items = []
+        for d in div.find_all("div"):
+            if d is kids[0] or d.find("div") is not None:
+                continue
+            st = d.find("strong")
+            if st is None:
+                continue
+            label = text_of(st).strip()
+            full = text_of(d)
+            body = full[len(label):].strip() if full.startswith(label) else full
+            body = re.sub(r"^[\s—–\-·:]+\s*", "", body).strip()
+            if not label or not body:
+                continue
+            h = re.sub(r"\s*\n\s*", " ", serialize(d)).strip()
+            h = re.sub(r"\s{2,}", " ", h)
+            items.append({"label": label, "text": body, "h": h})
+        if items:
+            return title, items
+    return "", []
+
+
 def parse_file(path: Path) -> dict:
     md = re.search(r"(\d{4}-\d{2}-\d{2})", path.name)
     date = md.group(1)
@@ -587,6 +622,10 @@ def parse_file(path: Path) -> dict:
         "sections": sections,
         "source": f"downloads/{path.name}",
     }
+    flow_title, flow_items = parse_market_flow(soup)
+    if flow_items:
+        data["market_flow_title"] = flow_title
+        data["market_flow"] = flow_items
     return data
 
 
@@ -614,6 +653,11 @@ def build_summary_text(d: dict) -> str:
     if d.get("bullets"):
         for b in d["bullets"]:
             lines.append(plain(b))
+        lines.append("")
+    if d.get("market_flow"):
+        lines.append(d.get("market_flow_title") or "간밤 미 증시 마감 시황 · 핵심 흐름")
+        for it in d["market_flow"]:
+            lines.append(f"· {it.get('label', '')} — {it.get('text', '')}")
         lines.append("")
     if d.get("indices"):
         for r in d["indices"]["rows"]:

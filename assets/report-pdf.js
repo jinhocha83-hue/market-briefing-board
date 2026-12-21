@@ -298,6 +298,10 @@
         return { label: "", text: p };
       }),
       tags: (d.tags || []).slice(0, 4).map((t) => strip(t)),
+      marketFlowTitle: strip(d.market_flow_title || ""),
+      marketFlow: (d.market_flow || [])
+        .map((x) => ({ label: strip((x && x.label) || ""), text: strip((x && (x.text || x.h)) || "") }))
+        .filter((x) => x.label || x.text),
       metrics,
       sectors,
       top3,
@@ -361,6 +365,16 @@
 #rp-pdf .tags{display:flex; gap:${q(5)}; flex-wrap:wrap; margin:${q(8)} 0 0;}
 #rp-pdf .tag{font-size:${q(7.1)}; font-weight:700; letter-spacing:${q(0.2)}; color:${NAVY2};
   background:#FFFFFF; border:${q(0.8)} solid ${HAIR}; border-radius:${q(2)}; padding:${q(2.2)} ${q(7)};}
+/* ── 01b 간밤 시황 흐름 */
+#rp-pdf .flow{margin-top:${q(9)}; background:${GOLD_SOFT}; border-left:${q(3)} solid ${GOLD};
+  padding:${q(8)} ${q(11)};}
+#rp-pdf .flow .ftitle{font-size:${q(8.8)}; font-weight:800; letter-spacing:${q(-0.2)}; color:${NAVY};
+  line-height:1.3; margin-bottom:${q(5)};}
+#rp-pdf .flow .frow{display:flex; font-size:${q(7.3)}; line-height:1.5; color:${INK2};}
+#rp-pdf .flow .frow + .frow{margin-top:${q(3.6)};}
+#rp-pdf .flow .frow b{flex:none; width:${q(86)}; padding-right:${q(6)}; font-size:${q(7.7)}; font-weight:800;
+  color:${GOLD2}; line-height:1.5; white-space:nowrap;}
+#rp-pdf .flow .frow span{flex:1; min-width:0;}
 /* ── 02 핵심 지표 */
 #rp-pdf .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:${q(5.5)};}
 #rp-pdf .cell{border:${q(0.8)} solid ${HAIR}; border-radius:${q(3)}; background:#FFFFFF;
@@ -487,6 +501,27 @@
     }
     sum.innerHTML = html;
     body.appendChild(sum);
+
+    // ── 01b 간밤 미 증시 마감 시황 · 핵심 흐름 (있을 때만)
+    if (m.marketFlow && m.marketFlow.length) {
+      const flow = document.createElement("div");
+      flow.className = "flow";
+      const fw = inner - 3 * s - 11 * s - 11 * s;
+      let fh = `<div class="ftitle">${esc(m.marketFlowTitle || "간밤 미 증시 마감 시황 · 핵심 흐름")}</div>`;
+      m.marketFlow.forEach((it) => {
+        const lw = it.label ? 86 * s : 0;
+        let f = fitAt(it.text, [7.3, 7.0, 6.7, 6.4], 400, fw - lw, 2);
+        if (!f.text || f.text !== it.text) {
+          const f3 = fitAt(it.text, [7.3, 7.0, 6.7, 6.4], 400, fw - lw, 3);
+          if (f3.text && f3.text.length > (f.text || "").length) f = f3;
+        }
+        const fsize = f.size === 7.3 ? "" : ` style="font-size:${px(f.size)}"`;
+        fh += `<div class="frow"><b>${esc(it.label || "")}</b>` +
+          `<span${fsize}>${esc(f.text || it.text)}</span></div>`;
+      });
+      flow.innerHTML = fh;
+      body.appendChild(flow);
+    }
 
     // ── 02 핵심 지표
     const cells = m.metrics.filter((x) => x.v).slice(0, 12);

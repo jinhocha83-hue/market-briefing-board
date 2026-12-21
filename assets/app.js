@@ -189,6 +189,15 @@
            <ul>${bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
          </div>`
       : "";
+    const flow = d.market_flow || [];
+    const flowHtml = flow.length
+      ? `<div class="checkpoints market-flow">
+           <div class="cp-label">${esc(d.market_flow_title || "간밤 미 증시 마감 시황 · 핵심 흐름")}</div>
+           <ul>${flow
+             .map((x) => `<li>${x.h || `<strong>${esc(x.label || "")}</strong> — ${esc(x.text || "")}`}</li>`)
+             .join("")}</ul>
+         </div>`
+      : "";
 
     return `<section class="hero" id="top">
       <div class="hero-top">
@@ -199,6 +208,7 @@
       <h2>${headline}</h2>
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       ${checks}
+      ${flowHtml}
     </section>`;
   }
 

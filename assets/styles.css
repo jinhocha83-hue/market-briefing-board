@@ -206,6 +206,9 @@ html.capture-mode .jump:hover{background:transparent !important}
   background:#60A5FA; box-shadow:0 0 0 3px rgba(96,165,250,.16);
 }
 .checkpoints li strong{color:#fff; font-weight:800}
+.checkpoints.market-flow{margin-top:2px}
+.checkpoints.market-flow .cp-label{color:#F3C97B}
+.checkpoints.market-flow li::before{background:#F3C97B; box-shadow:0 0 0 3px rgba(243,201,123,.16)}
 .hero-summary p{font-size:13.5px; line-height:1.9; color:#D5E0F2; margin-bottom:8px}
 .hero-summary strong{color:#fff}
 
