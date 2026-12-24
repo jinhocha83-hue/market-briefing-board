@@ -144,7 +144,7 @@
     let used = 0;
     for (const sg of segs) {
       const wantSep = sg.sep !== false;
-      const add = (out.length ? (wantSep ? sepW : gap) : 0) + measure(sg.text, font);
+      const add = (out.length ? (wantSep ? sepW : gap) : 0) + measure(sg.text + (sg.extraText || ""), font);
       if (used + add > maxW) break;
       out.push(sg);
       used += add;
@@ -153,7 +153,7 @@
     let html = "";
     out.forEach((sg, i) => {
       if (i) html += sg.sep === false ? " " : `<span style="color:${MUTED2}">${esc(sep)}</span>`;
-      html += `<span style="color:${sg.color || BODY};font-weight:${sg.bold ? 800 : 400}">${esc(sg.text)}</span>`;
+      html += `<span style="color:${sg.color || BODY};font-weight:${sg.bold ? 800 : 400}">${esc(sg.text)}${sg.extra || ""}</span>`;
     });
     return html;
   }
@@ -245,6 +245,8 @@
           name: strip(e.name),
           chg: strip(e.chg),
           tone: e.tone || toneOf(e.chg),
+          close: strip(e.close),
+          mcap: strip(e.mcap),
         }));
         const maxAbs = entries.reduce((a, e) => Math.max(a, Math.abs(parseFloat(e.chg) || 0)), 0);
         return { name: strip(s.sector), entries, note: strip(s.note), maxAbs };
@@ -257,7 +259,15 @@
       const head = strip(t.head || "");
       const chg = strip(t.chg || (head.match(/[+-][\d.]+%/) || [""])[0]);
       const name = strip(t.name || head.replace(/\s*[+-]?[\d.]+%\s*$/, ""));
-      return { name: name || head, chg, tone: t.tone || toneOf(chg), sub: strip(t.sub), body: strip(t.body) };
+      return {
+        name: name || head,
+        chg,
+        tone: t.tone || toneOf(chg),
+        sub: strip(t.sub),
+        body: strip(t.body),
+        close: strip(t.close),
+        mcap: strip(t.mcap),
+      };
     });
 
     // 강조(hl) 일정은 반드시 담되, 표시는 시간순 그대로.
@@ -554,14 +564,22 @@
 
     // ── 03 섹터 & 특징 종목
     if (m.sectors.length) {
-      body.appendChild(secHead("03", "섹터 & 특징 종목", "SECTOR MOVERS · 등락 폭 상위 8개"));
+      body.appendChild(secHead("03", "섹터 & 특징 종목", "SECTOR MOVERS · 등락 폭 상위 8개 · 종가·시총"));
       const box = document.createElement("div");
       box.innerHTML = m.sectors
         .map((sec) => {
           const segs = [];
           sec.entries.slice(0, 4).forEach((e) => {
+            const meta = [e.close, e.mcap ? "시총 " + e.mcap : ""].filter(Boolean).join(" · ");
             segs.push({ text: e.name, color: NAVY2, bold: true });
-            segs.push({ text: e.chg, color: colorOf(e.tone), bold: true, sep: false });
+            segs.push({
+              text: e.chg,
+              color: colorOf(e.tone),
+              bold: true,
+              sep: false,
+              extra: meta ? `<span style="color:${MUTED};font-weight:600"> ${esc(meta)}</span>` : "",
+              extraText: meta ? " " + meta : "",
+            });
           });
           const rw = inner - 102 * s - 10 * s;
           const line = segmentLine(segs, fs(8, 600), rw, " · ");
@@ -583,13 +601,14 @@
 
     // ── 04 오늘의 관심 종목 TOP 3
     if (m.top3.length) {
-      body.appendChild(secHead("04", "오늘의 관심 종목 TOP 3", "RESEARCH PICKS"));
+      body.appendChild(secHead("04", "오늘의 관심 종목 TOP 3", "RESEARCH PICKS · 종가·시총"));
       const cw = inner - 2 * s - 10 * s - 19 * s - 8 * s;
       const box = document.createElement("div");
       box.innerHTML = m.top3
         .map((t, i) => {
           const cw0 = cw;
-          const chgW = t.chg ? measure(t.chg, fs(10, 800)) + 4 * s : 0;
+          const tmeta = [t.close, t.mcap ? "시총 " + t.mcap : ""].filter(Boolean).join(" · ");
+          const chgW = (t.chg ? measure(t.chg, fs(10, 800)) + 4 * s : 0) + (tmeta ? measure(" " + tmeta, fs(6.4, 600)) + 3 * s : 0);
           const nameFit = fitAt(t.name, [10, 9.4, 8.8], 800, cw0 - chgW, 1);
           const name = nameFit.text || t.name;
           const subFit = fitAt(t.sub, [7.3, 7.0, 6.7], 700, cw, 1);
@@ -601,6 +620,7 @@
             `<div class="t3"><div class="no3">0${i + 1}</div><div>` +
             `<div class="h"${nameFit.size === 10 ? "" : ` style="font-size:${px(nameFit.size)}"`}>${esc(name)}` +
             (t.chg ? `<span class="n" style="color:${colorOf(t.tone)}"> ${esc(t.chg)}</span>` : "") +
+            (tmeta ? `<span style="color:${MUTED};font-size:${px(6.4)};font-weight:600"> ${esc(tmeta)}</span>` : "") +
             `</div>` +
             (sub ? `<div class="s"${subFit.size === 7.3 ? "" : ` style="font-size:${px(subFit.size)}"`}>${esc(sub)}</div>` : "") +
             (bodyTxt ? `<div class="b"${bodyFit.size === 7.9 ? "" : ` style="font-size:${px(bodyFit.size)}"`}>${esc(bodyTxt)}</div>` : "") +

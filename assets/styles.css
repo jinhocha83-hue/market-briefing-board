@@ -396,13 +396,15 @@ table.dt .c{text-align:center}
 .sector-name{font-size:13.5px; font-weight:800}
 .sector-tag{font-size:10.5px; color:var(--muted-2); font-weight:700; margin-left:auto; font-variant-numeric:tabular-nums}
 .entries{padding:6px 8px; display:grid; grid-template-columns:1fr 1fr; column-gap:18px}
-.entry{display:flex; align-items:center; gap:8px; padding:7px 6px; border-bottom:1px dashed var(--line-2); font-size:12.5px; min-width:0}
+.entry{display:flex; flex-direction:column; align-items:stretch; gap:2px; padding:7px 6px; border-bottom:1px dashed var(--line-2); font-size:12.5px; min-width:0}
 .entry:last-child{border-bottom:none}
+.entry .e-top{display:flex; align-items:center; gap:8px; min-width:0}
 .entry .e-name{font-weight:700; color:var(--ink); white-space:nowrap}
 .entry .e-tk{font-size:10.5px; color:var(--muted-2); font-weight:700; letter-spacing:.02em}
-.entry .e-chg{margin-left:auto; font-weight:800; font-variant-numeric:tabular-nums; color:var(--muted)}
+.entry .e-chg{margin-left:auto; font-weight:800; font-variant-numeric:tabular-nums; color:var(--muted); white-space:nowrap}
 .entry .e-chg.up{color:var(--up)}
 .entry .e-chg.down{color:var(--down)}
+.entry .e-meta{font-size:10.5px; color:var(--muted); font-weight:600; line-height:1.45; letter-spacing:-.05px; font-variant-numeric:tabular-nums; white-space:nowrap}
 .entry .badge{
   font-size:11px; padding:2px 6px; border-radius:5px; font-weight:900;
 }
@@ -414,6 +416,7 @@ table.dt .c{text-align:center}
 
 /* entry as a full button-like row on mobile */
 .sector-card .entry{flex-wrap:nowrap}
+.sector-card .entry .e-top{flex-wrap:nowrap}
 
 /* ---------- top3 ---------- */
 .t3{display:grid; gap:11px}
@@ -432,6 +435,7 @@ table.dt .c{text-align:center}
 .t3-head .chg{font-size:12px; font-weight:800; padding:2px 7px; border-radius:6px; font-variant-numeric:tabular-nums}
 .t3-head .chg.up{background:var(--up-soft); color:var(--up)}
 .t3-head .chg.down{background:var(--down-soft); color:var(--down)}
+.t3-meta{font-size:11px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:-.05px; white-space:nowrap}
 .t3-sub{font-size:12px; color:var(--blue); font-weight:700; margin-top:5px}
 .t3-body{font-size:13px; line-height:1.85; color:var(--ink-2); margin-top:7px; max-width:74ch}
 .t3-body strong{color:var(--ink); font-weight:800}

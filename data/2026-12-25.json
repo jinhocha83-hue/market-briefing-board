@@ -143,7 +143,9 @@
       "chg": "+0.72%",
       "chg_val": 0.72,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$141.83",
+      "mcap": "3.4T"
      },
      {
       "name": "브로드컴",
@@ -151,7 +153,9 @@
       "chg": "-0.32%",
       "chg_val": -0.32,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$398.38",
+      "mcap": "1.9T"
      },
      {
       "name": "AMD",
@@ -159,7 +163,9 @@
       "chg": "-1.34%",
       "chg_val": -1.34,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$481.10",
+      "mcap": "797B"
      },
      {
       "name": "인텔",
@@ -167,7 +173,9 @@
       "chg": "-1.60%",
       "chg_val": -1.6,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$57.07",
+      "mcap": "303B"
      }
     ],
     "note": "• 트럼프, 대중국 반도체 수출통제 법안 서명 예고<br>• 엔비디아, 무역휴전 연장·일부 고성능 반도체 해외 수출 허용 언급에도 상승폭 축소<br>• AMD·인텔·ARM(-1.50%)·마벨(-2.41%), 법안 서명 예고 후 낙폭 확대"
@@ -181,7 +189,9 @@
       "chg": "-1.41%",
       "chg_val": -1.41,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$760.19",
+      "mcap": "860B"
      },
      {
       "name": "SK하이닉스 ADR",
@@ -189,7 +199,9 @@
       "chg": "-2.40%",
       "chg_val": -2.4,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$124.43",
+      "mcap": "877B"
      },
      {
       "name": "ASML",
@@ -197,7 +209,9 @@
       "chg": "-1.50%",
       "chg_val": -1.5,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$1,344.54",
+      "mcap": "519B"
      },
      {
       "name": "어플라이드",
@@ -205,7 +219,9 @@
       "chg": "-1.52%",
       "chg_val": -1.52,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$297.52",
+      "mcap": "234B"
      }
     ],
     "note": "• 마이크론, 당일 만기 풋옵션 프리미엄이 콜옵션의 13.6배<br>• TSMC -0.50%·웨스턴디지털 -0.79%·시게이트 -0.84%, 샌디스크 +0.17%<br>• 램리서치 -1.23%·KLA -1.40%, 장비주 동반 하락"
@@ -219,7 +235,9 @@
       "chg": "-1.65%",
       "chg_val": -1.65,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$257.40",
+      "mcap": "50.7B"
      },
      {
       "name": "루멘텀",
@@ -227,7 +245,9 @@
       "chg": "-1.81%",
       "chg_val": -1.81,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$632.33",
+      "mcap": "57.3B"
      },
      {
       "name": "시에나",
@@ -235,7 +255,9 @@
       "chg": "-2.56%",
       "chg_val": -2.56,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$267.35",
+      "mcap": "37.9B"
      }
     ],
     "note": "• 트럼프의 반도체 수출통제 법안 서명 예고에 장 마감 직전 하락<br>• 중국의 희토류 보복 검토로 AI 인프라 투자심리 위축"
@@ -249,7 +271,9 @@
       "chg": "+8.62%",
       "chg_val": 8.62,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$13.74",
+      "mcap": "5.8B"
      },
      {
       "name": "코어위브",
@@ -257,7 +281,9 @@
       "chg": "+2.35%",
       "chg_val": 2.35,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$57.05",
+      "mcap": "31.7B"
      },
      {
       "name": "화이트파이버",
@@ -265,7 +291,9 @@
       "chg": "-11.23%",
       "chg_val": -11.23,
       "badge": true,
-      "tone": "down"
+      "tone": "down",
+      "close": "$8.14",
+      "mcap": "369M"
      }
     ],
     "note": "• 아이렌·코어위브, 최근 하락에 따른 반발 매수세에 강세<br>• 화이트파이버, 자금조달 환경 악화·고객 금융 의존도 확대·주식 발행 희석 우려로 급락"
@@ -293,7 +321,9 @@
       "chg": "+1.40%",
       "chg_val": 1.4,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$466.63",
+      "mcap": "3.5T"
      },
      {
       "name": "알파벳",
@@ -301,7 +331,9 @@
       "chg": "+1.21%",
       "chg_val": 1.21,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$292.91",
+      "mcap": "3.6T"
      },
      {
       "name": "애플",
@@ -309,7 +341,9 @@
       "chg": "+0.95%",
       "chg_val": 0.95,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$345.67",
+      "mcap": "5.0T"
      },
      {
       "name": "메타",
@@ -317,7 +351,9 @@
       "chg": "+0.91%",
       "chg_val": 0.91,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$736.89",
+      "mcap": "1.9T"
      }
     ],
     "note": "• 기관 연말 포트폴리오 재편 수급이 대형 기술주 중심으로 유입<br>• 알파벳, 2027년 클라우드 성장·TPU 외부 판매 확대 기대<br>• 메타, 네덜란드 법원 스마트 글래스 판매·AI 학습 제한에도 상승"
@@ -331,7 +367,9 @@
       "chg": "+2.73%",
       "chg_val": 2.73,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$80.26",
+      "mcap": "83.3B"
      },
      {
       "name": "오라클",
@@ -339,7 +377,9 @@
       "chg": "+1.83%",
       "chg_val": 1.83,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$120.04",
+      "mcap": "377B"
      },
      {
       "name": "세일즈포스",
@@ -347,7 +387,9 @@
       "chg": "+1.82%",
       "chg_val": 1.82,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$156.67",
+      "mcap": "125B"
      },
      {
       "name": "팔로알토",
@@ -355,7 +397,9 @@
       "chg": "+0.87%",
       "chg_val": 0.87,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$500.95",
+      "mcap": "411B"
      }
     ],
     "note": "• AI 에이전트 확산 우려로 하락했던 소프트웨어 기업에 반발 매수<br>• 서비스나우, 52주 최고가 대비 51% 넘게 하락해 가격 부담 완화<br>• 크라우드스트라이크 +0.98%, CEO 2,165만 달러 지분 매각에도 강세"
@@ -369,7 +413,9 @@
       "chg": "+1.27%",
       "chg_val": 1.27,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$12.75",
+      "mcap": "50.9B"
      },
      {
       "name": "GM",
@@ -377,7 +423,9 @@
       "chg": "+1.17%",
       "chg_val": 1.17,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$91.67",
+      "mcap": "77.3B"
      },
      {
       "name": "테슬라",
@@ -385,7 +433,9 @@
       "chg": "-0.13%",
       "chg_val": -0.13,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$393.52",
+      "mcap": "1.6T"
      }
     ],
     "note": "• GM·포드, 무역휴전 연장에 자동차 부품·희토류 공급망 불안 완화<br>• 테슬라, 사이버캡 첫 외부 고객 인도에도 NHTSA 조사·옵션 수급 악화로 하락 전환"
@@ -399,7 +449,9 @@
       "chg": "-0.13%",
       "chg_val": -0.13,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$813.74",
+      "mcap": "214B"
      },
      {
       "name": "이튼",
@@ -407,7 +459,9 @@
       "chg": "-0.18%",
       "chg_val": -0.18,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$335.28",
+      "mcap": "130B"
      },
      {
       "name": "컨스텔레이션 에너지",
@@ -415,7 +469,9 @@
       "chg": "-0.36%",
       "chg_val": -0.36,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$280.66",
+      "mcap": "98.7B"
      },
      {
       "name": "블룸에너지",
@@ -423,7 +479,9 @@
       "chg": "-2.34%",
       "chg_val": -2.34,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$212.42",
+      "mcap": "62.8B"
      }
     ],
     "note": "• 장 마감 앞두고 반도체 규제 서명 예고에 소재 조달 불안 부각<br>• 뉴스케일파워 +5.94%·오클로 +1.17%는 상승폭 축소"
@@ -437,7 +495,9 @@
       "chg": "+22.83%",
       "chg_val": 22.83,
       "badge": true,
-      "tone": "up"
+      "tone": "up",
+      "close": "$17.86",
+      "mcap": "4.3B"
      },
      {
       "name": "온다스",
@@ -445,7 +505,9 @@
       "chg": "+10.00%",
       "chg_val": 10.0,
       "badge": true,
-      "tone": "up"
+      "tone": "up",
+      "close": "$5.17",
+      "mcap": "3.1B"
      },
      {
       "name": "스페이스X (비상장)",
@@ -461,7 +523,9 @@
       "chg": "-0.61%",
       "chg_val": -0.61,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "$31.02",
+      "mcap": "14.4B"
      }
     ],
     "note": "• 어질리티로보틱스, 대규모 휴머노이드 로봇 공급계약 기대 지속<br>• 온다스, 미 육군 무인항공기 사업 참여 기대에 급등<br>• 스페이스X, 윌리엄 블레어 긍정적 투자의견에도 장 후반 상승폭 대부분 반납"
@@ -475,7 +539,9 @@
       "chg": "+4.73%",
       "chg_val": 4.73,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$6.10",
+      "mcap": "2.3B"
      },
      {
       "name": "MP머티리얼즈",
@@ -483,7 +549,9 @@
       "chg": "+3.69%",
       "chg_val": 3.69,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$41.56",
+      "mcap": "7.4B"
      },
      {
       "name": "크리티컬메탈스",
@@ -491,7 +559,9 @@
       "chg": "+1.87%",
       "chg_val": 1.87,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$2.94",
+      "mcap": "571M"
      }
     ],
     "note": "• 무역휴전 연장에 장 초반 매물 출회 후 반등<br>• 트럼프 서명 예고에 중국 희토류 수출 제한 우려가 재차 부각"
@@ -505,7 +575,9 @@
       "chg": "+1.62%",
       "chg_val": 1.62,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$26.97",
+      "mcap": "4.5B"
      },
      {
       "name": "일라이릴리",
@@ -513,7 +585,9 @@
       "chg": "+1.55%",
       "chg_val": 1.55,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$1,349.81",
+      "mcap": "1.3T"
      },
      {
       "name": "바이오젠",
@@ -521,7 +595,9 @@
       "chg": "+1.26%",
       "chg_val": 1.26,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$304.43",
+      "mcap": "45B"
      },
      {
       "name": "아스트라제네카",
@@ -529,7 +605,9 @@
       "chg": "+1.02%",
       "chg_val": 1.02,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$178.47",
+      "mcap": "276B"
      }
     ],
     "note": "• UBS, 일라이릴리·바이오젠을 2027년 최선호주로 제시<br>• 아이오니스, 아스트라제네카와 계약 변경으로 3억 7,400만 달러 확정 지급액 확보<br>• 모더나 -0.50%, 희귀 대사질환 임상 긍정 결과에도 소폭 하락"
@@ -543,7 +621,9 @@
       "chg": "+7.31%",
       "chg_val": 7.31,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$65.90",
+      "mcap": "28.3B"
      },
      {
       "name": "코인베이스",
@@ -551,7 +631,9 @@
       "chg": "+3.55%",
       "chg_val": 3.55,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$101.72",
+      "mcap": "26.9B"
      },
      {
       "name": "서클",
@@ -559,7 +641,9 @@
       "chg": "+2.33%",
       "chg_val": 2.33,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$47.91",
+      "mcap": "12.3B"
      },
      {
       "name": "로빈후드",
@@ -567,7 +651,9 @@
       "chg": "+1.16%",
       "chg_val": 1.16,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "$76.64",
+      "mcap": "69B"
      }
     ],
     "note": "• 비트코인 4만 9천 달러 상회·양자 내성 암호 기술 기대<br>• 스트래티지, 당일 만기 콜옵션 추정 프리미엄 6,670만 달러<br>• 연말 대규모 옵션 만기·현물 ETF 자금 유출은 부담"
@@ -581,7 +667,9 @@
       "chg": "+2.59%",
       "chg_val": 2.59,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "712,000원",
+      "mcap": "93.9조"
      },
      {
       "name": "삼성전자",
@@ -589,7 +677,9 @@
       "chg": "+1.71%",
       "chg_val": 1.71,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "183,900원",
+      "mcap": "1,075조"
      },
      {
       "name": "삼성전기",
@@ -597,7 +687,9 @@
       "chg": "+0.32%",
       "chg_val": 0.32,
       "badge": false,
-      "tone": "up"
+      "tone": "up",
+      "close": "932,000원",
+      "mcap": "69.6조"
      },
      {
       "name": "SK하이닉스",
@@ -605,7 +697,9 @@
       "chg": "-0.17%",
       "chg_val": -0.17,
       "badge": false,
-      "tone": "down"
+      "tone": "down",
+      "close": "1,175,000원",
+      "mcap": "830조"
      }
     ],
     "note": "• 기관 1조 7,874억원 순매수에 KOSPI +0.44%(5,246.43)<br>• 외국인 -3,065억원·개인 -1조 4,817억원 순매도<br>• 두산에너빌리티 -1.61%·현대건설 -0.66%, 전일 순환매 업종은 하락"
@@ -737,6 +831,8 @@
    "body": "• 트럼프 대통령이 대중국 반도체 수출통제 법안에 서명할 것이라고 예고하자 장 마감을 앞두고 낙폭이 확대됐습니다.\n• 당일 만기 풋옵션 추정 프리미엄이 콜옵션의 13.6배에 달해 옵션 수급 부담도 컸습니다.\n• SK하이닉스 ADR (SKHY) -2.40%·TSMC (TSM) -0.50%와 함께 국내 반도체 삼성전자 (005930)·SK하이닉스 (000660) 수급의 참고 지표입니다.",
    "chg": "-1.41%",
    "tone": "down",
+   "close": "$760.19",
+   "mcap": "860B",
    "name": "마이크론 (MU)"
   },
   {
@@ -746,6 +842,8 @@
    "body": "• 미·중 무역휴전 연장과 트럼프 대통령의 일부 고성능 반도체 해외 수출 허용 발언에 상승했습니다.\n• 주주들의 반도체 수출 라이선스 내부 문건 열람 요구에 대해 델라웨어 법원 사법관이 기각을 권고한 점도 긍정적이었습니다.\n• 다만 싱가포르 당국의 메가스피드 중국 우회 수출 의혹 수사 확대와 장 마감 직전 수출통제 법안 서명 예고 보도로 상승폭을 축소했습니다.",
    "chg": "+0.72%",
    "tone": "up",
+   "close": "$141.83",
+   "mcap": "3.4T",
    "name": "엔비디아 (NVDA)"
   },
   {
@@ -1379,8 +1477,8 @@
           "align": "left"
          },
          {
-          "h": "대표 종목 (티커) · 등락률",
-          "t": "대표 종목 (티커) · 등락률",
+          "h": "대표 종목 (티커) · 등락률<br>아래 회색 줄: 종가 · 시총",
+          "t": "대표 종목 (티커) · 등락률\n아래 회색 줄: 종가 · 시총",
           "tone": null,
           "colspan": 1,
           "align": "left"
@@ -1406,8 +1504,8 @@
           "align": ""
          },
          {
-          "h": "<strong>엔비디아 (NVDA)</strong> <span class=\"num up\">+0.72%</span><br><strong>브로드컴 (AVGO)</strong> <span class=\"num down\">-0.32%</span><br><strong>AMD (AMD)</strong> <span class=\"num down\">-1.34%</span><br><strong>인텔 (INTC)</strong> <span class=\"num down\">-1.60%</span>",
-          "t": "엔비디아 (NVDA) +0.72%\n브로드컴 (AVGO) -0.32%\nAMD (AMD) -1.34%\n인텔 (INTC) -1.60%",
+          "h": "<strong>엔비디아 (NVDA)</strong> <span class=\"num up\">+0.72%</span><br>$141.83 · 시총 3.4T<br><strong>브로드컴 (AVGO)</strong> <span class=\"num down\">-0.32%</span><br>$398.38 · 시총 1.9T<br><strong>AMD (AMD)</strong> <span class=\"num down\">-1.34%</span><br>$481.10 · 시총 797B<br><strong>인텔 (INTC)</strong> <span class=\"num down\">-1.60%</span><br>$57.07 · 시총 303B",
+          "t": "엔비디아 (NVDA) +0.72%\n$141.83 · 시총 3.4T\n브로드컴 (AVGO) -0.32%\n$398.38 · 시총 1.9T\nAMD (AMD) -1.34%\n$481.10 · 시총 797B\n인텔 (INTC) -1.60%\n$57.07 · 시총 303B",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1433,8 +1531,8 @@
           "align": ""
          },
          {
-          "h": "<strong>마이크론 (MU)</strong> <span class=\"num down\">-1.41%</span><br><strong>SK하이닉스 ADR (SKHY)</strong> <span class=\"num down\">-2.40%</span><br><strong>ASML (ASML)</strong> <span class=\"num down\">-1.50%</span><br><strong>어플라이드 (AMAT)</strong> <span class=\"num down\">-1.52%</span>",
-          "t": "마이크론 (MU) -1.41%\nSK하이닉스 ADR (SKHY) -2.40%\nASML (ASML) -1.50%\n어플라이드 (AMAT) -1.52%",
+          "h": "<strong>마이크론 (MU)</strong> <span class=\"num down\">-1.41%</span><br>$760.19 · 시총 860B<br><strong>SK하이닉스 ADR (SKHY)</strong> <span class=\"num down\">-2.40%</span><br>$124.43 · 시총 877B<br><strong>ASML (ASML)</strong> <span class=\"num down\">-1.50%</span><br>$1,344.54 · 시총 519B<br><strong>어플라이드 (AMAT)</strong> <span class=\"num down\">-1.52%</span><br>$297.52 · 시총 234B",
+          "t": "마이크론 (MU) -1.41%\n$760.19 · 시총 860B\nSK하이닉스 ADR (SKHY) -2.40%\n$124.43 · 시총 877B\nASML (ASML) -1.50%\n$1,344.54 · 시총 519B\n어플라이드 (AMAT) -1.52%\n$297.52 · 시총 234B",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1460,8 +1558,8 @@
           "align": ""
          },
          {
-          "h": "<strong>코히런트 (COHR)</strong> <span class=\"num down\">-1.65%</span><br><strong>루멘텀 (LITE)</strong> <span class=\"num down\">-1.81%</span><br><strong>시에나 (CIEN)</strong> <span class=\"num down\">-2.56%</span><br>",
-          "t": "코히런트 (COHR) -1.65%\n루멘텀 (LITE) -1.81%\n시에나 (CIEN) -2.56%",
+          "h": "<strong>코히런트 (COHR)</strong> <span class=\"num down\">-1.65%</span><br>$257.40 · 시총 50.7B<br><strong>루멘텀 (LITE)</strong> <span class=\"num down\">-1.81%</span><br>$632.33 · 시총 57.3B<br><strong>시에나 (CIEN)</strong> <span class=\"num down\">-2.56%</span><br>$267.35 · 시총 37.9B<br>",
+          "t": "코히런트 (COHR) -1.65%\n$257.40 · 시총 50.7B\n루멘텀 (LITE) -1.81%\n$632.33 · 시총 57.3B\n시에나 (CIEN) -2.56%\n$267.35 · 시총 37.9B",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1487,8 +1585,8 @@
           "align": ""
          },
          {
-          "h": "<strong>아이렌 (IREN)</strong> <span class=\"num up\">+8.62%</span><br><strong>코어위브 (CRWV)</strong> <span class=\"num up\">+2.35%</span><br><strong>화이트파이버 (WYFI)</strong> <span class=\"badge badge-down\">-11.23%</span><br>",
-          "t": "아이렌 (IREN) +8.62%\n코어위브 (CRWV) +2.35%\n화이트파이버 (WYFI) -11.23%",
+          "h": "<strong>아이렌 (IREN)</strong> <span class=\"num up\">+8.62%</span><br>$13.74 · 시총 5.8B<br><strong>코어위브 (CRWV)</strong> <span class=\"num up\">+2.35%</span><br>$57.05 · 시총 31.7B<br><strong>화이트파이버 (WYFI)</strong> <span class=\"badge badge-down\">-11.23%</span><br>$8.14 · 시총 369M<br>",
+          "t": "아이렌 (IREN) +8.62%\n$13.74 · 시총 5.8B\n코어위브 (CRWV) +2.35%\n$57.05 · 시총 31.7B\n화이트파이버 (WYFI) -11.23%\n$8.14 · 시총 369M",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1541,8 +1639,8 @@
           "align": ""
          },
          {
-          "h": "<strong>마이크로소프트 (MSFT)</strong> <span class=\"num up\">+1.40%</span><br><strong>알파벳 (GOOGL)</strong> <span class=\"num up\">+1.21%</span><br><strong>애플 (AAPL)</strong> <span class=\"num up\">+0.95%</span><br><strong>메타 (META)</strong> <span class=\"num up\">+0.91%</span>",
-          "t": "마이크로소프트 (MSFT) +1.40%\n알파벳 (GOOGL) +1.21%\n애플 (AAPL) +0.95%\n메타 (META) +0.91%",
+          "h": "<strong>마이크로소프트 (MSFT)</strong> <span class=\"num up\">+1.40%</span><br>$466.63 · 시총 3.5T<br><strong>알파벳 (GOOGL)</strong> <span class=\"num up\">+1.21%</span><br>$292.91 · 시총 3.6T<br><strong>애플 (AAPL)</strong> <span class=\"num up\">+0.95%</span><br>$345.67 · 시총 5.0T<br><strong>메타 (META)</strong> <span class=\"num up\">+0.91%</span><br>$736.89 · 시총 1.9T",
+          "t": "마이크로소프트 (MSFT) +1.40%\n$466.63 · 시총 3.5T\n알파벳 (GOOGL) +1.21%\n$292.91 · 시총 3.6T\n애플 (AAPL) +0.95%\n$345.67 · 시총 5.0T\n메타 (META) +0.91%\n$736.89 · 시총 1.9T",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1568,8 +1666,8 @@
           "align": ""
          },
          {
-          "h": "<strong>서비스나우 (NOW)</strong> <span class=\"num up\">+2.73%</span><br><strong>오라클 (ORCL)</strong> <span class=\"num up\">+1.83%</span><br><strong>세일즈포스 (CRM)</strong> <span class=\"num up\">+1.82%</span><br><strong>팔로알토 (PANW)</strong> <span class=\"num up\">+0.87%</span>",
-          "t": "서비스나우 (NOW) +2.73%\n오라클 (ORCL) +1.83%\n세일즈포스 (CRM) +1.82%\n팔로알토 (PANW) +0.87%",
+          "h": "<strong>서비스나우 (NOW)</strong> <span class=\"num up\">+2.73%</span><br>$80.26 · 시총 83.3B<br><strong>오라클 (ORCL)</strong> <span class=\"num up\">+1.83%</span><br>$120.04 · 시총 377B<br><strong>세일즈포스 (CRM)</strong> <span class=\"num up\">+1.82%</span><br>$156.67 · 시총 125B<br><strong>팔로알토 (PANW)</strong> <span class=\"num up\">+0.87%</span><br>$500.95 · 시총 411B",
+          "t": "서비스나우 (NOW) +2.73%\n$80.26 · 시총 83.3B\n오라클 (ORCL) +1.83%\n$120.04 · 시총 377B\n세일즈포스 (CRM) +1.82%\n$156.67 · 시총 125B\n팔로알토 (PANW) +0.87%\n$500.95 · 시총 411B",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1595,8 +1693,8 @@
           "align": ""
          },
          {
-          "h": "<strong>포드 (F)</strong> <span class=\"num up\">+1.27%</span><br><strong>GM (GM)</strong> <span class=\"num up\">+1.17%</span><br><strong>테슬라 (TSLA)</strong> <span class=\"num down\">-0.13%</span><br>",
-          "t": "포드 (F) +1.27%\nGM (GM) +1.17%\n테슬라 (TSLA) -0.13%",
+          "h": "<strong>포드 (F)</strong> <span class=\"num up\">+1.27%</span><br>$12.75 · 시총 50.9B<br><strong>GM (GM)</strong> <span class=\"num up\">+1.17%</span><br>$91.67 · 시총 77.3B<br><strong>테슬라 (TSLA)</strong> <span class=\"num down\">-0.13%</span><br>$393.52 · 시총 1.6T<br>",
+          "t": "포드 (F) +1.27%\n$12.75 · 시총 50.9B\nGM (GM) +1.17%\n$91.67 · 시총 77.3B\n테슬라 (TSLA) -0.13%\n$393.52 · 시총 1.6T",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1622,8 +1720,8 @@
           "align": ""
          },
          {
-          "h": "<strong>GE버노바 (GEV)</strong> <span class=\"num down\">-0.13%</span><br><strong>이튼 (ETN)</strong> <span class=\"num down\">-0.18%</span><br><strong>컨스텔레이션 에너지 (CEG)</strong> <span class=\"num down\">-0.36%</span><br><strong>블룸에너지 (BE)</strong> <span class=\"num down\">-2.34%</span>",
-          "t": "GE버노바 (GEV) -0.13%\n이튼 (ETN) -0.18%\n컨스텔레이션 에너지 (CEG) -0.36%\n블룸에너지 (BE) -2.34%",
+          "h": "<strong>GE버노바 (GEV)</strong> <span class=\"num down\">-0.13%</span><br>$813.74 · 시총 214B<br><strong>이튼 (ETN)</strong> <span class=\"num down\">-0.18%</span><br>$335.28 · 시총 130B<br><strong>컨스텔레이션 에너지 (CEG)</strong> <span class=\"num down\">-0.36%</span><br>$280.66 · 시총 98.7B<br><strong>블룸에너지 (BE)</strong> <span class=\"num down\">-2.34%</span><br>$212.42 · 시총 62.8B",
+          "t": "GE버노바 (GEV) -0.13%\n$813.74 · 시총 214B\n이튼 (ETN) -0.18%\n$335.28 · 시총 130B\n컨스텔레이션 에너지 (CEG) -0.36%\n$280.66 · 시총 98.7B\n블룸에너지 (BE) -2.34%\n$212.42 · 시총 62.8B",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1649,8 +1747,8 @@
           "align": ""
          },
          {
-          "h": "<strong>어질리티로보틱스 (AGLT)</strong> <span class=\"badge badge-up\">+22.83%</span><br><strong>온다스 (ONDS)</strong> <span class=\"badge badge-up\">+10.00%</span><br><strong>스페이스X (비상장)</strong> <span class=\"num up\">+0.15%</span><br><strong>아이온큐 (IONQ)</strong> <span class=\"num down\">-0.61%</span>",
-          "t": "어질리티로보틱스 (AGLT) +22.83%\n온다스 (ONDS) +10.00%\n스페이스X (비상장) +0.15%\n아이온큐 (IONQ) -0.61%",
+          "h": "<strong>어질리티로보틱스 (AGLT)</strong> <span class=\"badge badge-up\">+22.83%</span><br>$17.86 · 시총 4.3B<br><strong>온다스 (ONDS)</strong> <span class=\"badge badge-up\">+10.00%</span><br>$5.17 · 시총 3.1B<br><strong>스페이스X (비상장)</strong> <span class=\"num up\">+0.15%</span><br><strong>아이온큐 (IONQ)</strong> <span class=\"num down\">-0.61%</span><br>$31.02 · 시총 14.4B",
+          "t": "어질리티로보틱스 (AGLT) +22.83%\n$17.86 · 시총 4.3B\n온다스 (ONDS) +10.00%\n$5.17 · 시총 3.1B\n스페이스X (비상장) +0.15%\n아이온큐 (IONQ) -0.61%\n$31.02 · 시총 14.4B",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1676,8 +1774,8 @@
           "align": ""
          },
          {
-          "h": "<strong>USA레어어스 (USAR)</strong> <span class=\"num up\">+4.73%</span><br><strong>MP머티리얼즈 (MP)</strong> <span class=\"num up\">+3.69%</span><br><strong>크리티컬메탈스 (CRML)</strong> <span class=\"num up\">+1.87%</span><br>",
-          "t": "USA레어어스 (USAR) +4.73%\nMP머티리얼즈 (MP) +3.69%\n크리티컬메탈스 (CRML) +1.87%",
+          "h": "<strong>USA레어어스 (USAR)</strong> <span class=\"num up\">+4.73%</span><br>$6.10 · 시총 2.3B<br><strong>MP머티리얼즈 (MP)</strong> <span class=\"num up\">+3.69%</span><br>$41.56 · 시총 7.4B<br><strong>크리티컬메탈스 (CRML)</strong> <span class=\"num up\">+1.87%</span><br>$2.94 · 시총 571M<br>",
+          "t": "USA레어어스 (USAR) +4.73%\n$6.10 · 시총 2.3B\nMP머티리얼즈 (MP) +3.69%\n$41.56 · 시총 7.4B\n크리티컬메탈스 (CRML) +1.87%\n$2.94 · 시총 571M",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1703,8 +1801,8 @@
           "align": ""
          },
          {
-          "h": "<strong>아이오니스파마 (IONS)</strong> <span class=\"num up\">+1.62%</span><br><strong>일라이릴리 (LLY)</strong> <span class=\"num up\">+1.55%</span><br><strong>바이오젠 (BIIB)</strong> <span class=\"num up\">+1.26%</span><br><strong>아스트라제네카 (AZN)</strong> <span class=\"num up\">+1.02%</span>",
-          "t": "아이오니스파마 (IONS) +1.62%\n일라이릴리 (LLY) +1.55%\n바이오젠 (BIIB) +1.26%\n아스트라제네카 (AZN) +1.02%",
+          "h": "<strong>아이오니스파마 (IONS)</strong> <span class=\"num up\">+1.62%</span><br>$26.97 · 시총 4.5B<br><strong>일라이릴리 (LLY)</strong> <span class=\"num up\">+1.55%</span><br>$1,349.81 · 시총 1.3T<br><strong>바이오젠 (BIIB)</strong> <span class=\"num up\">+1.26%</span><br>$304.43 · 시총 45B<br><strong>아스트라제네카 (AZN)</strong> <span class=\"num up\">+1.02%</span><br>$178.47 · 시총 276B",
+          "t": "아이오니스파마 (IONS) +1.62%\n$26.97 · 시총 4.5B\n일라이릴리 (LLY) +1.55%\n$1,349.81 · 시총 1.3T\n바이오젠 (BIIB) +1.26%\n$304.43 · 시총 45B\n아스트라제네카 (AZN) +1.02%\n$178.47 · 시총 276B",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1730,8 +1828,8 @@
           "align": ""
          },
          {
-          "h": "<strong>스트래티지 (MSTR)</strong> <span class=\"num up\">+7.31%</span><br><strong>코인베이스 (COIN)</strong> <span class=\"num up\">+3.55%</span><br><strong>서클 (CRCL)</strong> <span class=\"num up\">+2.33%</span><br><strong>로빈후드 (HOOD)</strong> <span class=\"num up\">+1.16%</span>",
-          "t": "스트래티지 (MSTR) +7.31%\n코인베이스 (COIN) +3.55%\n서클 (CRCL) +2.33%\n로빈후드 (HOOD) +1.16%",
+          "h": "<strong>스트래티지 (MSTR)</strong> <span class=\"num up\">+7.31%</span><br>$65.90 · 시총 28.3B<br><strong>코인베이스 (COIN)</strong> <span class=\"num up\">+3.55%</span><br>$101.72 · 시총 26.9B<br><strong>서클 (CRCL)</strong> <span class=\"num up\">+2.33%</span><br>$47.91 · 시총 12.3B<br><strong>로빈후드 (HOOD)</strong> <span class=\"num up\">+1.16%</span><br>$76.64 · 시총 69B",
+          "t": "스트래티지 (MSTR) +7.31%\n$65.90 · 시총 28.3B\n코인베이스 (COIN) +3.55%\n$101.72 · 시총 26.9B\n서클 (CRCL) +2.33%\n$47.91 · 시총 12.3B\n로빈후드 (HOOD) +1.16%\n$76.64 · 시총 69B",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1757,8 +1855,8 @@
           "align": ""
          },
          {
-          "h": "<strong>SK스퀘어 (402340)</strong> <span class=\"num up\">+2.59%</span><br><strong>삼성전자 (005930)</strong> <span class=\"num up\">+1.71%</span><br><strong>삼성전기 (009150)</strong> <span class=\"num up\">+0.32%</span><br><strong>SK하이닉스 (000660)</strong> <span class=\"num down\">-0.17%</span>",
-          "t": "SK스퀘어 (402340) +2.59%\n삼성전자 (005930) +1.71%\n삼성전기 (009150) +0.32%\nSK하이닉스 (000660) -0.17%",
+          "h": "<strong>SK스퀘어 (402340)</strong> <span class=\"num up\">+2.59%</span><br>712,000원 · 시총 93.9조<br><strong>삼성전자 (005930)</strong> <span class=\"num up\">+1.71%</span><br>183,900원 · 시총 1,075조<br><strong>삼성전기 (009150)</strong> <span class=\"num up\">+0.32%</span><br>932,000원 · 시총 69.6조<br><strong>SK하이닉스 (000660)</strong> <span class=\"num down\">-0.17%</span><br>1,175,000원 · 시총 830조",
+          "t": "SK스퀘어 (402340) +2.59%\n712,000원 · 시총 93.9조\n삼성전자 (005930) +1.71%\n183,900원 · 시총 1,075조\n삼성전기 (009150) +0.32%\n932,000원 · 시총 69.6조\nSK하이닉스 (000660) -0.17%\n1,175,000원 · 시총 830조",
           "tone": null,
           "colspan": 1,
           "align": ""
@@ -1777,7 +1875,7 @@
     },
     {
      "t": "p",
-     "h": "※ 종목명은 대표 3~4개만 표기하고 나머지는 업종 단위로 묶었습니다. 진한 배지는 ±10% 이상 종목에만 적용."
+     "h": "※ 종목명은 대표 3~4개만 표기하고 나머지는 업종 단위로 묶었습니다. 진한 배지는 ±10% 이상 종목에만 적용.<br> ※ 회색 줄은 2026-12-24 정규장(미국 13:00 ET 조기 마감·한국 정규장) 종가와 시가총액입니다. 시총은 미국 달러(T/B/M)·국내 원화(조) 기준이며, SK하이닉스 ADR(SKHY) 시총은 ADR 호가(10 ADS = 1주) 기준으로 KRX 시총과 차이가 있습니다. 비상장 종목은 시총을 표기하지 않았습니다."
     }
    ],
    "table_parsed": true
@@ -1789,7 +1887,7 @@
    "blocks": [
     {
      "t": "p",
-     "h": "1. <strong>마이크론 (MU)</strong> <span class=\"num down\">-1.41%</span> · 반도체 규제 부담"
+     "h": "1. <strong>마이크론 (MU)</strong> <span class=\"num down\">-1.41%</span> $760.19 · 시총 860B · 반도체 규제 부담"
     },
     {
      "t": "p",
@@ -1797,7 +1895,7 @@
     },
     {
      "t": "p",
-     "h": "2. <strong>엔비디아 (NVDA)</strong> <span class=\"num up\">+0.72%</span> · 무역휴전·수출 허용"
+     "h": "2. <strong>엔비디아 (NVDA)</strong> <span class=\"num up\">+0.72%</span> $141.83 · 시총 3.4T · 무역휴전·수출 허용"
     },
     {
      "t": "p",
@@ -2467,5 +2565,5 @@
    "tone": ""
   }
  ],
- "summary_text": "🌅 2026-12-25(금) 데일리 시황\n\n미·중 무역휴전 6개월 연장에 상승 마감 — 다우 +0.86%, S&P500 +0.71%, 필반도체 -0.90%\n\n#미중무역휴전연장 #필반도체 -0.90% #반도체 수출통제 서명 예고\n\n· 시장 — 다우 +0.86%(50,539.15)·나스닥 +0.63%·S&P500 +0.71%·러셀2000 +0.47%. 필라델피아 반도체는 트럼프의 반도체 수출통제 법안 서명 예고에 -0.90%로 하락 마감했습니다.\n· 매크로 — 미·중이 무역휴전을 2027년 7월 10일까지 6개월 연장했습니다. 미 10년물 5.028%(보합)·VIX 14.82(-5.48%)·WTI $80.93(-0.44%)·브렌트 $90.80(+0.17%)입니다.\n· 한국 — 전일 KOSPI +0.44%(5,246.43)·KOSDAQ -0.45%(737.23). 기관 +1조 7,874억원 순매수, 외국인 -3,065억원·개인 -1조 4,817억원입니다. 야간선물 -0.22%, 원/달러 1,335.40원입니다.\n\n간밤 미 증시 마감 시황 · 핵심 흐름\n· 장중 흐름 — 미·중 무역휴전 6개월 연장 소식에 상승 출발한 미 증시는 대형 기술주·소프트웨어 매수세와 S&P500 11개 업종 동반 상승에 투자심리가 개선됐습니다. 장중 VIX가 2개월여 만의 최저 수준을 기록한 가운데 기관의 연말 포트폴리오 재편과 옵션 헤지성 수급이 상승폭을 확대했습니다. 다만 장 후반 트럼프 대통령이 대중국 반도체 수출통제 법안에 서명할 것이라고 예고하자 반도체가 하락하며 상승폭이 축소됐습니다. 다우 +0.86%·나스닥 +0.63%·S&P500 +0.71%, 필라델피아 반도체 -0.90% 마감입니다.\n· 핵심 이슈·정책 — 미국과 중국은 무역휴전 기간을 기존 2027년 1월 10일에서 7월 10일까지 6개월 연장했고 중국 당국도 이를 공식 확인했습니다. 트럼프 대통령은 최첨단 반도체를 제외한 반도체는 해외에 수출하겠다고 언급했다가 장 후반 관련 법안에 서명할 것이라는 보도가 전해졌습니다. 법안 서명 또는 거부권 행사 시한은 1월 1일이며, 중국은 희토류 수출 전면 금지 등 대응 방안을 검토하고 있습니다.\n· 월가 시각·수급 — 주요 36개 종목·ETF의 풋/콜 추정 프리미엄 비율은 장중 0.48에서 0.59로 높아졌고, QQQ 당일 만기 풋/콜 비율은 0.59에서 1.98로 급등했습니다. 마이크론은 당일 만기 풋옵션 프리미엄이 콜옵션의 13.6배에 달했습니다. S&P500 구성 종목 중 장중 92%가 상승했고, 골드만삭스는 미 연기금의 연말 매수 추정치를 630억 달러에서 320억 달러로 낮췄지만 2000년 이후 상위 5% 수준이라고 밝혔습니다.\n· 국내 시사점 — 전일 KOSPI는 기관 +1조 7,874억원 순매수에 +0.44%(5,246.43)로 마감했고, 외국인은 -3,065억원으로 하루 만에 순매도로 돌아섰습니다. KOSPI 야간선물 -0.22%, 원/달러 1,335.40원(-3.50원), NDF 1개월물 1,332.40원입니다. MSCI 한국 ETF(EWY) -0.51%·필라델피아 반도체 -0.90%를 감안하면 12/28(월) 반도체 중심의 부진한 출발이 예상됩니다. 12/28은 대주주 양도세 최종 매도일이자 배당기준일 마지막 매수일입니다.\n\n· 다우존스: 50,539.15 (+0.86%)\n· 나스닥 종합: 25,187.15 (+0.63%)\n· S&P 500: 7,430.93 (+0.71%)\n· 필라델피아 반도체: 9,743.25 (-0.90%)\n· 러셀 2000: 2,701.4 (+0.47%)\n· 다우 운송: 20,383.33 (+0.53%)\n· KOSPI (전일 마감): 5,246.43 (+0.44%)\n· KOSDAQ (전일 마감): 737.23 (-0.45%)\n· MSCI 한국 (EWY): 126.69 (-0.51%)\n\n오늘의 관심 종목\n1. 마이크론 (MU) -1.41%\n2. 엔비디아 (NVDA) +0.72%\n3. 앤트로픽 (비상장) +2.71%"
+ "summary_text": "🌅 2026-12-25(금) 데일리 시황\n\n미·중 무역휴전 6개월 연장에 상승 마감 — 다우 +0.86%, S&P500 +0.71%, 필반도체 -0.90%\n\n#미중무역휴전연장 #필반도체 -0.90% #반도체 수출통제 서명 예고\n\n· 시장 — 다우 +0.86%(50,539.15)·나스닥 +0.63%·S&P500 +0.71%·러셀2000 +0.47%. 필라델피아 반도체는 트럼프의 반도체 수출통제 법안 서명 예고에 -0.90%로 하락 마감했습니다.\n· 매크로 — 미·중이 무역휴전을 2027년 7월 10일까지 6개월 연장했습니다. 미 10년물 5.028%(보합)·VIX 14.82(-5.48%)·WTI $80.93(-0.44%)·브렌트 $90.80(+0.17%)입니다.\n· 한국 — 전일 KOSPI +0.44%(5,246.43)·KOSDAQ -0.45%(737.23). 기관 +1조 7,874억원 순매수, 외국인 -3,065억원·개인 -1조 4,817억원입니다. 야간선물 -0.22%, 원/달러 1,335.40원입니다.\n\n간밤 미 증시 마감 시황 · 핵심 흐름\n· 장중 흐름 — 미·중 무역휴전 6개월 연장 소식에 상승 출발한 미 증시는 대형 기술주·소프트웨어 매수세와 S&P500 11개 업종 동반 상승에 투자심리가 개선됐습니다. 장중 VIX가 2개월여 만의 최저 수준을 기록한 가운데 기관의 연말 포트폴리오 재편과 옵션 헤지성 수급이 상승폭을 확대했습니다. 다만 장 후반 트럼프 대통령이 대중국 반도체 수출통제 법안에 서명할 것이라고 예고하자 반도체가 하락하며 상승폭이 축소됐습니다. 다우 +0.86%·나스닥 +0.63%·S&P500 +0.71%, 필라델피아 반도체 -0.90% 마감입니다.\n· 핵심 이슈·정책 — 미국과 중국은 무역휴전 기간을 기존 2027년 1월 10일에서 7월 10일까지 6개월 연장했고 중국 당국도 이를 공식 확인했습니다. 트럼프 대통령은 최첨단 반도체를 제외한 반도체는 해외에 수출하겠다고 언급했다가 장 후반 관련 법안에 서명할 것이라는 보도가 전해졌습니다. 법안 서명 또는 거부권 행사 시한은 1월 1일이며, 중국은 희토류 수출 전면 금지 등 대응 방안을 검토하고 있습니다.\n· 월가 시각·수급 — 주요 36개 종목·ETF의 풋/콜 추정 프리미엄 비율은 장중 0.48에서 0.59로 높아졌고, QQQ 당일 만기 풋/콜 비율은 0.59에서 1.98로 급등했습니다. 마이크론은 당일 만기 풋옵션 프리미엄이 콜옵션의 13.6배에 달했습니다. S&P500 구성 종목 중 장중 92%가 상승했고, 골드만삭스는 미 연기금의 연말 매수 추정치를 630억 달러에서 320억 달러로 낮췄지만 2000년 이후 상위 5% 수준이라고 밝혔습니다.\n· 국내 시사점 — 전일 KOSPI는 기관 +1조 7,874억원 순매수에 +0.44%(5,246.43)로 마감했고, 외국인은 -3,065억원으로 하루 만에 순매도로 돌아섰습니다. KOSPI 야간선물 -0.22%, 원/달러 1,335.40원(-3.50원), NDF 1개월물 1,332.40원입니다. MSCI 한국 ETF(EWY) -0.51%·필라델피아 반도체 -0.90%를 감안하면 12/28(월) 반도체 중심의 부진한 출발이 예상됩니다. 12/28은 대주주 양도세 최종 매도일이자 배당기준일 마지막 매수일입니다.\n\n· 다우존스: 50,539.15 (+0.86%)\n· 나스닥 종합: 25,187.15 (+0.63%)\n· S&P 500: 7,430.93 (+0.71%)\n· 필라델피아 반도체: 9,743.25 (-0.90%)\n· 러셀 2000: 2,701.4 (+0.47%)\n· 다우 운송: 20,383.33 (+0.53%)\n· KOSPI (전일 마감): 5,246.43 (+0.44%)\n· KOSDAQ (전일 마감): 737.23 (-0.45%)\n· MSCI 한국 (EWY): 126.69 (-0.51%)\n\n오늘의 관심 종목\n1. 마이크론 (MU) -1.41% ($760.19 · 시총 860B)\n2. 엔비디아 (NVDA) +0.72% ($141.83 · 시총 3.4T)\n3. 앤트로픽 (비상장) +2.71%"
 }

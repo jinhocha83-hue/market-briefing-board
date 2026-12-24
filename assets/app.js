@@ -379,13 +379,16 @@
                   ${s.entries
                     .map(
                       (e) => `<div class="entry" data-search="${esc(
-                        (e.name + " " + e.ticker + " " + s.sector).toLowerCase()
+                        (e.name + " " + e.ticker + " " + s.sector + " " + (e.close || "") + " " + (e.mcap || "")).toLowerCase()
                       )}">
-                        <span class="e-name">${esc(e.name)}</span>
-                        ${e.ticker ? `<span class="e-tk">${esc(e.ticker)}</span>` : ""}
-                        <span class="e-chg ${esc(e.tone || "")} ${
-                        e.badge ? "badge " + (e.tone || "") : ""
-                      }">${esc(e.chg)}</span>
+                        <div class="e-top">
+                          <span class="e-name">${esc(e.name)}</span>
+                          ${e.ticker ? `<span class="e-tk">${esc(e.ticker)}</span>` : ""}
+                          <span class="e-chg ${esc(e.tone || "")} ${
+                          e.badge ? "badge " + (e.tone || "") : ""
+                        }">${esc(e.chg)}</span>
+                        </div>
+                        ${e.close || e.mcap ? `<div class="e-meta">${esc([e.close, e.mcap ? "시총 " + e.mcap : ""].filter(Boolean).join(" · "))}</div>` : ""}
                       </div>`
                     )
                     .join("")}
@@ -425,7 +428,7 @@
             return `<article class="t3-card">
               <div class="t3-rank">${esc(t.no)}</div>
               <div>
-                <div class="t3-head">${head}</div>
+                <div class="t3-head">${head}${t.close || t.mcap ? `<span class="t3-meta">${esc([t.close, t.mcap ? "시총 " + t.mcap : ""].filter(Boolean).join(" · "))}</span>` : ""}</div>
                 ${t.sub ? `<div class="t3-sub">${esc(t.sub)}</div>` : ""}
                 ${t.body ? `<div class="t3-body">${esc(t.body)}</div>` : ""}
               </div>

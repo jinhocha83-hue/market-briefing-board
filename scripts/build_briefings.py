@@ -306,6 +306,13 @@ def parse_calendar(block_table: dict):
     return {"headers": headers, "items": items}
 
 
+# 종목별 종가 · 시총 메타 줄을 '종목명 (티커) · 등락률'과 구분한다.
+# 카드 03표는 종목 뒤에 '$141.83 · 시총 3.4T' 같은 회색 줄을 붙이고,
+# ' · '로 쪼개지므로 여기서는 종가 토큰과 시총 토큰을 직전 종목 entry에 붙인다.
+CLOSE_META_RE = re.compile(r"^\$[\d,]+(?:\.\d+)?$|^[\d,]+원$")
+MCAP_META_RE = re.compile(r"^(?:시총\s*)?[\d,.]+(?:\.\d+)?(?:[TBM]|조)$")
+
+
 def parse_stocks(block_table: dict):
     rows = block_table["rows"]
     if not rows:
@@ -336,6 +343,13 @@ def parse_stocks(block_table: dict):
             plain_seg = clean(BeautifulSoup(seg, "lxml").get_text(""))
             plain_seg = re.sub(r"\s+", " ", plain_seg).strip()
             if not plain_seg:
+                continue
+            if entries and (CLOSE_META_RE.match(plain_seg) or MCAP_META_RE.match(plain_seg)):
+                last = entries[-1]
+                if CLOSE_META_RE.match(plain_seg):
+                    last["close"] = plain_seg
+                else:
+                    last["mcap"] = re.sub(r"^시총\s*", "", plain_seg)
                 continue
             m = re.search(r"\(([A-Za-z0-9\.\-]{1,10})\)\s*([+\-]\d+(?:\.\d+)?%)", plain_seg)
             if m:
@@ -426,6 +440,12 @@ def parse_indices(block_table: dict):
     return {"headers": headers, "rows": rows_out, "notes": notes}
 
 
+# TOP3 헤더에 꼽인 종가 · 시총 메타 (예: '$760.19 · 시총 860B', '183,900원 · 시총 1,075조')
+TOP3_META_RE = re.compile(
+    r"(\$?[\d,]+(?:\.\d+)?원?)\s*·\s*시총\s*([\d.,]+(?:\.\d+)?(?:[TBM]|조))"
+)
+
+
 def parse_top3(blocks: list):
     items, pending = [], None
     for b in blocks:
@@ -439,6 +459,11 @@ def parse_top3(blocks: list):
             lines = [ln for ln in rest.split("\n") if ln.strip()]
             head_line = lines[0] if lines else ""
             body_lines = lines[1:]
+            close, mcap = "", ""
+            mm = TOP3_META_RE.search(head_line)
+            if mm:
+                close, mcap = mm.group(1), mm.group(2)
+                head_line = (head_line[: mm.start()] + head_line[mm.end() :]).strip()
             head, sub = head_line, ""
             if "·" in head_line:
                 i = head_line.index("·")
@@ -451,6 +476,9 @@ def parse_top3(blocks: list):
                 "chg": "",
                 "tone": "",
             }
+            if close:
+                cur["close"] = close
+                cur["mcap"] = mcap
             mc = re.search(r"([+\-]\d+(?:\.\d+)?)%", head)
             if mc:
                 cur["chg"] = mc.group(0)
@@ -666,7 +694,8 @@ def build_summary_text(d: dict) -> str:
     if d.get("top3"):
         lines.append("오늘의 관심 종목")
         for t in d["top3"]:
-            lines.append(f"{t['no']}. {t['head']}")
+            meta = " · ".join(x for x in (t.get("close") or "", ("시총 " + t["mcap"]) if t.get("mcap") else "") if x)
+            lines.append(f"{t['no']}. {t['head']}" + (f" ({meta})" if meta else ""))
     return "\n".join(lines).strip()
 
 
